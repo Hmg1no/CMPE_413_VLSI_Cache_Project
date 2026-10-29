@@ -13,7 +13,6 @@ entity decoder_2to4 is
         dec_sel : in std_logic_vector(1 downto 0); -- 2 bit input 
         enable : in std_logic; -- enable signal from FSM
         y_out : out std_logic_vector(3 downto 0); -- 4-bit output for selected block 
-
     );
 end entity decoder_2to4; 
 
