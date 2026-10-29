@@ -61,7 +61,7 @@ architecture behavioral of data_mux is
                 cpu_data_out <= "00000000"; -- Error state (should never be the case) useful for debugging
             end if;
     end process; 
-                
+end architecture behavioral;  
                 
 
 
