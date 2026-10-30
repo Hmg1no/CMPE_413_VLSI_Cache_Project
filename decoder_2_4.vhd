@@ -26,7 +26,7 @@ architecture structural of decoder_2_4 is
         );
     end component;
 
-    component and3
+    component and_3
         port(
             in1 : in std_logic;
             in2: in std_logic;
@@ -36,7 +36,7 @@ architecture structural of decoder_2_4 is
     end component;
 
     for all: inv use entity work.inv(structural);
-    for all: and3 use entity work.and3(structural);
+    for all: and_3 use entity work.and_3(structural);
 
     signal sel0_n,sel1_n: std_logic;
 
@@ -52,10 +52,10 @@ begin
     --Block 2: y2 = (dec_sel1) & ~(dec_sel0) & enable
     --Block 3: y3 = (dec_sel1) & (dec_sel0) & enable
 
-    y0: and3 port map(in1 => sel1_n, in2 => sel0_n, in3 => enable, out1 => y_out(0));
-    y1: and3 port map(in1 => sel1_n, in2 => dec_sel(0), in3 => enable, out1 => y_out(1));
-    y2: and3 port map(in1 => dec_sel(1), in2 => sel0_n, in3 => enable, out1 => y_out(2));
-    y3: and3 port map(in1 => dec_sel(1), in2 => dec_sel(0), in3 => enable, out1 => y_out(3));
+    y0: and_3 port map(in1 => sel1_n, in2 => sel0_n, in3 => enable, out1 => y_out(0));
+    y1: and_3 port map(in1 => sel1_n, in2 => dec_sel(0), in3 => enable, out1 => y_out(1));
+    y2: and_3 port map(in1 => dec_sel(1), in2 => sel0_n, in3 => enable, out1 => y_out(2));
+    y3: and_3 port map(in1 => dec_sel(1), in2 => dec_sel(0), in3 => enable, out1 => y_out(3));
 
 end architecture structural; 
 

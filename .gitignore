@@ -1,0 +1,5 @@
+*.exe
+*.vcd
+work/
+*.o
+*.cf

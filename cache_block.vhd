@@ -54,15 +54,15 @@ architecture structural of cache_block is
         );
     end component;
 
-    component and2
+    component and_2
         port(
-            in0 : in std_logic;
             in1 : in std_logic;
+            in2 : in std_logic;
             out1 : out std_logic
         );
     end component;
 
-    component or2
+    component or_2
         port(
             in1 : in std_logic;
             in2 : in std_logic;
@@ -73,18 +73,18 @@ architecture structural of cache_block is
     for all : cache_byte use entity work.cache_byte(structural);
     for all : cache_tag use entity work.cache_tag(structural);
     for all : cache_cell use entity work.cache_cell(structural);
-    for all : and2 use entity work.and2(structural);
-    for all : or2 use entity work.or2(structural);
+    for all : and_2 use entity work.and_2(structural);
+    for all : or_2 use entity work.or_2(structural);
 
     signal byte_en : std_logic_vector(3 downto 0);
     signal valid_en : std_logic;
 
 begin
 
-    en_byte_0: and2 port map(in0 => blk_sel, in1 => byte_sel(0), out1 => byte_en(0));
-    en_byte_1: and2 port map(in0 => blk_sel, in1 => byte_sel(1), out1 => byte_en(1));
-    en_byte_2: and2 port map(in0 => blk_sel, in1 => byte_sel(2), out1 => byte_en(2));
-    en_byte_3: and2 port map(in0 => blk_sel, in1 => byte_sel(3), out1 => byte_en(3));
+    en_byte_0: and_2 port map(in1 => blk_sel, in2 => byte_sel(0), out1 => byte_en(0));
+    en_byte_1: and_2 port map(in1 => blk_sel, in2 => byte_sel(1), out1 => byte_en(1));
+    en_byte_2: and_2 port map(in1 => blk_sel, in2 => byte_sel(2), out1 => byte_en(2));
+    en_byte_3: and_2 port map(in1 => blk_sel, in2 => byte_sel(3), out1 => byte_en(3));
 
     byte0: cache_byte port map(data_in => wr_data, en => byte_en(0), rd_wrn => data_rd_wrn, data_out => r_data(7 downto 0));
     byte1: cache_byte port map(data_in => wr_data, en => byte_en(1), rd_wrn => data_rd_wrn, data_out => r_data(7 downto 0));
@@ -93,7 +93,7 @@ begin
 
     tag_blk: cache_tag port map(tag_in => tag_in, en => blk_sel, rd_wrn => tag_rd_wrn, tag_out => tag_out);
 
-    or1: or2 port map(in1 => blk_sel, in2 => rst, out1 => valid_en); --Enable valid cell when block is selected or reset is high
+    or1: or_2 port map(in1 => blk_sel, in2 => rst, out1 => valid_en); --Enable valid cell when block is selected or reset is high
     valid_blk: cache_cell port map(wr_data => valid_in, rd_wrn => valid_rd_wrn, en => valid_en, rd_data => valid_out);
 
 
