@@ -134,42 +134,42 @@ architecture structural of cache_FSM is
 
         -- Next State combinations
         -- Nx_rd = Q_idle & start & rd_wr
-        g_Nx_rd: and3 port map (in1 => q_idle, in2 => start, in3 => rd_wr, out1 => nx_rd);
+        g_Nx_rd: and_3 port map (in1 => q_idle, in2 => start, in3 => rd_wr, out1 => nx_rd);
 
         -- Nx_WR = Q_idle &  start & ~(rd_wr)
-        g_Nx_wr: and3 port map (in1 => q_idle, in2 => start, in3 => rd_wr_n, out1 => nx_wr);
+        g_Nx_wr: and_3 port map (in1 => q_idle, in2 => start, in3 => rd_wr_n, out1 => nx_wr);
 
         --Nx_Rd_hit = (Q_Rd & hit) | (Q_rd_done)
-        g_Nx_hit : and2 port map (in0 => q_rd, in1 => hit, out1=> rd_hit); 
-        g_rd_hit : or2 port map (in0 => rd_hit, in1 => q_rd_done, out1 => nx_rd_hit);
+        g_Nx_hit : and_2 port map (in0 => q_rd, in1 => hit, out1=> rd_hit); 
+        g_rd_hit : or_2 port map (in0 => rd_hit, in1 => q_rd_done, out1 => nx_rd_hit);
 
         --Nx_Rd_miss = Q_Rd & ~hit
-        g_Nx_rd_miss : and2 port map (in0 => q_rd, in1 => hit_n, out1 => nx_rd_miss); 
+        g_Nx_rd_miss : and_2 port map (in0 => q_rd, in1 => hit_n, out1 => nx_rd_miss); 
 
         --Nx_Rd_wait = Q_Rd_miss | (Q_Rd_wait & ~wait6)
-        g_wait_hold : and2 port map (in0 => q_rd_wait, in1 => wait_6_n, out1 => wait_hold);
-        g_Nx_rd_wait : or2 port map (in0 => q_rd_miss, in1 => wait_hold, out1 => nx_rd_wait);
+        g_wait_hold : and_2 port map (in0 => q_rd_wait, in1 => wait_6_n, out1 => wait_hold);
+        g_Nx_rd_wait : or_2 port map (in0 => q_rd_miss, in1 => wait_hold, out1 => nx_rd_wait);
 
         --Nx_Rd_fill = Q_Rd_wait & wait_6
-        g_Nx_rd_fill : and2 port map (in0 => q_rd_wait, in1 => wait_6, out1 => nx_rd_fill);
+        g_Nx_rd_fill : and_2 port map (in0 => q_rd_wait, in1 => wait_6, out1 => nx_rd_fill);
 
         --Nx_Rd_gap = Q_Rd_fill or (Q_rd_gap & ~wait6)
-        g_gap_hold : and2 port map (in0 => q_rd_gap, in1 => wait_6_n, out1 => gap_hold);
-        g_Nx_rd_gap : or2 port map (in0 => q_rd_fill, in1 => gap_hold, out1 => nx_rd_gap);
+        g_gap_hold : and_2 port map (in0 => q_rd_gap, in1 => wait_6_n, out1 => gap_hold);
+        g_Nx_rd_gap : or_2 port map (in0 => q_rd_fill, in1 => gap_hold, out1 => nx_rd_gap);
         
         --Nx_Rd_done = Q_Rd_gap & wait_6
-        g_Nx_rd_done :  and2 port map (in0 => q_rd_gap, in1 => wait_6, out1 => nx_rd_done);
+        g_Nx_rd_done :  and_2 port map (in0 => q_rd_gap, in1 => wait_6, out1 => nx_rd_done);
 
         --Nx_Wr_hit = Q_wr & hit
-        g_d_wr_hit : and2 port map (in0 => q_wr, in1 => hit, out1 => nx_wr_hit);
+        g_d_wr_hit : and_2 port map (in0 => q_wr, in1 => hit, out1 => nx_wr_hit);
 
         --Nx_Wr_miss = Q_wr & ~hit
-        g_Nx_wr_miss : and2 port map (in0 => q_wr, in1 => hit_n, out1 => nx_wr_miss);
+        g_Nx_wr_miss : and_2 port map (in0 => q_wr, in1 => hit_n, out1 => nx_wr_miss);
 
         --Nx_Idle = reset | (Q_idle & ~start) | Q_rd_hit | Q_wr_hit | or Q_wr_miss 
-        g_idle_hold : and2 port map(in0 => q_idle, in1 => start_n, out1 => idle_hold);
-        g_idle_return : or3 port map(in0 => q_rd_hit, in1 => q_wr_hit, in2 => q_wr_miss, out1 =>idle_return);
-        g_Nx_idle : or3 port map(in0 => reset, in1 => idle_hold, in2 => idle_return, out1 =>Nx_idle);
+        g_idle_hold : and_2 port map(in0 => q_idle, in1 => start_n, out1 => idle_hold);
+        g_idle_return : or_3 port map(in0 => q_rd_hit, in1 => q_wr_hit, in2 => q_wr_miss, out1 =>idle_return);
+        g_Nx_idle : or_3 port map(in0 => reset, in1 => idle_hold, in2 => idle_return, out1 =>Nx_idle);
 
         -- State transitions using D-FF 
         ff_idle  : dff port map (d => nx_idle, clk => clk, q => q_idle, qbar => open);
@@ -191,19 +191,19 @@ architecture structural of cache_FSM is
         g_busy : inv port map (in1 => q_idle, out1 => busy);
 
         --in_latch = Q_idle & start
-        g_in_latch : and2 port map (in0 => q_idle, in1 => start, out1 => in_latch);
+        g_in_latch : and_2 port map (in0 => q_idle, in1 => start, out1 => in_latch);
 
         -- out_en = Q_rd_hit | Q_rd_done
-        g_out_en : or2 port map (in0 => q_rd_hit, in1 => q_rd_done, out1 => out_en);
+        g_out_en : or_2 port map (in0 => q_rd_hit, in1 => q_rd_done, out1 => out_en);
 
         --out_latch = Q_rd | Q_rd_done
-        g_out_latch : or2 port map (in0 => q_rd_hit, in1 => q_rd_done, out1 => out_latch);
+        g_out_latch : or_2 port map (in0 => q_rd_hit, in1 => q_rd_done, out1 => out_latch);
 
         -- mem_en = Q_rd_miss
         mem_en <= q_rd_miss; 
 
         --wr_next = Q_rd_fill | Q_wr_hit
-        g_wr_next : or2 port map (in0 => q_rd_fill, in1 =>q_wr_hit, out1 => wr_next);
+        g_wr_next : or_2 port map (in0 => q_rd_fill, in1 =>q_wr_hit, out1 => wr_next);
 
         --mux_sel = Q_rd_fill
         mux_sel <= q_rd_fill; 
