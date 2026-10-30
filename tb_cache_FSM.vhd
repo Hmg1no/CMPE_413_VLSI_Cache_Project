@@ -10,7 +10,7 @@ use IEEE.std_logic_textio.all;
 use STD.textio.all;
 
 entity tb_cache_FSM is
-end entity tb_cache_FSM;
+end tb_cache_FSM;
 
 
 architecture testbench of tb_cache_FSM is
@@ -75,7 +75,7 @@ architecture testbench of tb_cache_FSM is
 
 		write(out_line, string'("________________________________"));
 		writeline(output, out_line);
-	end procedure print_out;
+	end print_out;
 
 	begin
 		clk <= clock;
@@ -230,7 +230,7 @@ architecture testbench of tb_cache_FSM is
 
 		wait;
 	end process io_process;
-end architecture;
+end testbench;
 		
 
 

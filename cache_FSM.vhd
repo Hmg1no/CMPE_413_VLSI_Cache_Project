@@ -41,7 +41,7 @@ entity cache_FSM is
 
     );
 
-end entity;
+end cache_FSM;
 
 -- Archtectural Definitions 
 
