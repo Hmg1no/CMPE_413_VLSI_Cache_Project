@@ -6,7 +6,7 @@
 
 library IEEE;
 use IEEE.std_logic_1164.all;
-use IEEE.std_logic_textio
+use IEEE.std_logic_textio.all;
 use STD.textio.all;
 
 entity tb_cache_FSM is
@@ -33,9 +33,10 @@ architecture testbench of tb_cache_FSM is
         );
     end component;
 
-    for uut : cf1 use entity work.cache_FSM(structural);
+    for cf1 : cache_FSM use entity work.cache_FSM(structural);
 
     -- Default signal values
+    signal clock : std_logic := '0';
     signal clk : std_logic := '0';
     signal reset : std_logic := '0';
     signal start : std_logic := '0';
@@ -51,12 +52,14 @@ architecture testbench of tb_cache_FSM is
     signal mux_sel : std_logic;
     signal wr_next : std_logic;
 
-    constant clk_counr : integer := 0;
+    signal clk_count : signal := 0;
+
+	
 
     procedure print_out is 
-        variable out_l : line; 
+        variable out_line : line; 
     begin
-        write(out_1, string'("Clock: "));
+        write(out_line, string'("Clock: "));
         write(out_line, string'(" Clock: ")); 
 		write(out_line, clk_count); 
 		write(out_line, string'(" | Start: ")); 
@@ -72,7 +75,7 @@ architecture testbench of tb_cache_FSM is
 
 		write(out_line, string'("________________________________"));
 		writeline(output, out_line);
-	end procedure
+	end procedure print_out;
 
 	begin
 		clk <= clock;
@@ -85,7 +88,7 @@ architecture testbench of tb_cache_FSM is
 				rd_wr => rd_wr,
 				hit => hit, 
 				wait_6 => wait_6,
-				bust => busy, 
+				busy => busy, 
 				in_latch => in_latch,
 				out_latch => out_latch,
 				out_en => out_en,
@@ -97,20 +100,144 @@ architecture testbench of tb_cache_FSM is
 	--CLOCK GEN
 	clk_run : process
 	begin
-		clock <= not clk after 5ns;
+		clock <= not clock after 5ns;
 		wait for 10 ns;
 	end process clk_run; 
 		
 
 	io_process : process
 	begin
+		--Reset 
 		reset <= '1';
-		wait until raising_edge(clock);
+		wait until rising_edge(clock);
 		wait until falling_edge(clock);
 		clk_count <= clk_count + 1; 
 		print_out; 
 		reset <= '0';
+	
+		--Read Hit
+		wait until rising_edge(clock);
+		start <= '1';
+		rd_wr <= '1';
+		hit <= '1';
+		wait_6 <= '0';
+		wait until falling_edge(clock);
+		clk_count <= clk_count + 1;
+		print_out; 
+
+		wait until rising_edge(clock);
+		start <= '0';
+		wait until falling_edge(clock);
+		clk_count <= clk_count + 1;
+		print_out;
+
+		wait until rising_edge(clock);
+		wait until falling_edge(clock);
+		clk_count <= clk_count + 1;
+		print_out;
+
+		--Write Hit
+		wait until rising_edge(clock);
+		start <= '1';
+		rd_wr <= '0';
+		hit <= '1';
+		wait until falling_edge(clock);
+		clk_count <= clk_count + 1;
+		print_out;
+	
+
+		wait until rising_edge(clock);
+		start<= '0';
+		wait until falling_edge(clock);
+		clk_count <= clk_count + 1;
+		print_out;
+
+		wait until rising_edge(clock);
+		wait until falling_edge(clock);
+		clk_count <= clk_count + 1;
+		print_out;
+
+		--Write Miss
+		wait until rising_edge(clock);
+		start <= '1';
+		rd_wr <= '0';
+		hit <= '0';
+		wait until falling_edge(clock);
+		clk_count <= clk_count + 1;
+		print_out;
+
+		wait until rising_edge(clock);
+		start <= '0';
+		wait until falling_edge(clock);
+		clk_count <= clk_count + 1;
+		print_out;
+
+		wait until rising_edge(clock);
+		wait until falling_edge(clock);
+		clk_count <= clk_count + 1;
+		print_out;
+
+
+		--Read Miss Refill
+		wait until rising_edge(clock);
+		start <= '1';
+		rd_wr <= '1';
+		hit <= '0';
+		wait_6 <= '0';
+		wait until falling_edge(clock);
+		clk_count <= clk_count + 1;
+		print_out;
+
+		wait until rising_edge(clock);
+		start <= '0';
+		wait until falling_edge(clock);
+		clk_count <= clk_count + 1;
+		print_out;
+
+		wait until rising_edge(clock);
+		wait until falling_edge(clock);
+		clk_count <= clk_count + 1;
+		print_out;
+
+		wait until rising_edge(clock);
+		wait_6 <= '1';
+		wait until falling_edge(clock);
+		clk_count <= clk_count + 1;
+		print_out;
+	
+		wait until rising_edge(clock);
+		wait_6 <= '0';
+		wait until falling_edge(clock);
+		clk_count <= clk_count + 1;
+		print_out;
+
+		wait until rising_edge(clock);
+		wait_6 <= '1';
+		wait until falling_edge(clock);
+		clk_count <= clk_count + 1;
+		print_out;
+
+		wait until rising_edge(clock);
+		wait_6 <= '0';
+		wait until falling_edge(clock);
+		clk_count <= clk_count + 1;
+		print_out;
+
+		wait until rising_edge(clock);
+		wait until falling_edge(clock);
+		clk_count <= clk_count + 1;
+		print_out;
+
+		wait;
+	end process io_process;
+end architecture;
 		
+
+
+
+
+
+
 
 
 
