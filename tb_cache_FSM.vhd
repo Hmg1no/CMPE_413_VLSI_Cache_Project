@@ -52,7 +52,7 @@ architecture testbench of tb_cache_FSM is
     signal mux_sel : std_logic;
     signal wr_next : std_logic;
 
-    signal clk_count : signal := 0;
+    signal clk_count : integer := 0;
 
 	
 
@@ -81,7 +81,7 @@ architecture testbench of tb_cache_FSM is
 		clk <= clock;
 
 		cf1: cache_FSM
-			port(
+			port map(
 				clk => clk,
 				reset => reset,
 				start => start, 
@@ -100,7 +100,7 @@ architecture testbench of tb_cache_FSM is
 	--CLOCK GEN
 	clk_run : process
 	begin
-		clock <= not clock after 5ns;
+		clock <= not clock after 5 ns;
 		wait for 10 ns;
 	end process clk_run; 
 		
