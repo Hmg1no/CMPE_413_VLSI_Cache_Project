@@ -38,7 +38,7 @@ architecture testbench of tb_cache_FSM is
     -- Default signal values
     signal clock : std_logic := '0';
     signal clk : std_logic := '0';
-    signal reset : std_logic := '0';
+    signal reset : std_logic := '1'; -- start in active reset to eilimate U
     signal start : std_logic := '0';
     signal rd_wr : std_logic := '0';
     signal hit : std_logic := '0';
@@ -60,7 +60,6 @@ architecture testbench of tb_cache_FSM is
         variable out_line : line; 
     begin
         write(out_line, string'("Clock: "));
-        write(out_line, string'(" Clock: ")); 
 		write(out_line, clk_count); 
 		write(out_line, string'(" | Start: ")); 
 		write(out_line, start); 
@@ -71,9 +70,10 @@ architecture testbench of tb_cache_FSM is
 		write(out_line, string'(" | Wait6 count: ")); 
 		write(out_line, wait_6); 
 		write(out_line, string'(" | Reset: ")); 
-		write(out_line, reset); writeline(output, out_line);
+		write(out_line, reset); 
+		writeline(output, out_line);
 
-		write(out_line, string'("________________________________"));
+		write(out_line, string'("---->"));
 		
 		write(out_line, string'(" | Busy: ")); 
 		write(out_line, busy); 
@@ -118,132 +118,130 @@ architecture testbench of tb_cache_FSM is
 		
 
 	io_process : process
-	begin
-		--Reset 
-		reset <= '1';
-		wait until rising_edge(clock);
-		wait until falling_edge(clock);
-		clk_count <= clk_count + 1; 
-		print_out; 
-		reset <= '0';
-	
-		--Read Hit
-		wait until rising_edge(clock);
-		start <= '1';
-		rd_wr <= '1';
-		hit <= '1';
-		wait_6 <= '0';
-		wait until falling_edge(clock);
-		clk_count <= clk_count + 1;
-		print_out; 
-
-		wait until rising_edge(clock);
-		start <= '0';
-		wait until falling_edge(clock);
-		clk_count <= clk_count + 1;
-		print_out;
-
-		wait until rising_edge(clock);
-		wait until falling_edge(clock);
-		clk_count <= clk_count + 1;
-		print_out;
-
-		--Write Hit
-		wait until rising_edge(clock);
-		start <= '1';
-		rd_wr <= '0';
-		hit <= '1';
-		wait until falling_edge(clock);
-		clk_count <= clk_count + 1;
-		print_out;
-	
-
-		wait until rising_edge(clock);
-		start<= '0';
-		wait until falling_edge(clock);
-		clk_count <= clk_count + 1;
-		print_out;
-
-		wait until rising_edge(clock);
-		wait until falling_edge(clock);
-		clk_count <= clk_count + 1;
-		print_out;
-
-		--Write Miss
-		wait until rising_edge(clock);
-		start <= '1';
-		rd_wr <= '0';
-		hit <= '0';
-		wait until falling_edge(clock);
-		clk_count <= clk_count + 1;
-		print_out;
-
-		wait until rising_edge(clock);
-		start <= '0';
-		wait until falling_edge(clock);
-		clk_count <= clk_count + 1;
-		print_out;
-
-		wait until rising_edge(clock);
-		wait until falling_edge(clock);
-		clk_count <= clk_count + 1;
-		print_out;
-
-
-		--Read Miss Refill
-		wait until rising_edge(clock);
-		start <= '1';
-		rd_wr <= '1';
-		hit <= '0';
-		wait_6 <= '0';
-		wait until falling_edge(clock);
-		clk_count <= clk_count + 1;
-		print_out;
-
-		wait until rising_edge(clock);
-		start <= '0';
-		wait until falling_edge(clock);
-		clk_count <= clk_count + 1;
-		print_out;
-
-		wait until rising_edge(clock);
-		wait until falling_edge(clock);
-		clk_count <= clk_count + 1;
-		print_out;
-
-		wait until rising_edge(clock);
-		wait_6 <= '1';
-		wait until falling_edge(clock);
-		clk_count <= clk_count + 1;
-		print_out;
-	
-		wait until rising_edge(clock);
-		wait_6 <= '0';
-		wait until falling_edge(clock);
-		clk_count <= clk_count + 1;
-		print_out;
-
-		wait until rising_edge(clock);
-		wait_6 <= '1';
-		wait until falling_edge(clock);
-		clk_count <= clk_count + 1;
-		print_out;
-
-		wait until rising_edge(clock);
-		wait_6 <= '0';
-		wait until falling_edge(clock);
-		clk_count <= clk_count + 1;
-		print_out;
-
-		wait until rising_edge(clock);
-		wait until falling_edge(clock);
-		clk_count <= clk_count + 1;
-		print_out;
-
-		wait;
-	end process io_process;
-end testbench;
+		variable c : integer;
+		begin
+			--Reset 
+			reset <= '1';
+			start <= '0';
+			rd_wr <= '0';
+			hit <= '0';
+			wait_6 <= '0';
+			wait until falling_edge(clock);
+			print_out;
+			reset <= '0'; 
 		
+			--Read Hit (2 cycles)
+			wait until rising_edge(clock);
+			start <= '1';
+			rd_wr <= '1';
+			hit <= '1';
+			wait until falling_edge(clock);
+			clk_count <= clk_count + 1;
+			print_out;
+
+			wait until rising_edge(clock);
+			start <= '0';
+			wait until falling_edge(clock);
+			clk_count <= clk_count + 1;
+			print_out;
+
+			--Write Hit (3 cycles)
+			wait until rising_edge(clock);
+			start <= '1';
+			rd_wr <= '1';
+			hit <= '1';
+			wait until falling_edge(clock);
+			clk_count <= clk_count + 1;
+			print_out;
+		
+			wait until rising_edge(clock);
+			start<= '0';
+			wait until falling_edge(clock);
+			clk_count <= clk_count + 1;
+			print_out;
+
+			wait until rising_edge(clock);
+			wait until falling_edge(clock);
+			clk_count <= clk_count + 1;
+			print_out;
+
+			--Write Miss (3 cycles)
+			wait until rising_edge(clock);
+			start <= '1';
+			rd_wr <= '0';
+			hit <= '0';
+			wait until falling_edge(clock);
+			clk_count <= clk_count + 1;
+			print_out;
+
+			wait until rising_edge(clock);
+			start <= '0';
+			wait until falling_edge(clock);
+			clk_count <= clk_count + 1;
+			print_out;
+
+			wait until rising_edge(clock);
+			wait until falling_edge(clock);
+			clk_count <= clk_count + 1;
+			print_out;
+
+
+			--Read Miss Refill (18 Cycles)
+			wait until rising_edge(clock); --10 Cycle
+			start <= '1';
+			rd_wr <= '1';
+			hit <= '0';
+			wait_6 <= '0';
+			wait until falling_edge(clock);
+			clk_count <= clk_count + 1;
+			print_out;
+
+			wait until rising_edge(clock); --Memory Enabled (Cycle 11)
+			start <= '0';
+			wait until falling_edge(clock);
+			clk_count <= clk_count + 1;
+			print_out;
+
+			for c in 1 to 5 loop -- (Cycles 12-17)
+				wait until rising_edge(clock); 
+				wait until falling_edge(clock);
+				clk_count <= clk_count + 1;
+				print_out;
+			end loop; 
+
+			wait until rising_edge(clock); -- (Cycle 18)
+			wait_6 <= '1';
+			wait until falling_edge(clock);
+			clk_count <= clk_count + 1;
+			print_out;
+		
+			wait until rising_edge(clock); -- (Cycle 19) - byte Capture stage
+			wait_6 <= '0';
+			wait until falling_edge(clock);
+			clk_count <= clk_count + 1;
+			print_out;
+
+			for c in 1 to 5 loop -- (Cycles 20-24) RD_Gap for 5 cycles
+				wait until rising_edge(clock); 
+				wait until falling_edge(clock);
+				clk_count <= clk_count + 1;
+				print_out;
+			end loop; 
+
+			wait until rising_edge(clock); -- (Cycle 25 )- Block refill complete and waiting for rising edge
+			wait_6 <= '1';
+			wait until falling_edge(clock);
+			clk_count <= clk_count + 1;
+			print_out;
+
+			wait until rising_edge(clock);
+			wait until falling_edge(clock);
+			clk_count <= clk_count + 1;
+			print_out;
+			wait;
+		end process io_process;
+	end testbench;
+			
 
 
 

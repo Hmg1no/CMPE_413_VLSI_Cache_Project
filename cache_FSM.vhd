@@ -106,15 +106,18 @@ architecture structural of cache_FSM is
     for all : or_3 use entity work.or_3(structural);
 
     -- Output States (Q)
-    signal q_idle, q_rd, q_rd_hit, q_rd_miss, q_rd_fill, q_rd_wait : std_logic :='0'; 
+    signal q_idle: std_logic := '1'; 
+    signal q_rd, q_rd_hit, q_rd_miss, q_rd_fill, q_rd_wait : std_logic :='0'; 
     signal q_rd_gap, q_rd_done, q_wr, q_wr_hit, q_wr_miss: std_logic := '0'; 
 
     -- Next State (Nx)
     signal nx_idle, nx_rd, nx_rd_hit, nx_rd_miss, nx_rd_fill, nx_rd_wait : std_logic := '0';
     signal nx_rd_gap, nx_rd_done, nx_wr, nx_wr_hit, nx_wr_miss: std_logic := '0';
 
+
+    
     -- Inverted signals
-    signal start_n, rd_wr_n, hit_n, wait_6_n: std_logic;
+    signal start_n, rd_wr_n, hit_n, wait_6_n, reset_n: std_logic;
 
     -- Conditional signals 
     -- idle_hold: In idle state and CPU hasn't initiated a process (q & ~start)
@@ -130,8 +133,8 @@ architecture structural of cache_FSM is
         i_rd_wr: inv port map(in1 => rd_wr, out1 => rd_wr_n);
         i_hit: inv port map(in1 => hit, out1 => hit_n);
         i_wait6: inv port map(in1 => wait_6, out1 => wait_6_n);
+        i_reset: inv port map(in1 => reset, out1 => reset_n);
     
-
 
         -- Next State combinations
         -- Nx_rd = Q_idle & start & rd_wr
@@ -171,6 +174,7 @@ architecture structural of cache_FSM is
         g_idle_hold : and_2 port map(in1 => q_idle, in2 => start_n, out1 => idle_hold);
         g_idle_return : or_3 port map(in1 => q_rd_hit, in2 => q_wr_hit, in3 => q_wr_miss, out1 =>idle_return);
         g_Nx_idle : or_3 port map(in1 => reset, in2 => idle_hold, in3 => idle_return, out1 =>Nx_idle);
+
 
         -- State transitions using D-FF 
         ff_idle  : dff port map (d => nx_idle, clk => clk, q => q_idle, qbar => open);
