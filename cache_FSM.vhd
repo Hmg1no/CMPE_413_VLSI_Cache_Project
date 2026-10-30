@@ -41,7 +41,7 @@ entity cache_FSM is
 
     );
 
-end entity cache_FSM;
+end entity;
 
 -- Archtectural Definitions 
 
@@ -64,7 +64,7 @@ architecture structural of cache_FSM is
         );
     end component;
 
-    component and2
+    component and_2
         port(
             in0: in std_logic;
             in1: in std_logic;
@@ -72,7 +72,7 @@ architecture structural of cache_FSM is
         );
     end component;
 
-    component and3
+    component and_3
         port(
             in1: in std_logic;
             in2: in std_logic;
@@ -81,7 +81,7 @@ architecture structural of cache_FSM is
         );
     end component;
 
-    component or2
+    component or_2
         port(
             in0: in std_logic;
             in1: in std_logic;
@@ -89,7 +89,7 @@ architecture structural of cache_FSM is
         );
     end component;
 
-    component or3
+    component or_3
         port(
             in0: in std_logic;
             in1: in std_logic;
@@ -100,10 +100,10 @@ architecture structural of cache_FSM is
 
     for all : dff use entity work.dff(structural);
     for all : inv use entity work.inv(structural);
-    for all : and2 use entity work.and2(structural);
-    for all : and3 use entity work.and3(structural);
-    for all : or2 use entity work.or2(structural);
-    for all : or3 use entity work.or3(structural);
+    for all : and_2 use entity work.and_2(structural);
+    for all : and_3 use entity work.and_3(structural);
+    for all : or_2 use entity work.or_2(structural);
+    for all : or_3 use entity work.or_3(structural);
 
     -- Output States (Q)
     signal q_idle, q_rd, q_rd_hit, q_rd_miss, q_rd_fill, q_rd_wait : std_logic; 
