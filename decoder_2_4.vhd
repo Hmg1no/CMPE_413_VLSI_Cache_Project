@@ -57,7 +57,7 @@ begin
     y2: and_3 port map(in1 => dec_sel(1), in2 => sel0_n, in3 => enable, out1 => y_out(2));
     y3: and_3 port map(in1 => dec_sel(1), in2 => dec_sel(0), in3 => enable, out1 => y_out(3));
 
-end architecture structural; 
+end structural; 
 
 
 

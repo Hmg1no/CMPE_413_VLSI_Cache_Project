@@ -3,3 +3,6 @@
 work/
 *.o
 *.cf
+*.d
+*.log
+*.history
