@@ -4,8 +4,6 @@
 -- Author: Cary Gerhardt
 -- Created On: 10/29/2026
 --
--- 2-to-1 multiplexer built from two transmission gates.
--- sel = '0' passes in0, sel = '1' passes in1.
 --
 library STD;
 library IEEE;
