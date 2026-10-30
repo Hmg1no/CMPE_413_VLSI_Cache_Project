@@ -40,5 +40,7 @@ begin
     latch3: Dlatch port map(d => data_d(3), clk => cpu_en, q => data_q(3), qbar => open);
     latch4: Dlatch port map(d => data_d(4), clk => cpu_en, q => data_q(4), qbar => open);
     latch5: Dlatch port map(d => data_d(5), clk => cpu_en, q => data_q(5), qbar => open);
+    latch6: Dlatch port map(d => data_d(6), clk => cpu_en, q => data_q(6), qbar => open);
+    latch7: Dlatch port map(d => data_d(7), clk => cpu_en, q => data_q(7), qbar => open);
 
 end structural;

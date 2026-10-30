@@ -11,7 +11,7 @@ use IEEE.std_logic_1164.all;
 entity chip is
     port(
         cpu_add : in std_logic_vector(5 downto 0);
-        cpu_data : in std_logic_vector(7 downto 0);
+        cpu_data : inout std_logic_vector(7 downto 0);
         cpu_rd_wrn : in std_logic;
         start : in std_logic;
         clk : in std_logic;
@@ -77,8 +77,9 @@ architecture structural of chip is
 
     component mem_addr_latch
         port(
-            addr_d : in std_logic_vector(5 downto 0);
+            addr_d : in std_logic_vector(3 downto 0);
             mem_en : in std_logic;
+            gnd : in std_logic;
             addr_q : out std_logic_vector(5 downto 0)
         );
     end component;
@@ -137,7 +138,7 @@ architecture structural of chip is
     for all : decoder_2_4 use entity work.decoder_2_4(structural);
     for all : hit_miss use entity work.hit_miss(structural);
 
-    
+
 begin
 
 

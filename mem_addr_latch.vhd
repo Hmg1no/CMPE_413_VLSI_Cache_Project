@@ -47,8 +47,8 @@ begin
 
     inv0: inv port map(in1 => mem_en, out1 => mem_en_not);
         
-    tx0: tx port map(sel => gnd, selnot => gnd, input => gnd, output => addr_q(0));
-    tx1: tx port map(sel => gnd, selnot => gnd, input => gnd, output => addr_q(1));
+    tx0: tx port map(sel => mem_en, selnot => mem_en_not, input => gnd, output => addr_q(0));
+    tx1: tx port map(sel => mem_en, selnot => mem_en_not, input => gnd, output => addr_q(1));
     tx2: tx port map(sel => mem_en, selnot => mem_en_not, input => addr_d(0), output => addr_q(2));
     tx3: tx port map(sel => mem_en, selnot => mem_en_not, input => addr_d(1), output => addr_q(3));
     tx4: tx port map(sel => mem_en, selnot => mem_en_not, input => addr_d(2), output => addr_q(4));

@@ -29,7 +29,7 @@ architecture structural of add_reg is
             d : in std_logic;
             load : in std_logic;
             clk : in std_logic;
-            rst : in std_logic;
+            rst_n : in std_logic;
             q : out std_logic
         );
     end component;
@@ -49,11 +49,11 @@ architecture structural of add_reg is
 begin
 
     inv1: inv port map(in1 => reset, out1 => rst_n);
-    reg0: reg port map(d => addr_d(0), load => load, clk => clk, rst => rst_n, q => addr_q(0));
-    reg1: reg port map(d => addr_d(1), load => load, clk => clk, rst => rst_n, q => addr_q(1));
-    reg2: reg port map(d => addr_d(2), load => load, clk => clk, rst => rst_n, q => addr_q(2));
-    reg3: reg port map(d => addr_d(3), load => load, clk => clk, rst => rst_n, q => addr_q(3));
-    reg4: reg port map(d => addr_d(4), load => load, clk => clk, rst => rst_n, q => addr_q(4));
-    reg5: reg port map(d => addr_d(5), load => load, clk => clk, rst => rst_n, q => addr_q(5));
+    reg0: reg port map(d => addr_d(0), load => load, clk => clk, rst_n => rst_n, q => addr_q(0));
+    reg1: reg port map(d => addr_d(1), load => load, clk => clk, rst_n => rst_n, q => addr_q(1));
+    reg2: reg port map(d => addr_d(2), load => load, clk => clk, rst_n => rst_n, q => addr_q(2));
+    reg3: reg port map(d => addr_d(3), load => load, clk => clk, rst_n => rst_n, q => addr_q(3));
+    reg4: reg port map(d => addr_d(4), load => load, clk => clk, rst_n => rst_n, q => addr_q(4));
+    reg5: reg port map(d => addr_d(5), load => load, clk => clk, rst_n => rst_n, q => addr_q(5));
 
 end structural;
