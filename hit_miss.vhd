@@ -27,14 +27,23 @@ architecture structural of hit_miss is
         );
     end component;
 
+    component xnor2
+        port(
+            in1 : in std_logic;
+            in2 : in std_logic;
+            out1 : out std_logic
+        );
+    end component;
+
     for all : and_2 use entity work.and_2(structural);
+    for all : xnor2 use entity work.xnor2(structural);
 
     signal match_0, match_1, tag_match : std_logic;
 
 begin
 
-    and0: and_2 port map(in1 => cpu_tag(0), in2 => cache_tag(0), out1 => match_0);
-    and1: and_2 port map(in1 => cpu_tag(1), in2 => cache_tag(1), out1 => match_1);
+    xnor0: xnor2 port map(in1 => cpu_tag(0), in2 => cache_tag(0), out1 => match_0);
+    xnor1: xnor2 port map(in1 => cpu_tag(1), in2 => cache_tag(1), out1 => match_1);
     t_match: and_2 port map(in1 => match_0, in2 => match_1, out1 => tag_match);
     and3: and_2 port map(in1 => valid, in2 => tag_match, out1 => hit);
 
