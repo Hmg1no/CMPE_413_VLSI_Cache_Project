@@ -3,7 +3,7 @@
 -- Design: Cache Controller FSM
 -- File : cache_FSM.vhd
 -- Description: This file contains the FSM for the cache controller. It handles the states and transitions for cache operations.
--- It usesa write through with no write allocate policy, operating on the negative clock edges.
+-- It uses a write through with no write allocate policy, operating on the negative clock edges.
 
 
 Library ieee  ;
