@@ -30,7 +30,7 @@ architecture structural of reg is
             d: in std_logic;
             clk: in std_logic;
             q: out std_logic;
-            q_bar: out std_logic
+            qbar: out std_logic
         );
     end component;
 
@@ -69,7 +69,7 @@ begin
 
     mux1: mux_2_1 port map(in0 => q_int, in1 => d, sel => load, out1 => mux_out);
     and1: and_2 port map(in1 => mux_out, in2 => rst_n, out1 => and_out);
-    dff1: dff port map(d => and_out, clk => clk, q => q_int, q_bar => open);
+    dff1: dff port map(d => and_out, clk => clk, q => q_int, qbar => open);
     q <= q_int;
 
 end structural;

@@ -13,32 +13,45 @@ use IEEE.std_logic_1164.all;
 
 entity mem_addr_latch is
     port(
-        addr_d : in std_logic_vector(5 downto 0);
+        addr_d : in std_logic_vector(3 downto 0);
         mem_en : in std_logic;
+        gnd : in std_logic;
         addr_q : out std_logic_vector(5 downto 0)
     );
 end mem_addr_latch;
 
 architecture structural of mem_addr_latch is
 
-    component Dlatch
+    component inv
         port(
-            d : in std_logic;
-            clk : in std_logic;
-            q : out std_logic;
-            qbar : out std_logic
+            in1: in std_logic;
+            out1: out std_logic
         );
     end component;
 
-    for all: Dlatch use entity work.Dlatch(structural);
+    component tx
+        port(
+            sel: in std_logic;
+            selnot: in std_logic;
+            input: in std_logic;
+            output: out std_logic
+        );
+    end component;
+
+    for all : inv use entity work.inv(structural);
+    for all : tx use entity work.tx(structural);
+
+    signal mem_en_not : std_logic;
 
 begin
 
-    latch0: Dlatch port map(d => addr_d(0), clk => mem_en, q => addr_q(0), qbar => open);
-    latch1: Dlatch port map(d => addr_d(1), clk => mem_en, q => addr_q(1), qbar => open);
-    latch2: Dlatch port map(d => addr_d(2), clk => mem_en, q => addr_q(2), qbar => open);
-    latch3: Dlatch port map(d => addr_d(3), clk => mem_en, q => addr_q(3), qbar => open);
-    latch4: Dlatch port map(d => addr_d(4), clk => mem_en, q => addr_q(4), qbar => open);
-    latch5: Dlatch port map(d => addr_d(5), clk => mem_en, q => addr_q(5), qbar => open);
+    inv0: inv port map(in1 => mem_en, out1 => mem_en_not);
+        
+    tx0: tx port map(sel => gnd, selnot => gnd, input => gnd, output => addr_q(0));
+    tx1: tx port map(sel => gnd, selnot => gnd, input => gnd, output => addr_q(1));
+    tx2: tx port map(sel => mem_en, selnot => mem_en_not, input => addr_d(0), output => addr_q(2));
+    tx3: tx port map(sel => mem_en, selnot => mem_en_not, input => addr_d(1), output => addr_q(3));
+    tx4: tx port map(sel => mem_en, selnot => mem_en_not, input => addr_d(2), output => addr_q(4));
+    tx5: tx port map(sel => mem_en, selnot => mem_en_not, input => addr_d(3), output => addr_q(5));
 
 end structural;
