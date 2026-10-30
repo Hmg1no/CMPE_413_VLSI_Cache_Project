@@ -106,8 +106,8 @@ architecture structural of cache_FSM is
     for all : or_3 use entity work.or_3(structural);
 
     -- Output States (Q)
-    signal q_idle, q_rd, q_rd_hit, q_rd_miss, q_rd_fill, q_rd_wait : std_logic; 
-    signal q_rd_gap, q_rd_done, q_wr, q_wr_hit, q_wr_miss: std_logic; 
+    signal q_idle, q_rd, q_rd_hit, q_rd_miss, q_rd_fill, q_rd_wait : std_logic :='0'; 
+    signal q_rd_gap, q_rd_done, q_wr, q_wr_hit, q_wr_miss: std_logic := '0'; 
 
     -- Next State (Nx)
     signal nx_idle, nx_rd, nx_rd_hit, nx_rd_miss, nx_rd_fill, nx_rd_wait : std_logic := '0';
