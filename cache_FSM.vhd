@@ -6,7 +6,7 @@
 -- It usesa write through with no write allocate policy, operating on the negative clock edges.
 
 
-library ieee;
+Library ieee  ;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 
