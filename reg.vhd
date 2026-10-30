@@ -1,4 +1,10 @@
-
+--
+-- Entity: reg
+-- Architecture : structural
+-- Author: Cary Gerhardt
+-- Created On: 10/29/2026
+--
+--
 
 library std;
 library IEEE;
@@ -10,7 +16,7 @@ entity reg is
         d : in std_logic;
         load : in std_logic;
         clk : in std_logic;
-        rst : in std_logic;
+        rst_n : in std_logic;
         q : out std_logic
 
     );
@@ -57,11 +63,10 @@ architecture structural of reg is
     for all: inv use entity work.inv(structural);
     for all: and2 use entity work.and2(structural);
 
-signal mux_out, and_out ,q_int, rst_n : std_logic;
+signal mux_out, and_out ,q_int : std_logic;
 
 begin
 
-    inv1: inv port map(in1 => rst, out1 => rst_n);
     mux1: mux_2_1 port map(in0 => q_int, in1 => d, sel => load, out1 => mux_out);
     and1: and2 port map(in0 => mux_out, in1 => rst_n, out1 => and_out);
     dff1: dff port map(d => and_out, clk => clk, q => q_int, q_bar => open);

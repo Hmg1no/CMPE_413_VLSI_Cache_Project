@@ -1,9 +1,8 @@
--- Entity: in_reg
+-- Entity: add_reg
 -- Architecture: structural 
--- Author: Hazael Magino
+-- Author: Cary Gerhardt
 -- Created: 10/29/2026
--- Decription: 8-bit 2to1 multiplexer built from 8 instances of 1-bit MUX (mux_2_1).
--- Sel = 0 passes 8 bt in0, sel = 1 pass 8 bit in1.
+-- Decription: 6-bit address register for CPU data path.  Built from 6 instances of 1-bit register (reg).
 
 
 library std;
@@ -17,7 +16,7 @@ entity add_reg is
         load : in std_logic;
         clk : in std_logic;
         reset : in std_logic;
-        addr_q : out std_logic_vector(7 downto 0)
+        addr_q : out std_logic_vector(5 downto 0)
 
     );
 
@@ -25,23 +24,36 @@ end add_reg;
 
 architecture structural of add_reg is
 
-    component dff
+    component reg
         port(
-            d: in std_logic;
-            clk: in std_logic;
-            reset: in std_logic;
-            q: out std_logic
+            d : in std_logic;
+            load : in std_logic;
+            clk : in std_logic;
+            rst : in std_logic;
+            q : out std_logic
         );
     end component;
 
-    for all: dff use entity work.dff(structural);
+    component inv
+        port(
+            in1 : in std_logic;
+            out1 : out std_logic
+        );
+    end component;
+
+    for all: reg use entity work.reg(structural);
+    for all: inv use entity work.inv(structural);
+
+    signal rst_n : std_logic;
 
 begin
-    dff0: dff port map(d => addr_d(0), clk => clk, reset => reset, q => addr_q(0));
-    dff1: dff port map(d => addr_d(1), clk => clk, reset => reset, q => addr_q(1));
-    dff2: dff port map(d => addr_d(2), clk => clk, reset => reset, q => addr_q(2));
-    dff3: dff port map(d => addr_d(3), clk => clk, reset => reset, q => addr_q(3));
-    dff4: dff port map(d => addr_d(4), clk => clk, reset => reset, q => addr_q(4));
-    dff5: dff port map(d => addr_d(5), clk => clk, reset => reset, q => addr_q(5));
+
+    inv1: inv port map(in1 => reset, out1 => rst_n);
+    reg0: reg port map(d => addr_d(0), load => load, clk => clk, rst => rst_n, q => addr_q(0));
+    reg1: reg port map(d => addr_d(1), load => load, clk => clk, rst => rst_n, q => addr_q(1));
+    reg2: reg port map(d => addr_d(2), load => load, clk => clk, rst => rst_n, q => addr_q(2));
+    reg3: reg port map(d => addr_d(3), load => load, clk => clk, rst => rst_n, q => addr_q(3));
+    reg4: reg port map(d => addr_d(4), load => load, clk => clk, rst => rst_n, q => addr_q(4));
+    reg5: reg port map(d => addr_d(5), load => load, clk => clk, rst => rst_n, q => addr_q(5));
 
 end structural;
