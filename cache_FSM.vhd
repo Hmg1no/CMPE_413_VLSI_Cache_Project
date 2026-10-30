@@ -134,7 +134,7 @@ architecture structural of cache_FSM is
     -- idle return: When write hit updates completely, or Write miss occurs this goes high
     --              (read hit returns to idle through idle_hold)
     signal ready, idle_hold, rd_hit, wait_hold, wait_exit, gap_loop, idle_return: std_logic;
-    signal miss_or_wait, fill_or_gap: std_logic;
+    signal miss_or_wait, fill_or_gap, fill_wr: std_logic;
 
     begin
         -- Inverted signals
@@ -236,8 +236,13 @@ architecture structural of cache_FSM is
         -- mem_en = Q_rd_miss
         mem_en <= q_rd_miss; 
 
-        --wr_next = Q_rd_fill | Q_wr_hit
-        g_wr_next : or_2 port map (in1 => q_rd_fill, in2 =>q_wr_hit, out1 => wr_next);
+        --wr_next = (Q_rd_fill & clk) | Q_wr_hit
+        -- The refill write starts on the rising edge, half a clock after RD_FILL begins, because the counter
+        -- moves the byte select on that same falling edge. Starting the write on the falling edge briefly
+        -- opened the previous byte's cells and wrote the new byte into them. It ends on the falling edge,
+        -- before memory changes the data. No glitch: clk is low when Q_rd_fill rises, and falls before it does.
+        g_fill_wr : and_2 port map (in1 => q_rd_fill, in2 => clk, out1 => fill_wr);
+        g_wr_next : or_2 port map (in1 => fill_wr, in2 =>q_wr_hit, out1 => wr_next);
 
         --mux_sel = Q_rd_fill | Q_rd_gap
         -- Stays on through RD_GAP so the write data and byte select don't change on the edge
