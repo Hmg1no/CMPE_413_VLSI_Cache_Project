@@ -19,14 +19,8 @@ end decoder_2_4;
 
 architecture structural of decoder_2_4 is
 
-  -- TODO: component declarations and internal signals.
 
 begin
 
-  -- TODO: write the truth table, then one equation per output.
-  --   * dout(0) = ?  ...  dout(3) = ?
-  --   * How many inverters do you need?
-  --   * Do you need an enable input, or can the cell's CE logic
-  --     combine block and byte selects instead?
 
 end structural;
