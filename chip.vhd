@@ -107,7 +107,18 @@ architecture structural of chip is
             out_en : out std_logic;
             mem_en : out std_logic;
             mux_sel : out std_logic;
-            wr_next : out std_logic
+            wr_next : out std_logic;
+            cnt_en : out std_logic
+        );
+    end component;
+
+    component counter_4
+        port(
+            clk : in std_logic;
+            reset : in std_logic;
+            cnt_en : in std_logic;
+            cnt : out std_logic_vector(3 downto 0);
+            wait_6 : out std_logic
         );
     end component;
 
@@ -132,6 +143,7 @@ architecture structural of chip is
     for all : add_reg use entity work.add_reg(structural);
     for all : data_reg use entity work.data_reg(structural);
     for all : cache_array use entity work.cache_array(structural);
+    for all : counter_4 use entity work.counter_4(structural);
     for all : mem_addr_latch use entity work.mem_addr_latch(structural);
     for all : mux2_8 use entity work.mux2_8(structural);
     for all : cache_FSM use entity work.cache_FSM(structural);
