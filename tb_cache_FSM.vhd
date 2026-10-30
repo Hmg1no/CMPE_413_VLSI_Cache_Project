@@ -33,7 +33,7 @@ architecture testbench of tb_cache_FSM is
         );
     end component;
 
-    for uut : cache_FSM use entity work.cache_FSM(structural);
+    for uut : cf1 use entity work.cache_FSM(structural);
 
     -- Default signal values
     signal clk : std_logic := '0';
@@ -51,4 +51,66 @@ architecture testbench of tb_cache_FSM is
     signal mux_sel : std_logic;
     signal wr_next : std_logic;
 
-    constant clk_p : time
+    constant clk_counr : integer := 0;
+
+    procedure print_out is 
+        variable out_l : line; 
+    begin
+        write(out_1, string'("Clock: "));
+        write(out_line, string'(" Clock: ")); 
+		write(out_line, clk_count); 
+		write(out_line, string'(" | Start: ")); 
+		write(out_line, start); 
+		write(out_line, string'(" | R/W: ")); 
+		write(out_line, rd_wr); 
+		write(out_line, string'(" | Hit: ")); 
+		write(out_line, hit); 
+		write(out_line, string'(" | Wait6 count: ")); 
+		write(out_line, wait_6); 
+		write(out_line, string'(" | Reset: ")); 
+		write(out_line, reset); writeline(output, out_line);
+
+		write(out_line, string'("________________________________"));
+		writeline(output, out_line);
+	end procedure
+
+	begin
+		clk <= clock;
+
+		cf1: cache_FSM
+			port(
+				clk => clk,
+				reset => reset,
+				start => start, 
+				rd_wr => rd_wr,
+				hit => hit, 
+				wait_6 => wait_6,
+				bust => busy, 
+				in_latch => in_latch,
+				out_latch => out_latch,
+				out_en => out_en,
+				mem_en => mem_en,
+				mux_sel => mux_sel,
+				wr_next => wr_next
+			);
+		
+	--CLOCK GEN
+	clk_run : process
+	begin
+		clock <= not clk after 5ns;
+		wait for 10 ns;
+	end process clk_run; 
+		
+
+	io_process : process
+	begin
+		reset <= '1';
+		wait until raising_edge(clock);
+		wait until falling_edge(clock);
+		clk_count <= clk_count + 1; 
+		print_out; 
+		reset <= '0';
+		
+
+
+
