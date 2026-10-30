@@ -110,8 +110,8 @@ architecture structural of cache_FSM is
     signal q_rd_gap, q_rd_done, q_wr, q_wr_hit, q_wr_miss: std_logic; 
 
     -- Next State (Nx)
-    signal nx_idle, nx_rd, nx_rd_hit, nx_rd_miss, nx_rd_fill, nx_rd_wait : std_logic;
-    signal nx_rd_gap, nx_rd_done, nx_wr, nx_wr_hit, nx_wr_miss: std_logic;
+    signal nx_idle, nx_rd, nx_rd_hit, nx_rd_miss, nx_rd_fill, nx_rd_wait : std_logic := '0';
+    signal nx_rd_gap, nx_rd_done, nx_wr, nx_wr_hit, nx_wr_miss: std_logic := '0';
 
     -- Inverted signals
     signal start_n, rd_wr_n, hit_n, wait_6_n: std_logic;
@@ -130,6 +130,7 @@ architecture structural of cache_FSM is
         i_rd_wr: inv port map(in1 => rd_wr, out1 => rd_wr_n);
         i_hit: inv port map(in1 => hit, out1 => hit_n);
         i_wait6: inv port map(in1 => wait_6, out1 => wait_6_n);
+    
 
 
         -- Next State combinations
