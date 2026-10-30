@@ -74,6 +74,18 @@ architecture testbench of tb_cache_FSM is
 		write(out_line, reset); writeline(output, out_line);
 
 		write(out_line, string'("________________________________"));
+		
+		write(out_line, string'(" | Busy: ")); 
+		write(out_line, busy); 
+		write(out_line, string'(" | MemEn: ")); 
+		write(out_line, mem_en); 
+		write(out_line, string'(" | MuxSel: ")); 
+		write(out_line, mux_sel); 
+		write(out_line, string'(" | WrNext: ")); 
+		write(out_line, wr_next); 
+		write(out_line, string'(" | OutEn: ")); 
+		write(out_line, out_en);
+
 		writeline(output, out_line);
 	end print_out;
 
