@@ -91,9 +91,9 @@ architecture structural of cache_FSM is
 
     component or_3
         port(
-            in0: in std_logic;
             in1: in std_logic;
             in2: in std_logic;
+            in3: in std_logic;
             out1: out std_logic 
         );
     end component;
@@ -168,8 +168,8 @@ architecture structural of cache_FSM is
 
         --Nx_Idle = reset | (Q_idle & ~start) | Q_rd_hit | Q_wr_hit | or Q_wr_miss 
         g_idle_hold : and_2 port map(in1 => q_idle, in2 => start_n, out1 => idle_hold);
-        g_idle_return : or_3 port map(in1 => q_rd_hit, in2 => q_wr_hit, in2 => q_wr_miss, out1 =>idle_return);
-        g_Nx_idle : or_3 port map(in1 => reset, in2 => idle_hold, in2 => idle_return, out1 =>Nx_idle);
+        g_idle_return : or_3 port map(in1 => q_rd_hit, in2 => q_wr_hit, in3 => q_wr_miss, out1 =>idle_return);
+        g_Nx_idle : or_3 port map(in1 => reset, in2 => idle_hold, in3 => idle_return, out1 =>Nx_idle);
 
         -- State transitions using D-FF 
         ff_idle  : dff port map (d => nx_idle, clk => clk, q => q_idle, qbar => open);
