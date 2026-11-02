@@ -41,6 +41,7 @@ block_gui:
 	$(VIVADO) -source vivado_block_sim.tcl -mode batch &
 array_gui:
 	$(VIVADO) -source vivado_array_sim.tcl -mode batch &
+##### HAZAEL: Put the FSM Testbench and Waveform viewing output below this line, review the above structure to compile properly
 
 
 clean:
