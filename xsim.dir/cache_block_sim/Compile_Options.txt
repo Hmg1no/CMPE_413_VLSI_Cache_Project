@@ -1,0 +1,1 @@
+"cache_block_tb" -debug "typical" -s "cache_block_sim" 

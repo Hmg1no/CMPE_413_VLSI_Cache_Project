@@ -1,18 +1,10 @@
-# CMPE 413 cache project: build and simulate with GHDL, view waveforms with GTKWave
-#
-#   make                      run every testbench
-#   make cache_test           run one testbench (cache_test, chip_test, tb_cache_FSM)
-#   make wave TB=chip_test    run a testbench and open its waveform in GTKWave
-#   make clean                delete the work library, executables and waveforms
-#
-# Each testbench writes <name>.vcd in this folder. Run make from this folder,
-# since the testbenches open ./cache_in.txt and ./chip_in.txt.
-
 SCRIPT := ../launch_cadence_xrun.sh
-
+VIVADO := /umbc/software/scripts/launch_xilinx_vivado.sh
 TOP_CHIP := chip_test
 TOP_CACHE := cache_test
 TOP_FSM := tb_cache_FSM
+TOP_CELL := cache_cell_tb
+TOP_BLOCK := cache_block_tb
 
 CMD_SIM := sim.run
 # Gates and storage primitives
@@ -37,7 +29,21 @@ cache:
 	$(SCRIPT) -top $(TOP_CACHE) $(PRIMS) $(ARRAY) $(TOP_CACHE).vhd -input $(CMD_SIM) -access $(ACCESS)
 fsm:
 	$(SCRIPT) -top $(TOP_FSM) $(FILES) $(TOP_FSM).vhd -input $(CMD_SIM) -access $(ACCESS)
+cell:
+	$(SCRIPT) -top $(TOP_CELL) $(PRIMS) cache_cell.vhd $(TOP_CELL).vhd -input $(CMD_SIM) -access $(ACCESS)
+block:
+	$(SCRIPT) -top $(TOP_BLOCK) $(PRIMS) cache_cell.vhd cache_byte.vhd cache_tag.vhd cache_block.vhd $(TOP_BLOCK).vhd -input $(CMD_SIM) -access $(ACCESS)
+cache_gui:
+	$(VIVADO) -source vivado_sim.tcl -mode batch &
+cell_gui:
+	$(VIVADO) -source vivado_cell_sim.tcl -mode batch &
+block_gui:
+	$(VIVADO) -source vivado_block_sim.tcl -mode batch &
+array_gui:
+	$(VIVADO) -source vivado_array_sim.tcl -mode batch &
+
+
 clean:
-	rm -rf xcelium.d xrun.key xrun.log waves.shm .simvision xrun.history
+	rm -rf xcelium.d xrun.key *.log waves.shm .simvision xrun.history *.jou *.pb *.exe *.o *.vcd
 
 

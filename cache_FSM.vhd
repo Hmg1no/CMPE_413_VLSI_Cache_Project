@@ -118,16 +118,9 @@ architecture structural of cache_FSM is
     signal nx_idle, nx_rd, nx_rd_hit, nx_rd_miss, nx_rd_fill, nx_rd_wait : std_logic := '0';
     signal nx_rd_gap, nx_rd_done, nx_wr, nx_wr_hit, nx_wr_miss: std_logic := '0';
 
-<<<<<<< HEAD
-
-    
-    -- Inverted signals
-    signal start_n, rd_wr_n, hit_n, wait_6_n, reset_n: std_logic;
-=======
     -- Next State before reset (_r), ANDed with ~reset to get Nx
     signal nx_rd_r, nx_rd_hit_r, nx_rd_miss_r, nx_rd_fill_r, nx_rd_wait_r : std_logic;
     signal nx_rd_gap_r, nx_rd_done_r, nx_wr_r, nx_wr_hit_r, nx_wr_miss_r: std_logic;
->>>>>>> experimental_fsm
 
     -- Inverted signals
     signal start_n, rd_wr_n, hit_n, wait_6_n, reset_n: std_logic;
@@ -151,17 +144,10 @@ architecture structural of cache_FSM is
         i_hit: inv port map(in1 => hit, out1 => hit_n);
         i_wait6: inv port map(in1 => wait_6, out1 => wait_6_n);
         i_reset: inv port map(in1 => reset, out1 => reset_n);
-<<<<<<< HEAD
-    
-
-=======
-
-
 
         -- ready = Q_idle | Q_rd_hit
         g_ready : or_2 port map (in1 => q_idle, in2 => q_rd_hit, out1 => ready);
 
->>>>>>> experimental_fsm
         -- Next State combinations
         -- Nx_rd = ready & start & rd_wr
         g_Nx_rd: and_3 port map (in1 => ready, in2 => start, in3 => rd_wr, out1 => nx_rd_r);
