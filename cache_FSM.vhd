@@ -122,7 +122,7 @@ architecture structural of cache_FSM is
     signal nx_rd_gap_r, nx_rd_done_r, nx_wr_r, nx_wr_hit_r, nx_wr_miss_r: std_logic;
 
     -- Inverted signals
-    signal start_n, rd_wr_n, hit_n, wait_6_n, reset_n, clk_n: std_logic;
+    signal start_n, rd_wr_n, hit_n, wait_6_n, reset_n: std_logic;
 
     -- Conditional signals
     -- ready: In idle, or in read hit (busy is already low there, so the CPU can start a new request)
@@ -143,7 +143,6 @@ architecture structural of cache_FSM is
         i_hit: inv port map(in1 => hit, out1 => hit_n);
         i_wait6: inv port map(in1 => wait_6, out1 => wait_6_n);
         i_reset: inv port map(in1 => reset, out1 => reset_n);
-        i_clk: inv port map(in1 => clk, out1 => clk_n);
 
 
 
@@ -237,13 +236,18 @@ architecture structural of cache_FSM is
         -- mem_en = Q_rd_miss
         mem_en <= q_rd_miss; 
 
-        --wr_next = fill_wr | Q_wr_hit, fill_wr = Q_rd_fill sampled on the rising edge (dff on the inverted clock)
-        -- Spec "Read Miss": memory changes data on the falling edge, and the write is on for one clock cycle,
-        -- from the positive edge after the data is valid to the positive edge before the next byte.
-        -- The byte select (counter) and write data (mux_sel) are stable half a clock before and after the write.
+        --wr_next = fill_wr | Q_wr_hit, fill_wr = Q_rd_fill & clk
+        -- The refill write is only on while clk is high in RD_FILL, from the positive edge after the data is valid
+        -- to the next negative edge. Memory may change data on either edge (falling in chip_test.vhd, rising in
+        -- chip_test_stdout_orig.vhd), and each byte is held for 2 cycles, so the data is stable in that half cycle
+        -- either way. Holding the write to the next positive edge latched the next byte when memory changed data
+        -- on the rising edge.
+        -- Q_rd_fill and clk both fall on the negative edge, so the AND can't glitch high at the end of the write
+        -- (Q_rd_fill delayed by a dff on the inverted clock fell a delta after clk rose and wrote a glitch).
+        -- The byte select (cnt(2:1)) only changes on the negative edge between bytes, outside the write.
         -- Starting the write on the falling edge instead opened the previous byte's cells while the counter
         -- moved the byte select, and wrote the new byte into them.
-        ff_fill_wr : dff port map (d => q_rd_fill, clk => clk_n, q => fill_wr, qbar => open);
+        g_fill_wr : and_2 port map (in1 => q_rd_fill, in2 => clk, out1 => fill_wr);
         g_wr_next : or_2 port map (in1 => fill_wr, in2 =>q_wr_hit, out1 => wr_next);
 
         --mux_sel = Q_rd_fill | Q_rd_gap
