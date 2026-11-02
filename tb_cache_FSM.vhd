@@ -29,7 +29,8 @@ architecture testbench of tb_cache_FSM is
             out_en: out std_logic;
             mem_en: out std_logic;
             mux_sel: out std_logic;
-            wr_next: out std_logic
+            wr_next: out std_logic;
+            cnt_en: out std_logic
         );
     end component;
 
@@ -51,6 +52,7 @@ architecture testbench of tb_cache_FSM is
     signal mem_en : std_logic;
     signal mux_sel : std_logic;
     signal wr_next : std_logic;
+    signal cnt_en : std_logic;
 
     signal clk_count : integer := 0;
 
@@ -106,7 +108,8 @@ architecture testbench of tb_cache_FSM is
 				out_en => out_en,
 				mem_en => mem_en,
 				mux_sel => mux_sel,
-				wr_next => wr_next
+				wr_next => wr_next,
+				cnt_en => cnt_en
 			);
 		
 	--CLOCK GEN

@@ -25,7 +25,7 @@ ARRAY := cache_cell.vhd cache_byte.vhd cache_tag.vhd decoder_2_4.vhd \
 
 # Datapath, controller and top level
 CHIP  := mux2_8bit.vhd reg.vhd add_reg.vhd data_reg.vhd mem_addr_latch.vhd \
-         cpu_data_latch.vhd hit_miss.vhd cache_FSM.vhd chip.vhd
+         cpu_data_latch.vhd hit_miss.vhd counter_4.vhd cache_FSM.vhd chip.vhd
 
 FILES := $(PRIMS) $(ARRAY) $(CHIP)
 
