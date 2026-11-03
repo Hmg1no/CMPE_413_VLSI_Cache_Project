@@ -18,7 +18,7 @@ cat << EOF
 CMPE 413 - Cadence & Git Workflow Manager (README)
 ======================================================================
 USAGE:
-  ./cadence.sh [OPTION] [ARGUMENTS]
+  ./project.sh [OPTION] [ARGUMENTS]
 
 OPTIONS:
   -s,  --sync           Pull latest updates AND launch Cadence Virtuoso.
@@ -31,13 +31,13 @@ OPTIONS:
 
 EXAMPLES:
   1. Start session (Sync updates & open Virtuoso):
-     ./cadence.sh --sync
+     ./project.sh --sync
 
   2. Save and push your work when done:
-     ./cadence.sh --push "Completed decoder_2_4 schematic and symbol"
+     ./project.sh --push "Completed decoder_2_4 schematic and symbol"
 
   3. Check repository status:
-     ./cadence.sh --status
+     ./project.sh --status
 
 CONFIGURING USER PATHS:
   Edit variables at the top of 'cadence.sh' if your GL paths differ:
@@ -105,7 +105,7 @@ do_pull() {
     echo "✔ Repository successfully updated."
   else
     echo "⚠️ WARNING: Git pull encountered conflicts or uncommitted changes."
-    echo "   Run './cadence.sh --status' to inspect modified files."
+    echo "   Run '.project.sh --status' to inspect modified files."
   fi
 }
 
@@ -138,7 +138,7 @@ do_push() {
   if [ $? -eq 0 ]; then
     echo "✔ Changes successfully pushed to GitHub!"
   else
-    echo "❌ Error: Git push failed. Run './cadence.sh --status' to debug."
+    echo "❌ Error: Git push failed. Run '.project.sh --status' to debug."
   fi
 }
 
@@ -200,14 +200,14 @@ case "$1" in
     do_pull
     echo "----------------------------------------------------------------------"
     echo "Ready! Quick Commands:"
-    echo "  ./cadence.sh --sync                 -> Pull updates & open Virtuoso"
-    echo "  ./cadence.sh --push \"commit msg\"    -> Save & push your work"
-    echo "  ./cadence.sh --help                 -> View full README"
+    echo "  .project.sh --sync                 -> Pull updates & open Virtuoso"
+    echo "  .project.sh --push \"commit msg\"    -> Save & push your work"
+    echo "  .project.sh --help                 -> View full README"
     echo "======================================================================"
     ;;
   *)
     echo "❌ Invalid option: $1"
-    echo "Run './cadence.sh --help' for usage instructions."
+    echo "Run '.project.sh --help' for usage instructions."
     exit 1
     ;;
 esac
