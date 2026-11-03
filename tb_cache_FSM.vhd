@@ -122,8 +122,15 @@ architecture testbench of tb_cache_FSM is
 
 	io_process : process
 		variable c : integer;
+		variable banner_line : line;
 		begin
 			--Reset 
+			write(banner_line, string'(" "));
+			write(banner_line, string'(" "));
+			write(banner_line, string'("======== INITIALIZATION & RESET========="));
+			write(banner_line, string'(" "));
+			write(banner_line, string'(" "));
+			writeline(output, banner_line);
 			reset <= '1';
 			start <= '0';
 			rd_wr <= '0';
@@ -134,6 +141,12 @@ architecture testbench of tb_cache_FSM is
 			reset <= '0'; 
 		
 			--Read Hit (2 cycles)
+			write(banner_line, string'(" "));
+			write(banner_line, string'(" "));
+			write(banner_line, string'("======== SCENARIO 1: READ HIT ========="));
+			write(banner_line, string'(" "));
+			write(banner_line, string'(" "));
+			writeline(output, banner_line);
 			wait until rising_edge(clock);
 			start <= '1';
 			rd_wr <= '1';
@@ -149,9 +162,15 @@ architecture testbench of tb_cache_FSM is
 			print_out;
 
 			--Write Hit (3 cycles)
+			write(banner_line, string'(" "));
+			write(banner_line, string'(" "));
+			write(banner_line, string'("======== SCENARIO 2: WRITE HIT ========="));
+			write(banner_line, string'(" "));
+			write(banner_line, string'(" "));
+			writeline(output, banner_line);
 			wait until rising_edge(clock);
 			start <= '1';
-			rd_wr <= '1';
+			rd_wr <= '0';
 			hit <= '1';
 			wait until falling_edge(clock);
 			clk_count <= clk_count + 1;
@@ -169,6 +188,12 @@ architecture testbench of tb_cache_FSM is
 			print_out;
 
 			--Write Miss (3 cycles)
+			write(banner_line, string'(" "));
+			write(banner_line, string'(" "));
+			write(banner_line, string'("======== SCENARIO 3: WRITE MISS ========="));
+			write(banner_line, string'(" "));
+			write(banner_line, string'(" "));
+			writeline(output, banner_line);
 			wait until rising_edge(clock);
 			start <= '1';
 			rd_wr <= '0';
@@ -190,6 +215,12 @@ architecture testbench of tb_cache_FSM is
 
 
 			--Read Miss Refill (18 Cycles)
+			write(banner_line, string'(" "));
+			write(banner_line, string'(" "));
+			write(banner_line, string'("======== SCENARIO 4: READ MISS & REFILL ========="));
+			write(banner_line, string'(" "));
+			write(banner_line, string'(" "));
+			writeline(output, banner_line);
 			wait until rising_edge(clock); --10 Cycle
 			start <= '1';
 			rd_wr <= '1';
