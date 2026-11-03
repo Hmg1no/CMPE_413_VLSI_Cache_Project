@@ -1,0 +1,32 @@
+*.exe
+*.vcd
+work/
+*.o
+*.cf
+*.d
+*.log
+*.history
+
+# CRITICAL FOR CADENCE VIRTUOSO (OpenAccess Lock Files &amp; Session Logs)
+*.cdslck*
+cds.log*
+cds.key*
+lib.defs
+
+# Cadence Xrun / Spectre/ DRC/ LVS run artifacts
+xcelium.d/
+waves.shm/
+simvision.shm/
+spectre/
+pvs_run/
+pvtech.err
+xsim.dir/
+*.wdb
+*.jou
+*.pb
+
+# OS & Linux editor temp files
+*~
+.#*
+
+

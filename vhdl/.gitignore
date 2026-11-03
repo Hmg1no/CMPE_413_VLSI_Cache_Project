@@ -1,0 +1,8 @@
+*.exe
+*.vcd
+work/
+*.o
+*.cf
+*.d
+*.log
+*.history

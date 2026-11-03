@@ -1,0 +1,90 @@
+00000000    -- cycle 0: reset: clear all valid bits
+00
+00
+1
+00
+1
+0
+0
+1
+00000000    -- cycle 1: reset: clear all valid bits
+00
+00
+1
+00
+1
+0
+0
+1
+00000000    -- cycle 2: read blk0: expect VALID 0
+00
+00
+1
+00
+1
+0
+1
+0
+00000000    -- cycle 3: read blk1: expect VALID 0
+00
+00
+1
+00
+1
+0
+1
+0
+00000000    -- cycle 4: read blk2: expect VALID 0
+00
+00
+1
+00
+1
+0
+1
+0
+00000000    -- cycle 5: read blk3: expect VALID 0
+00
+00
+1
+00
+1
+0
+1
+0
+10100000    -- cycle 6: WRITE blk0 byte0 = A0, tag 10, valid 1
+00
+00
+0
+10
+0
+1
+0
+0
+10100000    -- cycle 7: read back blk0 byte0: expect 10100000
+00
+00
+1
+10
+1
+1
+1
+0
+10100001    -- cycle 8: WRITE blk0 byte1 = A1
+01
+00
+0
+00
+1
+0
+1
+0
+10100001    -- cycle 9: read back blk0 byte1: expect 10100001
+01
+00
+1
+00
+1
+0
+1
+0
