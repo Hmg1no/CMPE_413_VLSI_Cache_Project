@@ -25,6 +25,8 @@ xsim.dir/
 *.jou
 *.pb
 .Xil
+vhdlin.summary
+.cadence/
 
 # OS & Linux editor temp files
 *~
