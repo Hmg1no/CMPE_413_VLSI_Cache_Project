@@ -12,7 +12,7 @@ work/
 cds.log*
 cds.key*
 lib.defs
-
+.xm.db.*
 # Cadence Xrun / Spectre/ DRC/ LVS run artifacts
 xcelium.d/
 waves.shm/
