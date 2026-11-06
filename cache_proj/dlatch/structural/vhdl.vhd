@@ -1,5 +1,5 @@
 -- Created by @(#)$CDS: vhdlin version IC23.1-64b 06/21/2023 09:20 (cpgbld16) $
--- on Thu Nov  5 22:47:35 2026
+-- on Tue Nov  3 11:05:24 2026
 
 
 architecture structural of Dlatch is 
