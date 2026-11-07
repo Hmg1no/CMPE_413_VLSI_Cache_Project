@@ -1,9 +1,5 @@
 -- Created by @(#)$CDS: vhdlin version IC23.1-64b 06/21/2023 09:20 (cpgbld16) $
-<<<<<<< HEAD
 -- on Tue Nov  3 11:06:27 2026
-=======
--- on Fri Nov  6 14:38:40 2026
->>>>>>> 27ccd6f8a03383d7b0034187a01412655460b99f
 
 
 library STD;
