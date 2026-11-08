@@ -1,0 +1,3 @@
+cmpe_413_cache_project and_2 layout and_2
+cmpe_413_cache_project nand_2 layout nand_2
+cmpe_413_cache_project inv layout inv
