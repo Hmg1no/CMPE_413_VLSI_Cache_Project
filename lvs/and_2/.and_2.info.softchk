@@ -1,0 +1,7 @@
+cell: "and_2"
+selected net: "gnd!"
+rejected nets: "8" 
+contact layer:  "ptap"
+lower layer: "psubstrate"
+upper layer:  "pdiff_conn"
+command:  "sconnect pdiff_conn psubstrate -by ptap"
