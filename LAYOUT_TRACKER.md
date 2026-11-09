@@ -29,7 +29,7 @@ Cells are grouped bottom-up, so finish a level before starting the cells that de
 | Cell | Layout | DRC | LVS | Owner | Width × Height | Notes |
 |---|:---:|:---:|:---:|---|---|---|
 | `inv` | ✅ | ✅ | ✅ | | | Layout added in 6a52c32 |
-| `tx` | ⬜ | ⬜ | ⬜ | | | Transmission gate |
+| `tx` | ✅ | ✅ | ✅ | | | Transmission gate |
 | `and_2` | ✅ | ✅ | ✅ | | | |
 | `and_3` | ✅ | ✅ | ✅ | | | |
 | `or_2` | ✅ | ✅ | ✅ | | | |

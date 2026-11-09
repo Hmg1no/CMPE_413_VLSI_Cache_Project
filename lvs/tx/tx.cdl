@@ -1,0 +1,38 @@
+************************************************************************
+* auCdl Netlist:
+* 
+* Library Name:  cmpe_413_cache_project
+* Top Cell Name: tx
+* View Name:     schematic
+* Netlisted on:  Nov  9 12:28:49 2026
+************************************************************************
+
+*.BIPOLAR
+*.RESI = 2000 
+*.RESVAL
+*.CAPVAL
+*.DIOPERI
+*.DIOAREA
+*.EQUATION
+*.SCALE METER
+*.MEGA
+.PARAM
+
+*.GLOBAL vdd!
++        gnd!
+
+*.PIN vdd!
+*+    gnd!
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    tx
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT tx input output sel selnot
+*.PININFO input:I sel:I selnot:I output:O
+MPM0 output selnot input vdd! g45p1svt m=1 l=45n w=360n
+MNM0 output sel input gnd! g45n1svt m=1 l=45n w=240n
+.ENDS
+

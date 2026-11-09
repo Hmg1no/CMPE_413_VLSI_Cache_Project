@@ -1,0 +1,23 @@
+# XXXX: Net Cross Reference (nxf) (File format 2)
+# XXXX: Layout Primary tx
+# XXXX: End of header.
+% MP 4 MP 4 
+0 D 0 D
+0 G 0 G
+0 S 0 S
+0 B 0 B
+% MN 4 MN 4 
+0 D 0 D
+0 G 0 G
+0 S 0 S
+0 B 0 B
+% tx 6 tx 6 
+0 input 0 input
+0 X4/S_source_0 0 input
+0 X5/S_source_0 0 input
+0 output 0 output
+0 X4/D_drain_1 0 output
+0 sel 0 sel
+0 selnot 0 selnot
+0 vdd! 0 vdd!
+0 gnd! 0 gnd!

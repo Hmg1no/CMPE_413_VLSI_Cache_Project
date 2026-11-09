@@ -1,0 +1,182 @@
+Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.03s.
+*WARNING* LIB NCSU_Analog_Parts from File /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cds.lib Line 10 redefines
+LIB NCSU_Analog_Parts from File /afs/umbc.edu/software/cadence/design_kits/ncsu-cdk-1.6.0.beta/cdssetup/cds.lib
+Insert UNDEFINE NCSU_Analog_Parts
+before DEFINE NCSU_Analog_Parts
+    in /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cds.lib
+Or remove or comment out DEFINE NCSU_Analog_Parts
+    in /afs/umbc.edu/software/cadence/design_kits/ncsu-cdk-1.6.0.beta/cdssetup/cds.lib
+to suppress this warning message.
+*WARNING* LIB NCSU_Digital_Parts from File /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cds.lib Line 11 redefines
+LIB NCSU_Digital_Parts from File /afs/umbc.edu/software/cadence/design_kits/ncsu-cdk-1.6.0.beta/cdssetup/cds.lib
+Insert UNDEFINE NCSU_Digital_Parts
+before DEFINE NCSU_Digital_Parts
+    in /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cds.lib
+Or remove or comment out DEFINE NCSU_Digital_Parts
+    in /afs/umbc.edu/software/cadence/design_kits/ncsu-cdk-1.6.0.beta/cdssetup/cds.lib
+to suppress this warning message.
+*WARNING* LIB NCSU_TechLib_ami06 from File /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cds.lib Line 12 redefines
+LIB NCSU_TechLib_ami06 from File /afs/umbc.edu/software/cadence/design_kits/ncsu-cdk-1.6.0.beta/cdssetup/cds.lib
+Insert UNDEFINE NCSU_TechLib_ami06
+before DEFINE NCSU_TechLib_ami06
+    in /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cds.lib
+Or remove or comment out DEFINE NCSU_TechLib_ami06
+    in /afs/umbc.edu/software/cadence/design_kits/ncsu-cdk-1.6.0.beta/cdssetup/cds.lib
+to suppress this warning message.
+*WARNING* LIB NCSU_TechLib_ami16 from File /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cds.lib Line 13 redefines
+LIB NCSU_TechLib_ami16 from File /afs/umbc.edu/software/cadence/design_kits/ncsu-cdk-1.6.0.beta/cdssetup/cds.lib
+Insert UNDEFINE NCSU_TechLib_ami16
+before DEFINE NCSU_TechLib_ami16
+    in /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cds.lib
+Or remove or comment out DEFINE NCSU_TechLib_ami16
+    in /afs/umbc.edu/software/cadence/design_kits/ncsu-cdk-1.6.0.beta/cdssetup/cds.lib
+to suppress this warning message.
+*WARNING* LIB NCSU_TechLib_hp06 from File /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cds.lib Line 14 redefines
+LIB NCSU_TechLib_hp06 from File /afs/umbc.edu/software/cadence/design_kits/ncsu-cdk-1.6.0.beta/cdssetup/cds.lib
+Insert UNDEFINE NCSU_TechLib_hp06
+before DEFINE NCSU_TechLib_hp06
+    in /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cds.lib
+Or remove or comment out DEFINE NCSU_TechLib_hp06
+    in /afs/umbc.edu/software/cadence/design_kits/ncsu-cdk-1.6.0.beta/cdssetup/cds.lib
+to suppress this warning message.
+*WARNING* LIB NCSU_TechLib_tsmc02 from File /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cds.lib Line 15 redefines
+LIB NCSU_TechLib_tsmc02 from File /afs/umbc.edu/software/cadence/design_kits/ncsu-cdk-1.6.0.beta/cdssetup/cds.lib
+Insert UNDEFINE NCSU_TechLib_tsmc02
+before DEFINE NCSU_TechLib_tsmc02
+    in /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cds.lib
+Or remove or comment out DEFINE NCSU_TechLib_tsmc02
+    in /afs/umbc.edu/software/cadence/design_kits/ncsu-cdk-1.6.0.beta/cdssetup/cds.lib
+to suppress this warning message.
+*WARNING* LIB NCSU_TechLib_tsmc02d from File /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cds.lib Line 16 redefines
+LIB NCSU_TechLib_tsmc02d from File /afs/umbc.edu/software/cadence/design_kits/ncsu-cdk-1.6.0.beta/cdssetup/cds.lib
+Insert UNDEFINE NCSU_TechLib_tsmc02d
+before DEFINE NCSU_TechLib_tsmc02d
+    in /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cds.lib
+Or remove or comment out DEFINE NCSU_TechLib_tsmc02d
+    in /afs/umbc.edu/software/cadence/design_kits/ncsu-cdk-1.6.0.beta/cdssetup/cds.lib
+to suppress this warning message.
+*WARNING* LIB NCSU_TechLib_tsmc03 from File /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cds.lib Line 17 redefines
+LIB NCSU_TechLib_tsmc03 from File /afs/umbc.edu/software/cadence/design_kits/ncsu-cdk-1.6.0.beta/cdssetup/cds.lib
+Insert UNDEFINE NCSU_TechLib_tsmc03
+before DEFINE NCSU_TechLib_tsmc03
+    in /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cds.lib
+Or remove or comment out DEFINE NCSU_TechLib_tsmc03
+    in /afs/umbc.edu/software/cadence/design_kits/ncsu-cdk-1.6.0.beta/cdssetup/cds.lib
+to suppress this warning message.
+*WARNING* LIB NCSU_TechLib_tsmc03d from File /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cds.lib Line 18 redefines
+LIB NCSU_TechLib_tsmc03d from File /afs/umbc.edu/software/cadence/design_kits/ncsu-cdk-1.6.0.beta/cdssetup/cds.lib
+Insert UNDEFINE NCSU_TechLib_tsmc03d
+before DEFINE NCSU_TechLib_tsmc03d
+    in /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cds.lib
+Or remove or comment out DEFINE NCSU_TechLib_tsmc03d
+    in /afs/umbc.edu/software/cadence/design_kits/ncsu-cdk-1.6.0.beta/cdssetup/cds.lib
+to suppress this warning message.
+*WARNING* LIB NCSU_TechLib_tsmc04_4M2P from File /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cds.lib Line 19 redefines
+LIB NCSU_TechLib_tsmc04_4M2P from File /afs/umbc.edu/software/cadence/design_kits/ncsu-cdk-1.6.0.beta/cdssetup/cds.lib
+Insert UNDEFINE NCSU_TechLib_tsmc04_4M2P
+before DEFINE NCSU_TechLib_tsmc04_4M2P
+    in /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cds.lib
+Or remove or comment out DEFINE NCSU_TechLib_tsmc04_4M2P
+    in /afs/umbc.edu/software/cadence/design_kits/ncsu-cdk-1.6.0.beta/cdssetup/cds.lib
+to suppress this warning message.
+********************************************************************************
+Product   : Virtuoso(R) XStream Out
+Program   : @(#)$CDS: strmout version IC23.1-64b 06/21/2023 09:20 (cpgbld16) $
+          : sub-version  IC23.1-64b.43 
+Started at: 09-Nov-2026  12:28:48
+User Name : caryg1
+Host Name : ite375pc25.cs.umbc.edu
+Directory : /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup
+CADENCE Design Systems, Inc.
+********************************************************************************
+Info: Cellview Rev Num:99,  Tech Rev Num:59
+
+WARNING (XSTRM-20): Output Stream file '/afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cache/lvs/tx/tx.gds.gz' already exists. It will be overwritten.
+*WARNING* The directory: '/afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cache/cache_proj' does not exist
+	but was defined in libFile '/afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cds.lib' for Lib 'cache_proj'.
+Loading gpdk045/libInit.il ...
+	Loading gpdk045/loadCxt.ile ... done!
+	Loading context 'gpdk045' from library 'gpdk045' ... done!
+	Loading context 'pdkUtils' from library 'gpdk045' ... done!
+	Loading gpdk045/gpdk045_customFilter.il ... done!
+	Loading gpdk045/libInitCustomExit.il ... 
+	Loading Environment Settings ...
+	Loading gpdk045/gpdk045_PDKRegistrations.il ... done!
+
+  *************************************************************           
+  *              Cadence Design Systems, Inc.                 *           
+  *                                                           *           
+  *                    Generic 45nm PDK                       *           
+  *                        (gpdk045)                          *           
+  *                                                           *           
+  *************************************************************           
+	
+
+	VERSION: 6.0 (09-September-2019)
+
+done!
+Loaded gpdk045/libInit.il successfully!
+INFO (XSTRM-217): Reading the layer map file, /umbc/software/design_kits/gpdk045_v_6_0/gpdk045/gpdk045.layermap
+WARNING (XSTRM-333): The '-enableColoring' option will be ignored during XStream Out. This is because there is no color entry in the layer map and the object map file.
+INFO (XSTRM-427): Based on current hardware configuration, running XStream Out translation in multi-threaded mode with 4 threads.
+INFO (XSTRM-280): The output file will be a compressed file because the file name has extension .gz
+INFO (XSTRM-162): You have not used the '-viaMap' option. If the OpenAccess design has native oaVia instances, use the '-viaMap' option for preserving oaVia instances in a XStream Out - XStream In round trip. Using the '-viaMap' option improves performance and VM usage of applications using the Streamed-In design.
+
+Summary of Options :
+library                                 cmpe_413_cache_project
+strmFile                                /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cache/lvs/tx/tx.gds.gz
+topCell                                 tx
+view                                    layout
+runDir                                  /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cache/lvs/tx
+logFile                                 /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cache/lvs/tx/PIPO1.LOG
+techLib                                 gpdk045
+hierDepth                               32
+maxVertices                             2048
+layerMap                                /umbc/software/design_kits/gpdk045_v_6_0/gpdk045/gpdk045.layermap
+userSkillFile                           /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cache/lvs/tx/strmout.il
+labelDepth                              32
+case                                    Preserve
+convertDot                              node
+convertPin                              geometryAndText
+
+INFO (XSTRM-180): You have not used the '-objectMap' option. The design has instance(s) of at least one of following OpenAccess objects: oaBlockage, oaBoundary, oaRow, and oaMarker. Any information about these objects will not be translated into the generated stream file. Use the '-objectMap' option to translate/preserve these objects using XStream.
+INFO (XSTRM-223): 1. Translating stdVia gpdk045/M1_PSUB/layout as STRUCTURE M1_PSUB_CDNS_794245328210.
+INFO (XSTRM-223): 2. Translating stdVia gpdk045/M1_PO/layout as STRUCTURE M1_PO_CDNS_794245328211.
+INFO (XSTRM-223): 3. Translating stdVia gpdk045/M1_NWELL/layout as STRUCTURE M1_NWELL_CDNS_794245328212.
+INFO (XSTRM-223): 4. Translating stdVia gpdk045/M2_M1/layout as STRUCTURE M2_M1_CDNS_794245328213.
+INFO (XSTRM-223): 5. Translating cellview gpdk045/pmos1v/layout as STRUCTURE pmos1v_CDNS_794245328210.
+INFO (XSTRM-223): 6. Translating cellview gpdk045/nmos1v/layout as STRUCTURE nmos1v_CDNS_794245328211.
+INFO (XSTRM-223): 7. Translating cellview cmpe_413_cache_project/tx/layout as STRUCTURE tx.
+INFO (XSTRM-317): The 'cmpe_413_cache_project/tx/layout' has a pathSeg with diagonal orientation, or end style as custom or chamfer at (245, 1315). This pathSeg will be translated as a boundary record in the GDS file during XStream Out.
+INFO (XSTRM-317): The 'cmpe_413_cache_project/tx/layout' has a pathSeg with diagonal orientation, or end style as custom or chamfer at (245, 1315). This pathSeg will be translated as a boundary record in the GDS file during XStream Out.
+INFO (XSTRM-317): The 'cmpe_413_cache_project/tx/layout' has a pathSeg with diagonal orientation, or end style as custom or chamfer at (435, 1685). This pathSeg will be translated as a boundary record in the GDS file during XStream Out.
+INFO (XSTRM-317): The 'cmpe_413_cache_project/tx/layout' has a pathSeg with diagonal orientation, or end style as custom or chamfer at (435, 1625). This pathSeg will be translated as a boundary record in the GDS file during XStream Out.
+
+Summary of Objects Translated:
+	Scalar Instances:                       2
+	Array Instances:                        0
+	Polygons:                               0
+	Paths:                                  0
+	Rectangles:                             84
+	Lines:                                  0
+	Arcs:                                   0
+	Donuts:                                 0
+	Dots:                                   0
+	Ellipses:                               0
+	Boundaries:                             0
+	Area Blockages:                         0
+	Layer Blockages:                        0
+	Area Halos:                             0
+	Markers:                                0
+	Rows:                                   0
+	Stitch:                                 0
+	Standard Vias                           6
+	Custom Vias:                            0
+	CdsGen Vias:                            0
+	Pathsegs:                               35
+	Text:                                   0
+	TextDisplay:                            0
+	Cells:                                  7
+
+Elapsed Time: 0.4s   User Time: 0.1s   CPU Time: 0.0s   Peak VM: 35016KB
+INFO (XSTRM-234): Translation completed. '0' error(s) and '2' warning(s) found.

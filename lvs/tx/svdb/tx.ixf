@@ -1,0 +1,11 @@
+# XXXX: Instance Cross Reference (ixf) (File format 1)
+# XXXX: Layout Primary tx
+# XXXX: End of header.
+% MP 4 MP 4
+% MN 4 MN 4
+% tx 6 tx 6
+0 X4/M2 0 MPM0  
+0 X4/M0 0 MPM0  
+0 X4/M1 0 MPM0 X
+0 X5/M0 0 MNM0  
+0 X5/M1 0 MNM0 X

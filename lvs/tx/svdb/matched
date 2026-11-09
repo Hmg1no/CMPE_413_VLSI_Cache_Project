@@ -1,0 +1,34 @@
+##############################################################################################################
+#####  
+#####                                       Pegasus LVS COMPARISON
+#####  
+#####  Version                       :   23.26-s005
+#####  NVN Run Start                 :   Mon Nov  9 12:28:59 2026
+#####  ERC Summary File              :   tx.sum
+#####  Extraction Report File        :   tx.rep
+#####  Comparison Report File        :   tx.rep.cls
+#####  Top Cell                      :   tx  <vs>  tx
+#####  
+#####  Run Result                    :   MATCH
+#####  
+#####  Run Summary                   :   [INFO]  ERC Results: Empty
+#####                                :   [INFO]  Extraction Clean
+#####  
+#####  Layout Design                 :   cmpe_413_cache_project tx layout
+#####  Schematic File                :   /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cache/lvs/tx/tx.cdl (cdl)
+#####  Rules File                    :   /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cache/lvs/tx/.technology.rul
+#####  Pin Swap File                 :   tx.rep.cps
+#####  
+#####  Extraction CPU Time           :   0h 0m 1s - (1s)
+#####  Extraction Exec Time          :   0h 0m 2s - (2s)
+#####  Extraction Peak Memory Usage  :   31.00MB
+#####  NVN CPU Time                  :   0h 0m 0s - (0s)                 
+#####  NVN Exec Time                 :   0h 0m 1s - (1s)                 
+#####  NVN Peak Memory Usage         :   245.84MB
+#####  LVS Total CPU Time            :   0h 0m 1s - (1s)                 
+#####  LVS Total Exec Time           :   0h 0m 3s - (3s)                 
+#####  LVS Total Peak Memory Usage   :   245.84MB
+#####  
+##############################################################################################################
+
+
