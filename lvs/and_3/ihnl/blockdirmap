@@ -1,0 +1,5 @@
+CADENCE IHNL11143
+
+cmpe_413_cache_project inv schematic cds0
+cmpe_413_cache_project nand_2 schematic cds1
+cmpe_413_cache_project and_3 schematic cds2

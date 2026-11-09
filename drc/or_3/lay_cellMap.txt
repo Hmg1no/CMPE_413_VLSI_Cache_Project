@@ -1,0 +1,3 @@
+cmpe_413_cache_project or_3 layout or_3
+cmpe_413_cache_project nor_2 layout nor_2
+cmpe_413_cache_project inv layout inv

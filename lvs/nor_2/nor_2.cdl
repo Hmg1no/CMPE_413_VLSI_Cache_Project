@@ -1,0 +1,40 @@
+************************************************************************
+* auCdl Netlist:
+* 
+* Library Name:  cmpe_413_cache_project
+* Top Cell Name: nor_2
+* View Name:     schematic
+* Netlisted on:  Nov  8 21:51:20 2026
+************************************************************************
+
+*.BIPOLAR
+*.RESI = 2000 
+*.RESVAL
+*.CAPVAL
+*.DIOPERI
+*.DIOAREA
+*.EQUATION
+*.SCALE METER
+*.MEGA
+.PARAM
+
+*.GLOBAL gnd!
++        vdd!
+
+*.PIN gnd!
+*+    vdd!
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    nor_2
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT nor_2 in1 in2 out1
+*.PININFO in1:I in2:I out1:O
+MPM1 out1 in2 net4 vdd! g45p1svt m=1 l=45n w=480n
+MPM0 net4 in1 vdd! vdd! g45p1svt m=1 l=45n w=480n
+MNM2 out1 in1 gnd! gnd! g45n1svt m=1 l=45n w=120n
+MNM1 out1 in2 gnd! gnd! g45n1svt m=1 l=45n w=120n
+.ENDS
+

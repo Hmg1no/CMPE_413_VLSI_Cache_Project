@@ -1,0 +1,16 @@
+# Placement Hierarchy File (sph)
+# 
+# 
+# 
+% inv 2
+MNM0 MN 4
+MPM0 MP 4
+% nor_2 3
+MPM1 MP 4
+MPM0 MP 4
+MNM2 MN 4
+MNM1 MN 4
+% or_3 4
+XI3 nor_2 3
+XI2 nor_2 3
+XI4 inv 2

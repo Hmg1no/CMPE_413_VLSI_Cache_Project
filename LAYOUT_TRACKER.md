@@ -31,10 +31,10 @@ Cells are grouped bottom-up, so finish a level before starting the cells that de
 | `inv` | ✅ | ✅ | ✅ | | | Layout added in 6a52c32 |
 | `tx` | ⬜ | ⬜ | ⬜ | | | Transmission gate |
 | `and_2` | ✅ | ✅ | ✅ | | | |
-| `and_3` | ⬜ | ⬜ | ⬜ | | | |
-| `or_2` | ⬜ | ⬜ | ⬜ | | | |
-| `or_3` | ⬜ | ⬜ | ⬜ | | | |
-| `nor_2` | ⬜ | ⬜ | ⬜ | | | |
+| `and_3` | ✅ | ✅ | ✅ | | | |
+| `or_2` | ✅ | ✅ | ✅ | | | |
+| `or_3` | ✅ | ✅ | ✅ | | | |
+| `nor_2` | ✅ | ✅ | ✅ | | | |
 | `xor_2` | ⬜ | ⬜ | ⬜ | | | |
 | `xnor_2` | ⬜ | ⬜ | ⬜ | | | |
 | `dlatch` | ⬜ | ⬜ | ⬜ | | | |

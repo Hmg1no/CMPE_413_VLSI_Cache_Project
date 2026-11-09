@@ -1,0 +1,19 @@
+( ( nil
+  version "2.1"
+  mapType "incremental"
+  blockName "or_3"
+  repList "auCdl schematic"
+  stopList "auCdl"
+  globalList "gnd! vdd!"
+  hierDelim "."
+  netlistDir "/afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cache/lvs/or_3/"
+ )
+( model
+( "cmpe_413_cache_project/or_3/schematic" "or_3" )
+( "cmpe_413_cache_project/inv/schematic" "inv" )
+( "cmpe_413_cache_project/nor_2/schematic" "nor_2" )
+ )
+( "or_3" "ihnl/cds2/map" )
+( "inv" "ihnl/cds1/map" )
+( "nor_2" "ihnl/cds0/map" )
+ )

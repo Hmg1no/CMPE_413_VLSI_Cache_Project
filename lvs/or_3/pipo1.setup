@@ -1,0 +1,17 @@
+case	"preserve"
+convertDot	"node"
+convertPin	"geometryAndText"
+hierDepth	32
+labelCase	"preserve"
+labelDepth	32
+library	"cmpe_413_cache_project"
+logFile	"/afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cache/lvs/or_3/PIPO1.LOG"
+maxVertices	2048
+pinAttNum	0
+runDir	"/afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cache/lvs/or_3"
+strmFile	"/afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cache/lvs/or_3/or_3.gds.gz"
+strmVersion	5
+techLib	"gpdk045"
+topCell	"or_3"
+view	"layout"
+enableColoring

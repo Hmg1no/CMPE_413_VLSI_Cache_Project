@@ -1,0 +1,15 @@
+( ( nil
+  version "2.1"
+  mapType "incremental"
+  blockName "nor_2"
+  repList "auCdl schematic"
+  stopList "auCdl"
+  globalList "gnd! vdd!"
+  hierDelim "."
+  netlistDir "/afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cache/lvs/nor_2/"
+ )
+( model
+( "cmpe_413_cache_project/nor_2/schematic" "nor_2" )
+ )
+( "nor_2" "ihnl/cds0/map" )
+ )
