@@ -1,0 +1,4 @@
+cmpe_413_cache_project cpu_data_latch layout cpu_data_latch
+cmpe_413_cache_project dlatch layout dlatch
+cmpe_413_cache_project inv layout inv
+cmpe_413_cache_project tx layout tx

@@ -1,0 +1,82 @@
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+* CDL Netlist:                                              *
+*                                                           *
+* Cell Name  : mem_addr_latch                               *
+* Netlisted  : Mon Nov  9 22:38:36 2026                     *
+* Pegasus Version: 23.26-s005 Thu Oct 17 16:37:42 PDT 2024  *
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+*.LDD
+*.DEVTMPLT 0 MN(g45n1svt) _nmos1v ndiff_conn(D) poly_conn(G) ndiff_conn(S) psubstrate(B)
+*.DEVTMPLT 1 MP(g45p1svt) _pmos1v pdiff_conn(D) poly_conn(G) pdiff_conn(S) nwell_conn(B)
+
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+* Sub cell: pmos1v_CDNS_794281908650                        *
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+.subckt pmos1v_CDNS_794281908650 S_source_0 2 D_drain_1 S_source_2 D_drain_3 B
+** N=7 EP=6 FDC=3
+M0 D_drain_1 2 S_source_0 B g45p1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=5.5e-07 sca=100.991 scb=0.062611 scc=0.0124114 $X=0 $Y=0 $dt=1
+M1 S_source_2 2 D_drain_1 B g45p1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.92e-14 PD=5.6e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=3.45e-07 sca=90.3678 scb=0.0498678 scc=0.010286 $X=410 $Y=0 $dt=1
+M2 D_drain_3 2 S_source_2 B g45p1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=5.5e-07 sb=1.4e-07 sca=100.991 scb=0.062611 scc=0.0124114 $X=820 $Y=0 $dt=1
+.ends pmos1v_CDNS_794281908650
+
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+* Sub cell: tx                                              *
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+.subckt tx input sel selnot vdd! gnd! output
+*.DEVICECLIMB
+** N=6 EP=6 FDC=3
+X4 input selnot output input output vdd! pmos1v_CDNS_794281908650 $T=980 1820 0 0 $X=560 $Y=1620
+.ends tx
+
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+* Sub cell: nmos1v_CDNS_794281908652                        *
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+.subckt nmos1v_CDNS_794281908652 S_source_0 D_drain_1 3
+** N=3 EP=3 FDC=1
+M0 D_drain_1 3 S_source_0 S_source_0 g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=0 $Y=0 $dt=0
+.ends nmos1v_CDNS_794281908652
+
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+* Sub cell: pmos1v_CDNS_794281908653                        *
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+.subckt pmos1v_CDNS_794281908653 S_source_0 D_drain_1 3 S_source_2 B
+** N=6 EP=5 FDC=2
+M0 D_drain_1 3 S_source_0 B g45p1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=104.887 scb=0.0689939 scc=0.0125424 $X=0 $Y=0 $dt=1
+M1 S_source_2 3 D_drain_1 B g45p1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=104.887 scb=0.0689939 scc=0.0125424 $X=410 $Y=0 $dt=1
+.ends pmos1v_CDNS_794281908653
+
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+* Sub cell: inv                                             *
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+.subckt inv vdd! in1 gnd! out1
+** N=4 EP=4 FDC=3
+X0 gnd! out1 in1 nmos1v_CDNS_794281908652 $T=460 720 0 0 $X=40 $Y=520
+X1 vdd! out1 in1 vdd! vdd! pmos1v_CDNS_794281908653 $T=460 1440 0 0 $X=40 $Y=1240
+.ends inv
+
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+* Sub cell: mem_addr_latch                                  *
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+.subckt mem_addr_latch addr_d<0> addr_d<1> addr_d<2> addr_d<3> addr_q<0> addr_q<1> addr_q<2> addr_q<3> addr_q<4> addr_q<5>
++ gnd gnd! mem_en vdd!
+** N=15 EP=14 FDC=33
+X50 addr_d<3> mem_en 5 vdd! gnd! addr_q<5> tx $T=8090 360 0 0 $X=8090 $Y=360
+X51 addr_d<2> mem_en 5 vdd! gnd! addr_q<4> tx $T=8090 3470 0 0 $X=8090 $Y=3470
+X52 addr_d<1> mem_en 5 vdd! gnd! addr_q<3> tx $T=8090 6580 0 0 $X=8090 $Y=6580
+X53 addr_d<0> mem_en 5 vdd! gnd! addr_q<2> tx $T=8090 9690 0 0 $X=8090 $Y=9690
+X54 gnd mem_en 5 vdd! gnd! addr_q<1> tx $T=11200 8210 0 0 $X=11200 $Y=8210
+X55 gnd mem_en 5 vdd! gnd! addr_q<0> tx $T=11200 11320 0 0 $X=11200 $Y=11320
+X56 vdd! mem_en gnd! 5 inv $T=4450 7140 0 0 $X=4450 $Y=7140
+M0 addr_q<5> mem_en addr_d<3> gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=9.90901 scb=0.00884432 scc=0.000225386 $X=9260 $Y=1160 $dt=0
+M1 addr_q<4> mem_en addr_d<2> gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=12.021 scb=0.0106422 scc=0.000231819 $X=9260 $Y=4270 $dt=0
+M2 addr_q<3> mem_en addr_d<1> gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=12.021 scb=0.0106422 scc=0.000231819 $X=9260 $Y=7380 $dt=0
+M3 addr_q<2> mem_en addr_d<0> gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=12.021 scb=0.0106422 scc=0.000231819 $X=9260 $Y=10490 $dt=0
+M4 addr_d<3> mem_en addr_q<5> gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=9.90901 scb=0.00884432 scc=0.000225386 $X=9670 $Y=1160 $dt=0
+M5 addr_d<2> mem_en addr_q<4> gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=12.021 scb=0.0106422 scc=0.000231819 $X=9670 $Y=4270 $dt=0
+M6 addr_d<1> mem_en addr_q<3> gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=12.021 scb=0.0106422 scc=0.000231819 $X=9670 $Y=7380 $dt=0
+M7 addr_d<0> mem_en addr_q<2> gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=12.021 scb=0.0106422 scc=0.000231819 $X=9670 $Y=10490 $dt=0
+M8 addr_q<1> mem_en gnd gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=9.93773 scb=0.00884973 scc=0.000225386 $X=12370 $Y=9010 $dt=0
+M9 addr_q<0> mem_en gnd gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=12.0497 scb=0.0106476 scc=0.000231819 $X=12370 $Y=12120 $dt=0
+M10 gnd mem_en addr_q<1> gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=9.90901 scb=0.00884432 scc=0.000225386 $X=12780 $Y=9010 $dt=0
+M11 gnd mem_en addr_q<0> gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=12.021 scb=0.0106422 scc=0.000231819 $X=12780 $Y=12120 $dt=0
+.ends mem_addr_latch

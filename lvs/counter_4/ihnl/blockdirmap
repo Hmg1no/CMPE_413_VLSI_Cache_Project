@@ -1,0 +1,11 @@
+CADENCE IHNL11149
+
+cmpe_413_cache_project inv schematic cds0
+cmpe_413_cache_project tx schematic cds1
+cmpe_413_cache_project dff schematic cds2
+cmpe_413_cache_project nand_2 schematic cds3
+cmpe_413_cache_project and_2 schematic cds4
+cmpe_413_cache_project and_3 schematic cds5
+cmpe_413_cache_project xnor_2 schematic cds6
+cmpe_413_cache_project xor_2 schematic cds7
+cmpe_413_cache_project counter_4 structural cds8

@@ -1,0 +1,34 @@
+##############################################################################################################
+#####  
+#####                                       Pegasus LVS COMPARISON
+#####  
+#####  Version                       :   23.26-s005
+#####  NVN Run Start                 :   Mon Nov  9 22:38:44 2026
+#####  ERC Summary File              :   mem_addr_latch.sum
+#####  Extraction Report File        :   mem_addr_latch.rep
+#####  Comparison Report File        :   mem_addr_latch.rep.cls
+#####  Top Cell                      :   mem_addr_latch  <vs>  mem_addr_latch
+#####  
+#####  Run Result                    :   MATCH
+#####  
+#####  Run Summary                   :   [INFO]  ERC Results: Empty
+#####                                :   [INFO]  Extraction Clean
+#####  
+#####  Layout Design                 :   cmpe_413_cache_project mem_addr_latch layout
+#####  Schematic File                :   /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cache/lvs/mem_addr_latch/mem_addr_latch.cdl (cdl)
+#####  Rules File                    :   /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cache/lvs/mem_addr_latch/.technology.rul
+#####  Pin Swap File                 :   mem_addr_latch.rep.cps
+#####  
+#####  Extraction CPU Time           :   0h 0m 1s - (1s)
+#####  Extraction Exec Time          :   0h 0m 2s - (2s)
+#####  Extraction Peak Memory Usage  :   31.00MB
+#####  NVN CPU Time                  :   0h 0m 0s - (0s)                 
+#####  NVN Exec Time                 :   0h 0m 1s - (1s)                 
+#####  NVN Peak Memory Usage         :   253.92MB
+#####  LVS Total CPU Time            :   0h 0m 1s - (1s)                 
+#####  LVS Total Exec Time           :   0h 0m 3s - (3s)                 
+#####  LVS Total Peak Memory Usage   :   253.92MB
+#####  
+##############################################################################################################
+
+

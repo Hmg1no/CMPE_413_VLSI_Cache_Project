@@ -48,16 +48,16 @@ Cells are grouped bottom-up, so finish a level before starting the cells that de
 | `decoder_2_4` | and_3, inv | ✅ | ✅ | ✅ | | |
 | `cache_cell` | and_2, dlatch, inv, tx | ✅ | ✅ | ✅ | | Repeated the most; keep it compact |
 | `hit_miss` | and_2, xnor_2 | ✅ | ✅ | ✅ | | |
-| `cpu_data_latch` | dlatch | ⬜ | ⬜ | ⬜ | | |
-| `mem_addr_latch` | inv, tx | ⬜ | ⬜ | ⬜ | | |
-| `counter_4` | and_2, and_3, dff, inv, xor_2 | ⬜ | ⬜ | ⬜ | | |
+| `cpu_data_latch` | dlatch | ✅ | ✅ | ✅ | | |
+| `mem_addr_latch` | inv, tx | ✅ | ✅ | ✅ | | |
+| `counter_4` | and_2, and_3, dff, inv, xor_2 | ✅ | ✅ | ✅ | | |
 
 ## Level 2 · Registers and storage rows
 
 | Cell | Built from | Layout | DRC | LVS | Owner | Notes |
 |---|---|:---:|:---:|:---:|---|---|
 | `mux2_8` | mux_2_1 | ⬜ | ⬜ | ⬜ | | 8-bit 2:1 mux |
-| `reg` | and_2, dff, inv, mux_2_1 | ⬜ | ⬜ | ⬜ | | |
+| `reg` | and_2, dff, inv, mux_2_1 | ✅ | ✅ | ✅ | | |
 | `add_reg` | inv, reg | ⬜ | ⬜ | ⬜ | | |
 | `data_reg` | inv, reg | ⬜ | ⬜ | ⬜ | | |
 | `cache_byte` | cache_cell | ⬜ | ⬜ | ⬜ | | |

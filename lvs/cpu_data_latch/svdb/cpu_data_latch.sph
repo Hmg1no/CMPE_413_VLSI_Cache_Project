@@ -1,0 +1,25 @@
+# Placement Hierarchy File (sph)
+# 
+# 
+# 
+% tx 4
+MPM0 MP 4
+MNM0 MN 4
+% inv 2
+MNM0 MN 4
+MPM0 MP 4
+% dlatch 4
+XI11 inv 2
+XI10 inv 2
+XI9 inv 2
+XI13 tx 4
+XI12 tx 4
+% cpu_data_latch 17
+Xlatch0 dlatch 4
+Xlatch1 dlatch 4
+Xlatch2 dlatch 4
+Xlatch3 dlatch 4
+Xlatch4 dlatch 4
+Xlatch5 dlatch 4
+Xlatch6 dlatch 4
+Xlatch7 dlatch 4

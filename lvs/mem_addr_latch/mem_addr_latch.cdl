@@ -1,0 +1,70 @@
+************************************************************************
+* auCdl Netlist:
+* 
+* Library Name:  cmpe_413_cache_project
+* Top Cell Name: mem_addr_latch
+* View Name:     structural
+* Netlisted on:  Nov  9 22:38:29 2026
+************************************************************************
+
+*.BIPOLAR
+*.RESI = 2000 
+*.RESVAL
+*.CAPVAL
+*.DIOPERI
+*.DIOAREA
+*.EQUATION
+*.SCALE METER
+*.MEGA
+.PARAM
+
+*.GLOBAL vdd!
++        gnd!
+
+*.PIN vdd!
+*+    gnd!
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    tx
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT tx input output sel selnot
+*.PININFO input:I sel:I selnot:I output:O
+MPM0 output selnot input vdd! g45p1svt m=1 l=45n w=360n
+MNM0 output sel input gnd! g45n1svt m=1 l=45n w=240n
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    inv
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT inv in1 out1
+*.PININFO in1:I out1:O
+MNM0 out1 in1 gnd! gnd! g45n1svt m=1 l=45n w=120n
+MPM0 out1 in1 vdd! vdd! g45p1svt m=1 l=45n w=240n
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    mem_addr_latch
+* View Name:    structural
+************************************************************************
+
+.SUBCKT mem_addr_latch addr_d<3> addr_d<2> addr_d<1> addr_d<0> addr_q<5> 
++ addr_q<4> addr_q<3> addr_q<2> addr_q<1> addr_q<0> gnd mem_en
+*.PININFO addr_d<3>:I addr_d<2>:I addr_d<1>:I addr_d<0>:I gnd:I mem_en:I 
+*.PININFO addr_q<5>:O addr_q<4>:O addr_q<3>:O addr_q<2>:O addr_q<1>:O 
+*.PININFO addr_q<0>:O
+Xtx0 gnd addr_q<0> mem_en mem_en_not / tx
+Xtx1 gnd addr_q<1> mem_en mem_en_not / tx
+Xtx2 addr_d<0> addr_q<2> mem_en mem_en_not / tx
+Xtx3 addr_d<1> addr_q<3> mem_en mem_en_not / tx
+Xtx4 addr_d<2> addr_q<4> mem_en mem_en_not / tx
+Xtx5 addr_d<3> addr_q<5> mem_en mem_en_not / tx
+Xinv0 mem_en mem_en_not / inv
+.ENDS
+

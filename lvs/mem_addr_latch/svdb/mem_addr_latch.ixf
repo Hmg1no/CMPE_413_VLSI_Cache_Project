@@ -1,0 +1,39 @@
+# XXXX: Instance Cross Reference (ixf) (File format 1)
+# XXXX: Layout Primary mem_addr_latch
+# XXXX: End of header.
+% MP 4 MP 4
+% MN 4 MN 4
+% mem_addr_latch 14 mem_addr_latch 14
+0 X55/X4/M2 0 Xtx0/MPM0  
+0 X55/X4/M0 0 Xtx0/MPM0  
+0 X55/X4/M1 0 Xtx0/MPM0 X
+0 M9 0 Xtx0/MNM0  
+0 M11 0 Xtx0/MNM0 X
+0 X54/X4/M0 0 Xtx1/MPM0  
+0 X54/X4/M2 0 Xtx1/MPM0  
+0 X54/X4/M1 0 Xtx1/MPM0 X
+0 M8 0 Xtx1/MNM0  
+0 M10 0 Xtx1/MNM0 X
+0 X53/X4/M0 0 Xtx2/MPM0  
+0 X53/X4/M2 0 Xtx2/MPM0  
+0 X53/X4/M1 0 Xtx2/MPM0 X
+0 M3 0 Xtx2/MNM0  
+0 M7 0 Xtx2/MNM0 X
+0 X52/X4/M0 0 Xtx3/MPM0  
+0 X52/X4/M2 0 Xtx3/MPM0  
+0 X52/X4/M1 0 Xtx3/MPM0 X
+0 M2 0 Xtx3/MNM0  
+0 M6 0 Xtx3/MNM0 X
+0 X51/X4/M0 0 Xtx4/MPM0  
+0 X51/X4/M2 0 Xtx4/MPM0  
+0 X51/X4/M1 0 Xtx4/MPM0 X
+0 M1 0 Xtx4/MNM0  
+0 M5 0 Xtx4/MNM0 X
+0 X50/X4/M0 0 Xtx5/MPM0  
+0 X50/X4/M2 0 Xtx5/MPM0  
+0 X50/X4/M1 0 Xtx5/MPM0 X
+0 M0 0 Xtx5/MNM0  
+0 M4 0 Xtx5/MNM0 X
+0 X56/X1/M0 0 Xinv0/MPM0  
+0 X56/X1/M1 0 Xinv0/MPM0 X
+0 X56/X0/M0 0 Xinv0/MNM0  

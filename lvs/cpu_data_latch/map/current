@@ -1,0 +1,21 @@
+( ( nil
+  version "2.1"
+  mapType "incremental"
+  blockName "cpu_data_latch"
+  repList "auCdl schematic"
+  stopList "auCdl"
+  globalList "gnd! vdd!"
+  hierDelim "."
+  netlistDir "/afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cache/lvs/cpu_data_latch/"
+ )
+( model
+( "cmpe_413_cache_project/tx/schematic" "tx" )
+( "cmpe_413_cache_project/cpu_data_latch/structural" "cpu_data_latch" )
+( "cmpe_413_cache_project/dlatch/schematic" "dlatch" )
+( "cmpe_413_cache_project/inv/schematic" "inv" )
+ )
+( "tx" "ihnl/cds1/map" )
+( "dlatch" "ihnl/cds2/map" )
+( "inv" "ihnl/cds0/map" )
+( "cpu_data_latch" "ihnl/cds3/map" )
+ )
