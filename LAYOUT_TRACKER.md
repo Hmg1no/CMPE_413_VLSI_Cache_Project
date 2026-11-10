@@ -38,7 +38,7 @@ Cells are grouped bottom-up, so finish a level before starting the cells that de
 | `xor_2` | ✅ | ✅ | ✅ | | | |
 | `xnor_2` | ✅ | ✅ | ✅ | | | |
 | `dlatch` | ✅ | ✅ | ✅ | | | |
-| `dff` | ⬜ | ⬜ | ⬜ | | | |
+| `dff` | ✅ | ✅ | ✅ | | | |
 
 ## Level 1 · Small blocks
 

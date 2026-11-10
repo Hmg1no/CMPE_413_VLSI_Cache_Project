@@ -1,0 +1,28 @@
+			*****************************************************
+			**                                                 **
+			**                L V S  R E P O R T               **
+			**                                                 **
+			*****************************************************
+
+
+Report File Name         : dlatch.rep
+ERC Summary File         : /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cache/lvs/dlatch/dlatch.sum
+LVS Comparison Report    : dlatch.rep.cls
+LVS Softchk Report       : dlatch.softchk
+Layout Name              : /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cache/lvs/dlatch/dlatch.gds.gz ("dlatch")
+User Name                : caryg1
+Creation Time            : Mon Nov  9 21:34:14 2026
+Current directory        : /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cache/lvs/dlatch
+Pegasus Version          : 23.26-s005 Thu Oct 17 16:37:42 PDT 2024
+
+
+			*****************************************************
+			**                                                 **
+			**            D E V E X T  R E P O R T             **
+			**                                                 **
+			*****************************************************
+
+
+    LVS_SOFTCHK psubstrate -TYPE CONTACT   Total Result        0 (       0)
+    LVS_SOFTCHK nwell_conn -TYPE CONTACT   Total Result        0 (       0)
+    LVS_SOFTCHK Nburied -TYPE CONTACT   Total Result        0 (       0)

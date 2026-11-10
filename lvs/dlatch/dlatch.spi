@@ -1,0 +1,71 @@
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+* CDL Netlist:                                              *
+*                                                           *
+* Cell Name  : dlatch                                       *
+* Netlisted  : Mon Nov  9 21:34:14 2026                     *
+* Pegasus Version: 23.26-s005 Thu Oct 17 16:37:42 PDT 2024  *
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+*.LDD
+*.DEVTMPLT 0 MN(g45n1svt) _nmos1v ndiff_conn(D) poly_conn(G) ndiff_conn(S) psubstrate(B)
+*.DEVTMPLT 1 MP(g45p1svt) _pmos1v pdiff_conn(D) poly_conn(G) pdiff_conn(S) nwell_conn(B)
+
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+* Sub cell: pmos1v_CDNS_794278045441                        *
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+.subckt pmos1v_CDNS_794278045441 S_source_0 D_drain_1 3 S_source_2 B
+** N=6 EP=5 FDC=2
+M0 D_drain_1 3 S_source_0 B g45p1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=104.887 scb=0.0689939 scc=0.0125424 $X=0 $Y=0 $dt=1
+M1 S_source_2 3 D_drain_1 B g45p1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=104.887 scb=0.0689939 scc=0.0125424 $X=410 $Y=0 $dt=1
+.ends pmos1v_CDNS_794278045441
+
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+* Sub cell: inv                                             *
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+.subckt inv gnd! in1 vdd! out1
+*.DEVICECLIMB
+** N=4 EP=4 FDC=2
+X1 vdd! out1 in1 vdd! vdd! pmos1v_CDNS_794278045441 $T=460 1440 0 0 $X=40 $Y=1240
+.ends inv
+
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+* Sub cell: pmos1v_CDNS_794278045442                        *
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+.subckt pmos1v_CDNS_794278045442 S_source_0 D_drain_1 3 S_source_2 D_drain_3 B
+** N=7 EP=6 FDC=3
+M0 D_drain_1 3 S_source_0 B g45p1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=5.5e-07 sca=100.991 scb=0.062611 scc=0.0124114 $X=0 $Y=0 $dt=1
+M1 S_source_2 3 D_drain_1 B g45p1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.92e-14 PD=5.6e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=3.45e-07 sca=90.3678 scb=0.0498678 scc=0.010286 $X=410 $Y=0 $dt=1
+M2 D_drain_3 3 S_source_2 B g45p1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=5.5e-07 sb=1.4e-07 sca=100.991 scb=0.062611 scc=0.0124114 $X=820 $Y=0 $dt=1
+.ends pmos1v_CDNS_794278045442
+
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+* Sub cell: nmos1v_CDNS_794278045443                        *
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+.subckt nmos1v_CDNS_794278045443 S_source_0 D_drain_1 3 S_source_2 5
+** N=5 EP=5 FDC=2
+M0 D_drain_1 3 S_source_0 5 g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=9.90901 scb=0.00884432 scc=0.000225386 $X=0 $Y=0 $dt=0
+M1 S_source_2 3 D_drain_1 5 g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=9.90901 scb=0.00884432 scc=0.000225386 $X=410 $Y=0 $dt=0
+.ends nmos1v_CDNS_794278045443
+
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+* Sub cell: tx                                              *
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+.subckt tx input gnd! vdd! selnot sel output
+** N=6 EP=6 FDC=5
+X4 input output selnot input output vdd! pmos1v_CDNS_794278045442 $T=980 1820 0 0 $X=560 $Y=1620
+X5 input output sel input gnd! nmos1v_CDNS_794278045443 $T=1170 800 0 0 $X=750 $Y=600
+.ends tx
+
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+* Sub cell: dlatch                                          *
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+.subckt dlatch clk d gnd! q qbar vdd!
+** N=8 EP=6 FDC=19
+X20 gnd! clk vdd! 1 inv $T=1040 380 0 0 $X=1040 $Y=380
+X21 gnd! 6 vdd! qbar inv $T=5380 4880 0 0 $X=5380 $Y=4880
+X22 gnd! qbar vdd! q inv $T=8490 7500 0 0 $X=8490 $Y=7500
+X23 d gnd! vdd! 1 clk 6 tx $T=420 4640 0 0 $X=420 $Y=4640
+X24 q gnd! vdd! clk 1 6 tx $T=3890 1270 0 0 $X=3890 $Y=1270
+M0 1 clk gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=1500 $Y=1100 $dt=0
+M1 qbar 6 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.7692 scb=0.0235765 scc=0.00263043 $X=5840 $Y=5600 $dt=0
+M2 q qbar gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=8950 $Y=8220 $dt=0
+.ends dlatch
