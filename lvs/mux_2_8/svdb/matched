@@ -1,0 +1,34 @@
+##############################################################################################################
+#####  
+#####                                       Pegasus LVS COMPARISON
+#####  
+#####  Version                       :   23.26-s005
+#####  NVN Run Start                 :   Tue Nov 10 13:14:00 2026
+#####  ERC Summary File              :   mux2_8.sum
+#####  Extraction Report File        :   mux2_8.rep
+#####  Comparison Report File        :   mux2_8.rep.cls
+#####  Top Cell                      :   mux2_8  <vs>  mux2_8
+#####  
+#####  Run Result                    :   MATCH
+#####  
+#####  Run Summary                   :   [INFO]  ERC Results: Empty
+#####                                :   [INFO]  Extraction Clean
+#####  
+#####  Layout Design                 :   cmpe_413_cache_project mux2_8 layout
+#####  Schematic File                :   /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/mux_2_8/mux2_8.cdl (cdl)
+#####  Rules File                    :   /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/mux_2_8/.technology.rul
+#####  Pin Swap File                 :   mux2_8.rep.cps
+#####  
+#####  Extraction CPU Time           :   0h 0m 1s - (1s)
+#####  Extraction Exec Time          :   0h 0m 2s - (2s)
+#####  Extraction Peak Memory Usage  :   31.00MB
+#####  NVN CPU Time                  :   0h 0m 0s - (0s)                 
+#####  NVN Exec Time                 :   0h 0m 0s - (0s)                 
+#####  NVN Peak Memory Usage         :   247.10MB
+#####  LVS Total CPU Time            :   0h 0m 1s - (1s)                 
+#####  LVS Total Exec Time           :   0h 0m 2s - (2s)                 
+#####  LVS Total Peak Memory Usage   :   247.10MB
+#####  
+##############################################################################################################
+
+

@@ -1,0 +1,35 @@
+# Placement Hierarchy File (lph)
+# 
+# 
+# 
+% nmos1v_CDNS_794334420893 5
+M0 MN 4
+M1 MN 4
+% pmos1v_CDNS_794334420892 7
+M0 MP 4
+M1 MP 4
+M2 MP 4
+% pmos1v_CDNS_794334420891 6
+M0 MP 4
+M1 MP 4
+% nmos1v_CDNS_794334420890 3
+M0 MN 4
+% tx 6
+X4 pmos1v_CDNS_794334420892 7
+X5 nmos1v_CDNS_794334420893 5
+% inv 4
+X0 nmos1v_CDNS_794334420890 3
+X1 pmos1v_CDNS_794334420891 6
+% mux_2_1 7
+X11 inv 4
+X12 tx 6
+X13 tx 6
+% mux2_8 27
+X11 mux_2_1 7
+X12 mux_2_1 7
+X13 mux_2_1 7
+X14 mux_2_1 7
+X15 mux_2_1 7
+X16 mux_2_1 7
+X17 mux_2_1 7
+X18 mux_2_1 7

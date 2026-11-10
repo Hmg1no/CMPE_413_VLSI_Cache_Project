@@ -1,0 +1,29 @@
+# SVDB: Port Table (ports)
+# SVDB: Layout Primary mux2_8
+in0<6> 13 in0<6> 14980 29090 metal1_conn
+in1<5> 26 in1<5> 28180 18020 metal1_conn
+in1<6> 14 in1<6> 15080 26110 metal1_conn
+out1<5> 27 out1<5> 38310 20650 metal1_conn
+gnd! 1 gnd! 20480 14200 metal1_conn
+sel 2 sel 860 28540 metal1_conn
+out1<6> 15 out1<6> 24980 28460 metal1_conn
+in0<2> 3 in0<2> 2810 35540 metal1_conn
+in0<0> 16 in0<0> 15000 37390 metal1_conn
+vdd! 4 vdd! 20170 39900 metal1_conn
+in1<0> 17 in1<0> 14990 34290 metal1_conn
+in1<2> 5 in1<2> 2580 32520 metal1_conn
+out1<0> 18 out1<0> 25300 36850 metal1_conn
+in0<7> 19 in0<7> 27610 29150 metal1_conn
+out1<2> 6 out1<2> 12660 34850 metal1_conn
+in0<3> 7 in0<3> 2820 23930 metal1_conn
+in1<7> 20 in1<7> 27920 26180 metal1_conn
+out1<7> 21 out1<7> 38560 28590 metal1_conn
+in1<3> 8 in1<3> 2900 21300 metal1_conn
+in0<1> 22 in0<1> 28080 37090 metal1_conn
+out1<3> 9 out1<3> 13040 23710 metal1_conn
+in1<1> 23 in1<1> 28130 34280 metal1_conn
+in0<4> 10 in0<4> 14930 20470 metal1_conn
+in1<4> 11 in1<4> 15060 17750 metal1_conn
+out1<1> 24 out1<1> 38450 36660 metal1_conn
+out1<4> 12 out1<4> 24980 20150 metal1_conn
+in0<5> 25 in0<5> 28150 21160 metal1_conn

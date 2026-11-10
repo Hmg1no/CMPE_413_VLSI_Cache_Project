@@ -1,0 +1,23 @@
+# Placement Hierarchy File (sph)
+# 
+# 
+# 
+% tx 4
+MPM0 MP 4
+MNM0 MN 4
+% inv 2
+MNM0 MN 4
+MPM0 MP 4
+% mux_2_1 4
+Xinv1 inv 2
+Xtx0 tx 4
+Xtx1 tx 4
+% mux2_8 25
+Xmux0 mux_2_1 4
+Xmux1 mux_2_1 4
+Xmux2 mux_2_1 4
+Xmux3 mux_2_1 4
+Xmux4 mux_2_1 4
+Xmux5 mux_2_1 4
+Xmux6 mux_2_1 4
+Xmux7 mux_2_1 4

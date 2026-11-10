@@ -1,0 +1,21 @@
+( ( nil
+  version "2.1"
+  mapType "incremental"
+  blockName "mux2_8"
+  repList "auCdl schematic structural"
+  stopList "auCdl"
+  globalList "gnd! vdd!"
+  hierDelim "."
+  netlistDir "/afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/mux_2_8/"
+ )
+( model
+( "cmpe_413_cache_project/mux2_8/structural" "mux2_8" )
+( "cmpe_413_cache_project/tx/schematic" "tx" )
+( "cmpe_413_cache_project/inv/schematic" "inv" )
+( "cmpe_413_cache_project/mux_2_1/structural" "mux_2_1" )
+ )
+( "tx" "ihnl/cds1/map" )
+( "inv" "ihnl/cds0/map" )
+( "mux2_8" "ihnl/cds3/map" )
+( "mux_2_1" "ihnl/cds2/map" )
+ )

@@ -20,6 +20,5 @@ DEFINE      NCSU_TechLib_tsmc04_4M2P    $CDK_DIR/lib/NCSU_TechLib_tsmc04_4M2P
 DEFINE      gpdk045                 /umbc/software/design_kits2/gpdk045_v_6_0/gpdk045
 
 DEFINE 	    vhdl vhdl
-DEFINE	    cache_proj ./cache_proj
-DEFINE      cmpe_413_cache_project ./cache_proj
+DEFINE      cmpe_413_cache_project ./cmpe_413_cache_project
 

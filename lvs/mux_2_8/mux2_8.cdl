@@ -1,0 +1,86 @@
+************************************************************************
+* auCdl Netlist:
+* 
+* Library Name:  cmpe_413_cache_project
+* Top Cell Name: mux2_8
+* View Name:     structural
+* Netlisted on:  Nov 10 13:13:41 2026
+************************************************************************
+
+*.BIPOLAR
+*.RESI = 2000 
+*.RESVAL
+*.CAPVAL
+*.DIOPERI
+*.DIOAREA
+*.EQUATION
+*.SCALE METER
+*.MEGA
+.PARAM
+
+*.GLOBAL gnd!
++        vdd!
+
+*.PIN gnd!
+*+    vdd!
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    inv
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT inv in1 out1
+*.PININFO in1:I out1:O
+MNM0 out1 in1 gnd! gnd! g45n1svt m=1 l=45n w=120n
+MPM0 out1 in1 vdd! vdd! g45p1svt m=1 l=45n w=240n
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    tx
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT tx input output sel selnot
+*.PININFO input:I sel:I selnot:I output:O
+MPM0 output selnot input vdd! g45p1svt m=1 l=45n w=360n
+MNM0 output sel input gnd! g45n1svt m=1 l=45n w=240n
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    mux_2_1
+* View Name:    structural
+************************************************************************
+
+.SUBCKT mux_2_1 in0 in1 out1 sel
+*.PININFO in0:I in1:I sel:I out1:O
+Xinv1 sel sel_n / inv
+Xtx0 in0 out1 sel_n sel / tx
+Xtx1 in1 out1 sel sel_n / tx
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    mux2_8
+* View Name:    structural
+************************************************************************
+
+.SUBCKT mux2_8 in0<7> in0<6> in0<5> in0<4> in0<3> in0<2> in0<1> in0<0> in1<7> 
++ in1<6> in1<5> in1<4> in1<3> in1<2> in1<1> in1<0> out1<7> out1<6> out1<5> 
++ out1<4> out1<3> out1<2> out1<1> out1<0> sel
+*.PININFO in0<7>:I in0<6>:I in0<5>:I in0<4>:I in0<3>:I in0<2>:I in0<1>:I 
+*.PININFO in0<0>:I in1<7>:I in1<6>:I in1<5>:I in1<4>:I in1<3>:I in1<2>:I 
+*.PININFO in1<1>:I in1<0>:I sel:I out1<7>:O out1<6>:O out1<5>:O out1<4>:O 
+*.PININFO out1<3>:O out1<2>:O out1<1>:O out1<0>:O
+Xmux0 in0<0> in1<0> out1<0> sel / mux_2_1
+Xmux1 in0<1> in1<1> out1<1> sel / mux_2_1
+Xmux2 in0<2> in1<2> out1<2> sel / mux_2_1
+Xmux3 in0<3> in1<3> out1<3> sel / mux_2_1
+Xmux4 in0<4> in1<4> out1<4> sel / mux_2_1
+Xmux5 in0<5> in1<5> out1<5> sel / mux_2_1
+Xmux6 in0<6> in1<6> out1<6> sel / mux_2_1
+Xmux7 in0<7> in1<7> out1<7> sel / mux_2_1
+.ENDS
+
