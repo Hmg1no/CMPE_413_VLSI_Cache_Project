@@ -35,9 +35,9 @@ Cells are grouped bottom-up, so finish a level before starting the cells that de
 | `or_2` | ✅ | ✅ | ✅ | | | |
 | `or_3` | ✅ | ✅ | ✅ | | | |
 | `nor_2` | ✅ | ✅ | ✅ | | | |
-| `xor_2` | ⬜ | ⬜ | ⬜ | | | |
-| `xnor_2` | ⬜ | ⬜ | ⬜ | | | |
-| `dlatch` | ⬜ | ⬜ | ⬜ | | | |
+| `xor_2` | ✅ | ✅ | ✅ | | | |
+| `xnor_2` | ✅ | ✅ | ✅ | | | |
+| `dlatch` | ✅ | ✅ | ✅ | | | |
 | `dff` | ⬜ | ⬜ | ⬜ | | | |
 
 ## Level 1 · Small blocks

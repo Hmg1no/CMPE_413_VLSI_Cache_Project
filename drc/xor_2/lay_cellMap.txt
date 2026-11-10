@@ -1,0 +1,4 @@
+cmpe_413_cache_project xor_2 layout xor_2
+cmpe_413_cache_project xnor_2 layout xnor_2
+cmpe_413_cache_project inv layout inv
+cmpe_413_cache_project tx layout tx

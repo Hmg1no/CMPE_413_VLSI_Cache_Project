@@ -1,0 +1,69 @@
+************************************************************************
+* auCdl Netlist:
+* 
+* Library Name:  cmpe_413_cache_project
+* Top Cell Name: dff
+* View Name:     schematic
+* Netlisted on:  Nov  9 21:05:25 2026
+************************************************************************
+
+*.BIPOLAR
+*.RESI = 2000 
+*.RESVAL
+*.CAPVAL
+*.DIOPERI
+*.DIOAREA
+*.EQUATION
+*.SCALE METER
+*.MEGA
+.PARAM
+
+*.GLOBAL gnd!
++        vdd!
+
+*.PIN gnd!
+*+    vdd!
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    inv
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT inv in1 out1
+*.PININFO in1:I out1:O
+MNM0 out1 in1 gnd! gnd! g45n1svt m=1 l=45n w=120n
+MPM0 out1 in1 vdd! vdd! g45p1svt m=1 l=45n w=240n
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    tx
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT tx input output sel selnot
+*.PININFO input:I sel:I selnot:I output:O
+MPM0 output selnot input vdd! g45p1svt m=1 l=45n w=360n
+MNM0 output sel input gnd! g45n1svt m=1 l=45n w=240n
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    dff
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT dff clk d q qbar
+*.PININFO clk:I d:I q:O qbar:O
+XI24 qbar q / inv
+XI23 net9 qbar / inv
+XI22 net10 net4 / inv
+XI21 net2 net10 / inv
+XI20 clk net1 / inv
+XI16 q net9 net1 clk / tx
+XI15 net4 net9 clk net1 / tx
+XI14 d net2 clk net1 / tx
+XI19 net4 net2 net1 clk / tx
+.ENDS
+

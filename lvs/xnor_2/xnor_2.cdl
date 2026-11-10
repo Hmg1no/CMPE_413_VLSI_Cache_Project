@@ -1,0 +1,64 @@
+************************************************************************
+* auCdl Netlist:
+* 
+* Library Name:  cmpe_413_cache_project
+* Top Cell Name: xnor_2
+* View Name:     schematic
+* Netlisted on:  Nov  9 19:40:40 2026
+************************************************************************
+
+*.BIPOLAR
+*.RESI = 2000 
+*.RESVAL
+*.CAPVAL
+*.DIOPERI
+*.DIOAREA
+*.EQUATION
+*.SCALE METER
+*.MEGA
+.PARAM
+
+*.GLOBAL gnd!
++        vdd!
+
+*.PIN gnd!
+*+    vdd!
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    inv
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT inv in1 out1
+*.PININFO in1:I out1:O
+MNM0 out1 in1 gnd! gnd! g45n1svt m=1 l=45n w=120n
+MPM0 out1 in1 vdd! vdd! g45p1svt m=1 l=45n w=240n
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    tx
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT tx input output sel selnot
+*.PININFO input:I sel:I selnot:I output:O
+MPM0 output selnot input vdd! g45p1svt m=1 l=45n w=360n
+MNM0 output sel input gnd! g45n1svt m=1 l=45n w=240n
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    xnor_2
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT xnor_2 in1 in2 out1
+*.PININFO in1:I in2:I out1:O
+MNM0 out1 in1 in2 gnd! g45n1svt m=1 l=45n w=120n
+MPM0 out1 in1 net1 vdd! g45p1svt m=1 l=45n w=240n
+XI7 in2 net1 / inv
+XI6 in1 out1 in2 net1 / tx
+.ENDS
+

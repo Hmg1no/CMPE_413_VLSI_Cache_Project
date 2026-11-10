@@ -1,0 +1,21 @@
+( ( nil
+  version "2.1"
+  mapType "incremental"
+  blockName "xor_2"
+  repList "auCdl schematic"
+  stopList "auCdl"
+  globalList "gnd! vdd!"
+  hierDelim "."
+  netlistDir "/afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cache/lvs/xor_2/"
+ )
+( model
+( "cmpe_413_cache_project/tx/schematic" "tx" )
+( "cmpe_413_cache_project/xnor_2/schematic" "xnor_2" )
+( "cmpe_413_cache_project/inv/schematic" "inv" )
+( "cmpe_413_cache_project/xor_2/schematic" "xor_2" )
+ )
+( "tx" "ihnl/cds1/map" )
+( "xnor_2" "ihnl/cds2/map" )
+( "inv" "ihnl/cds0/map" )
+( "xor_2" "ihnl/cds3/map" )
+ )

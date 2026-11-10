@@ -1,0 +1,47 @@
+# XXXX: Net Cross Reference (nxf) (File format 2)
+# XXXX: Layout Primary dff
+# XXXX: End of header.
+% MN 4 MN 4 
+0 D 0 D
+0 G 0 G
+0 S 0 S
+0 B 0 B
+% MP 4 MP 4 
+0 D 0 D
+0 G 0 G
+0 S 0 S
+0 B 0 B
+% dff 6 dff 6 
+0 8 0 net9
+0 X43/X4/D_drain_1 0 net9
+0 X44/X4/D_drain_1 0 net9
+0 11 0 net10
+0 2 0 net4
+0 X42/X4/S_source_0 0 net4
+0 X44/X5/S_source_0 0 net4
+0 X44/X4/S_source_0 0 net4
+0 X42/X5/S_source_0 0 net4
+0 5 0 net2
+0 X41/X4/D_drain_1 0 net2
+0 X42/X4/D_drain_1 0 net2
+0 6 0 net1
+0 clk 0 clk
+0 d 0 d
+0 X41/X4/S_source_0 0 d
+0 X41/X5/S_source_0 0 d
+0 q 0 q
+0 X43/X4/S_source_0 0 q
+0 X43/X5/S_source_0 0 q
+0 qbar 0 qbar
+0 gnd! 0 gnd!
+0 vdd! 0 vdd!
+0 X36/X1/B 0 vdd!
+0 X40/X1/S_source_0 0 vdd!
+0 X40/X1/B 0 vdd!
+0 X39/X1/S_source_0 0 vdd!
+0 X39/X1/B 0 vdd!
+0 X38/X1/S_source_0 0 vdd!
+0 X38/X1/B 0 vdd!
+0 X37/X1/S_source_0 0 vdd!
+0 X37/X1/B 0 vdd!
+0 X36/X1/S_source_0 0 vdd!
