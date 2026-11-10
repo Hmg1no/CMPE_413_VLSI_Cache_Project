@@ -1,0 +1,29 @@
+( ( nil
+  version "2.1"
+  mapType "incremental"
+  blockName "add_reg"
+  repList "auCdl schematic structural"
+  stopList "auCdl"
+  globalList "gnd! vdd!"
+  hierDelim "."
+  netlistDir "/afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/add_reg/"
+ )
+( model
+( "cmpe_413_cache_project/dff/schematic" "dff" )
+( "cmpe_413_cache_project/add_reg/structural" "add_reg" )
+( "cmpe_413_cache_project/tx/schematic" "tx" )
+( "cmpe_413_cache_project/nand_2/schematic" "nand_2" )
+( "cmpe_413_cache_project/reg/structural" "reg" )
+( "cmpe_413_cache_project/and_2/schematic" "and_2" )
+( "cmpe_413_cache_project/inv/schematic" "inv" )
+( "cmpe_413_cache_project/mux_2_1/structural" "mux_2_1" )
+ )
+( "dff" "ihnl/cds2/map" )
+( "tx" "ihnl/cds1/map" )
+( "reg" "ihnl/cds6/map" )
+( "nand_2" "ihnl/cds3/map" )
+( "inv" "ihnl/cds0/map" )
+( "mux_2_1" "ihnl/cds5/map" )
+( "and_2" "ihnl/cds4/map" )
+( "add_reg" "ihnl/cds7/map" )
+ )

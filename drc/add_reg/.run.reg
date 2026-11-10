@@ -1,0 +1,68 @@
+# This Pegasus GUI File Index Registry was created automatically
+# Do not attempt to modify this file as any change may lead
+# to Pegasus GUI Tools malfunction.
+# 
+"Run Directory" internal none /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/drc/add_reg
+"Current Directory" internal none /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache
+"Cadence Directory" internal none /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/.cadence/
+"Job Signature" internal none IPVS_1794347107_1712115
+"Pegasus Job Mode" internal none drc
+"GUI Flow" internal none virtuoso6
+"GUI Preset" internal none /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/drc/add_reg/.preset.autosave
+"Technology Name" internal none "gpdk045_pvs"
+"Technology RuleSet" internal none "default"
+"Technology Mapping File" internal none /umbc/software/design_kits2/gpdk045_v_6_0/pvtech.lib
+"Technology Rule File" internal none /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/drc/add_reg/.technology.rul
+"Pegasus Version" internal none 23.26-s005
+"Binary Name" internal none pegasusgui
+"Pegasus Build Date" internal none "Thu Oct 17 16:37:42 PDT 2024"
+"Pegasus Job Time" internal none 1794347109
+"DFII version" internal none IC23.1.0
+"Run Directory" internal none /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/drc/add_reg
+"Pegasus Job Mode" internal none drc
+"Rule File" input text /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/drc/add_reg/.technology.rul
+"Cell Tree" output text /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/drc/add_reg/cell_tree.txt
+"Layout Scale" internal none 0.0005
+"Layout TechLib" internal none gpdk045
+"Layout Library Name" internal none cmpe_413_cache_project
+"Layout Cell Name" internal none add_reg
+"Layout View Name" internal none layout
+"Layout ConvertPin" internal text geometry
+"Layout HierDepth" internal none 32
+"Layout MaxVertices" internal none 2048
+"Layout Top Cell" internal none add_reg
+"Layout GDSII" input none /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/drc/add_reg/add_reg.gds.gz
+"Intermediate GDSII File" output none /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/drc/add_reg/add_reg.gds.gz
+"Intermediate GDSII File creation Errors" internal text /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/drc/add_reg/PIPO1.LOG
+"Intermediate OASIS File creation Errors" internal text /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/drc/add_reg/PIPO1.LOG
+"Enable Coloring" input none yes
+"Layout ReplaceBusBitChar" input none nil
+"Layout NoConvertHalfWidthPath" input none nil
+"Job Signature" internal none IPVS_1794347107_1712115
+"Do not check rules files before run" internal none ENABLED
+"Control File" input text /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/drc/add_reg/pegasusdrcctl
+"Pegasus Job Log" log text /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/drc/add_reg/pegasusuidrc.log
+"It is Pegasus flow" internal none ENABLED
+"Pegasus Log Dir" internal none LOGS
+"PIPO Setup File I" internal text  /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/drc/add_reg/pipo1.setup
+"PIPO Log I" log text  /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/drc/add_reg/PIPO1.LOG
+"PIPO Output I" internal text  /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/drc/add_reg/PIPO1.OUT
+"Input Layout" input none OA: cmpe_413_cache_project add_reg layout
+"Output Layout Cellmap I" internal text /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/drc/add_reg/lay_cellMap.txt
+"Pegasus Version" internal none 23.26-s005
+"Binary Name" internal none pegasusvirt
+"Pegasus Build Date" internal none "Thu Oct 17 16:37:42 PDT 2024"
+"Pegasus Job Time" internal none 1794347110
+"Pegasus Job Mode" internal none drc
+"Rule File" input text /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/drc/add_reg/.technology.rul
+"Layout GDSII" input none /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/drc/add_reg/add_reg.gds.gz
+"DRC Summary" output text /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/drc/add_reg/add_reg.sum
+"ASCII DRC Report Database" output rdb /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/drc/add_reg/add_reg.drc_errors.ascii
+"Run Directory" internal none /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/drc/add_reg/
+"UI Data" internal none ENABLED
+"Pegasus Mode Info" internal none AMGCCFLFNILCNOJHBDGIKLOHDIAAMBMI
+"Report MaxResults" internal none 1000
+"Pegasus Version" internal none 23.26-s005
+"Binary Name" internal none Pegasus
+"Pegasus Build Date" internal none "Thu Oct 17 16:37:42 PDT 2024"
+"Pegasus Job Time" internal none 1794347112

@@ -1,13 +1,18 @@
 # SVDB: Layout Netlist Names (lnn)
 # SVDB: Layout Primary mux2_8
-% M2_M1_CDNS_794334420891 1
-% M2_M1_CDNS_794334420892 1
-% M2_M1_CDNS_794334420893 1
-% M2_M1_CDNS_794334420894 1
-% nmos1v_CDNS_794334420890 3
+% M2_M1_CDNS_794344637711 1
+% M2_M1_CDNS_794344637712 1
+% M2_M1_CDNS_794344637713 1
+% M2_M1_CDNS_794344637714 1
+% M2_M1_CDNS_794344637715 1
+% M3_M2_CDNS_794344637716 1
+% M3_M2_CDNS_794344637717 1
+% M2_M1_CDNS_794344637718 1
+% M3_M2_CDNS_794344637719 1
+% nmos1v_CDNS_794344637710 3
 1 S_source_0
 2 D_drain_1
-% pmos1v_CDNS_794334420891 6
+% pmos1v_CDNS_794344637711 6
 1 S_source_0
 2 D_drain_1
 4 S_source_2
@@ -17,14 +22,14 @@
 2 in1
 3 gnd!
 4 out1
-% M1_PO_CDNS_7943344208910 1
-% pmos1v_CDNS_794334420892 7
+% M1_PO_CDNS_7943446377117 1
+% pmos1v_CDNS_794344637712 7
 1 S_source_0
 2 D_drain_1
 4 S_source_2
 5 D_drain_3
 7 B
-% nmos1v_CDNS_794334420893 5
+% nmos1v_CDNS_794344637713 5
 1 S_source_0
 2 D_drain_1
 4 S_source_2
@@ -38,35 +43,35 @@
 % mux_2_1 7
 1 in0
 2 sel
-3 vdd!
-4 gnd!
+3 gnd!
+4 vdd!
 5 in1
 6 out1
 % mux2_8 27
 1 gnd!
-2 sel
-3 in0<2>
-4 vdd!
-5 in1<2>
-6 out1<2>
-7 in0<3>
-8 in1<3>
-9 out1<3>
-10 in0<4>
-11 in1<4>
-12 out1<4>
-13 in0<6>
-14 in1<6>
-15 out1<6>
-16 in0<0>
-17 in1<0>
-18 out1<0>
-19 in0<7>
-20 in1<7>
-21 out1<7>
-22 in0<1>
-23 in1<1>
-24 out1<1>
-25 in0<5>
-26 in1<5>
+2 in1<5>
+3 in0<5>
+4 in1<7>
+5 in0<7>
+6 in1<1>
+7 in0<1>
+8 in0<2>
+9 sel
+10 in0<0>
+11 in1<0>
+12 out1<3>
+13 in1<4>
+14 in0<6>
+15 out1<4>
+16 out1<6>
+17 out1<0>
+18 in0<4>
+19 in1<6>
+20 out1<2>
+21 in0<3>
+22 in1<3>
+23 out1<1>
+24 out1<7>
+25 vdd!
+26 in1<2>
 27 out1<5>
