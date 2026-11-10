@@ -1,0 +1,21 @@
+( ( nil
+  version "2.1"
+  mapType "incremental"
+  blockName "decoder_2_4"
+  repList "auCdl schematic"
+  stopList "auCdl"
+  globalList "gnd! vdd!"
+  hierDelim "."
+  netlistDir "/afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cache/lvs/decoder_2_4/"
+ )
+( model
+( "cmpe_413_cache_project/nand_2/schematic" "nand_2" )
+( "cmpe_413_cache_project/decoder_2_4/structural" "decoder_2_4" )
+( "cmpe_413_cache_project/inv/schematic" "inv" )
+( "cmpe_413_cache_project/and_3/schematic" "and_3" )
+ )
+( "decoder_2_4" "ihnl/cds3/map" )
+( "nand_2" "ihnl/cds1/map" )
+( "inv" "ihnl/cds0/map" )
+( "and_3" "ihnl/cds2/map" )
+ )

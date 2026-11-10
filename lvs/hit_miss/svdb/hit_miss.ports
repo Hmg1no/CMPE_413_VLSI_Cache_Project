@@ -1,0 +1,10 @@
+# SVDB: Port Table (ports)
+# SVDB: Layout Primary hit_miss
+cache_tag<0> 3 cache_tag<0> 80 12500 metal1_conn
+hit 9 hit 19200 9630 metal1_conn
+gnd! 4 gnd! 9400 6580 metal1_conn
+cpu_tag<1> 1 cpu_tag<1> 80 13580 metal1_conn
+cpu_tag<0> 10 cpu_tag<0> 80 13220 metal1_conn
+vdd! 5 vdd! 9630 19200 metal1_conn
+valid 2 valid 60 18400 metal1_conn
+cache_tag<1> 11 cache_tag<1> 80 12860 metal1_conn

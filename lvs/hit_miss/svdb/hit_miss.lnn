@@ -1,0 +1,66 @@
+# SVDB: Layout Netlist Names (lnn)
+# SVDB: Layout Primary hit_miss
+% M2_M1_CDNS_794281113401 1
+% M2_M1_CDNS_794281113402 1
+% M3_M2_CDNS_794281113403 1
+% M2_M1_CDNS_794281113405 1
+% M1_NWELL_CDNS_794281113407 1
+% M1_PO_CDNS_794281113409 1
+% pmos1v_CDNS_794281113400 6
+1 S_source_0
+3 D_drain_1
+4 S_source_2
+6 B
+% nmos1v_CDNS_794281113401 5
+1 S_source_0
+3 D_drain_1
+4 S_source_2
+% nand_2 6
+1 out1
+2 in2
+3 in1
+4 vdd!
+5 gnd!
+% nmos1v_CDNS_794281113402 4
+1 S_source_0
+3 D_drain_1
+% inv 4
+1 gnd!
+2 in1
+3 vdd!
+4 out1
+% and_2 6
+1 vdd!
+2 gnd!
+3 in1
+4 in2
+5 out1
+% M2_M1_CDNS_7942811134013 1
+% pmos1v_CDNS_794281113403 7
+1 S_source_0
+2 D_drain_1
+4 S_source_2
+5 D_drain_3
+7 B
+% tx 6
+1 input
+2 selnot
+3 sel
+4 gnd!
+5 vdd!
+6 output
+% xnor_2 6
+1 gnd!
+2 in2
+3 in1
+4 vdd!
+5 out1
+% hit_miss 8
+1 cpu_tag<1>
+2 valid
+3 cache_tag<0>
+4 gnd!
+5 vdd!
+9 hit
+10 cpu_tag<0>
+11 cache_tag<1>

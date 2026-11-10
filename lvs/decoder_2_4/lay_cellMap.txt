@@ -1,0 +1,4 @@
+cmpe_413_cache_project decoder_2_4 layout decoder_2_4
+cmpe_413_cache_project and_3 layout and_3
+cmpe_413_cache_project inv layout inv
+cmpe_413_cache_project nand_2 layout nand_2

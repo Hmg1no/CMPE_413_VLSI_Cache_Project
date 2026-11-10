@@ -44,8 +44,8 @@ Cells are grouped bottom-up, so finish a level before starting the cells that de
 
 | Cell | Built from | Layout | DRC | LVS | Owner | Notes |
 |---|---|:---:|:---:|:---:|---|---|
-| `mux_2_1` | inv, tx | ⬜ | ⬜ | ⬜ | | |
-| `decoder_2_4` | and_3, inv | ⬜ | ⬜ | ⬜ | | |
+| `mux_2_1` | inv, tx | ✅ | ✅ | ✅ | | |
+| `decoder_2_4` | and_3, inv | ✅ | ✅ | ✅ | | |
 | `cache_cell` | and_2, dlatch, inv, tx | ⬜ | ⬜ | ⬜ | | Repeated the most; keep it compact |
 | `hit_miss` | and_2, xnor_2 | ⬜ | ⬜ | ⬜ | | |
 | `cpu_data_latch` | dlatch | ⬜ | ⬜ | ⬜ | | |

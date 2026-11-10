@@ -1,0 +1,3 @@
+cmpe_413_cache_project mux_2_1 layout mux_2_1
+cmpe_413_cache_project inv layout inv
+cmpe_413_cache_project tx layout tx

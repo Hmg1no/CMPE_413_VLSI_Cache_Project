@@ -1,0 +1,8 @@
+# SVDB: Port Table (ports)
+# SVDB: Layout Primary mux_2_1
+in0 3 in0 60 5870 metal1_conn
+in1 6 in1 60 3030 metal1_conn
+out1 7 out1 8100 5460 metal1_conn
+vdd! 1 vdd! 4400 7070 metal1_conn
+sel 4 sel 60 5510 metal1_conn
+gnd! 2 gnd! 4620 750 metal1_conn

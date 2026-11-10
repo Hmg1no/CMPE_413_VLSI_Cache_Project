@@ -1,0 +1,28 @@
+# Placement Hierarchy File (sph)
+# 
+# 
+# 
+% tx 4
+MPM0 MP 4
+MNM0 MN 4
+% inv 2
+MNM0 MN 4
+MPM0 MP 4
+% nand_2 3
+MPM1 MP 4
+MPM0 MP 4
+MNM1 MN 4
+MNM0 MN 4
+% xnor_2 3
+MNM0 MN 4
+MPM0 MP 4
+XI7 inv 2
+XI6 tx 4
+% and_2 3
+XI5 nand_2 3
+XI4 inv 2
+% hit_miss 6
+Xt_match and_2 3
+Xand3 and_2 3
+Xxnor0 xnor_2 3
+Xxnor1 xnor_2 3

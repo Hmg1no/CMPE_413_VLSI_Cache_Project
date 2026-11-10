@@ -1,0 +1,6 @@
+cmpe_413_cache_project hit_miss layout hit_miss
+cmpe_413_cache_project and_2 layout and_2
+cmpe_413_cache_project nand_2 layout nand_2
+cmpe_413_cache_project inv layout inv
+cmpe_413_cache_project xnor_2 layout xnor_2
+cmpe_413_cache_project tx layout tx

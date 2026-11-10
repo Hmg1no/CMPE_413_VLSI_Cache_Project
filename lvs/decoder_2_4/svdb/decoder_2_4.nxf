@@ -1,0 +1,41 @@
+# XXXX: Net Cross Reference (nxf) (File format 2)
+# XXXX: Layout Primary decoder_2_4
+# XXXX: End of header.
+% MN 4 MN 4 
+0 D 0 D
+0 G 0 G
+0 S 0 S
+0 B 0 B
+% MP 4 MP 4 
+0 D 0 D
+0 G 0 G
+0 S 0 S
+0 B 0 B
+% decoder_2_4 9 decoder_2_4 9 
+0 4 0 sel1_n
+0 2 0 sel0_n
+0 dec_sel<1> 0 dec_sel<1>
+0 dec_sel<0> 0 dec_sel<0>
+0 enable 0 enable
+0 y_out<3> 0 y_out<3>
+0 y_out<2> 0 y_out<2>
+0 y_out<1> 0 y_out<1>
+0 y_out<0> 0 y_out<0>
+0 gnd! 0 gnd!
+0 vdd! 0 vdd!
+0 19 0 Xy0/net7
+0 18 0 Xy0/net5
+0 17 0 Xy2/net7
+0 16 0 Xy2/net5
+0 15 0 Xy1/net7
+0 14 0 Xy1/net5
+0 13 0 Xy3/net7
+0 12 0 Xy3/net5
+0 X33/9 0 Xy0/XI2/net1
+0 X33/10 0 Xy0/XI3/net1
+0 X32/9 0 Xy2/XI2/net1
+0 X32/10 0 Xy2/XI3/net1
+0 X31/9 0 Xy1/XI2/net1
+0 X31/10 0 Xy1/XI3/net1
+0 X30/9 0 Xy3/XI2/net1
+0 X30/10 0 Xy3/XI3/net1
