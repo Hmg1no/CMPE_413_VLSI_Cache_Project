@@ -46,8 +46,8 @@ Cells are grouped bottom-up, so finish a level before starting the cells that de
 |---|---|:---:|:---:|:---:|---|---|
 | `mux_2_1` | inv, tx | ✅ | ✅ | ✅ | | |
 | `decoder_2_4` | and_3, inv | ✅ | ✅ | ✅ | | |
-| `cache_cell` | and_2, dlatch, inv, tx | ⬜ | ⬜ | ⬜ | | Repeated the most; keep it compact |
-| `hit_miss` | and_2, xnor_2 | ⬜ | ⬜ | ⬜ | | |
+| `cache_cell` | and_2, dlatch, inv, tx | ✅ | ✅ | ✅ | | Repeated the most; keep it compact |
+| `hit_miss` | and_2, xnor_2 | ✅ | ✅ | ✅ | | |
 | `cpu_data_latch` | dlatch | ⬜ | ⬜ | ⬜ | | |
 | `mem_addr_latch` | inv, tx | ⬜ | ⬜ | ⬜ | | |
 | `counter_4` | and_2, and_3, dff, inv, xor_2 | ⬜ | ⬜ | ⬜ | | |
