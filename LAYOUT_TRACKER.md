@@ -59,7 +59,7 @@ Cells are grouped bottom-up, so finish a level before starting the cells that de
 | `mux2_8` | mux_2_1 | ✅ | ✅ | ✅ | | 8-bit 2:1 mux |
 | `reg` | and_2, dff, inv, mux_2_1 | ✅ | ✅ | ✅ | | |
 | `add_reg` | inv, reg | ✅ | ✅ | ✅ | | |
-| `data_reg` | inv, reg | ⬜ | ⬜ | ⬜ | | |
+| `data_reg` | inv, reg | ✅ | ✅ | ✅ | | |
 | `cache_byte` | cache_cell | ⬜ | ⬜ | ⬜ | | |
 | `cache_tag` | cache_cell | ⬜ | ⬜ | ⬜ | | |
 
