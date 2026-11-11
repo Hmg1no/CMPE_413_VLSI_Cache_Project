@@ -1,0 +1,46 @@
+# Placement Hierarchy File (sph)
+# 
+# 
+# 
+% nand_2 3
+MPM1 MP 4
+MPM0 MP 4
+MNM1 MN 4
+MNM0 MN 4
+% tx 4
+MPM0 MP 4
+MNM0 MN 4
+% inv 2
+MNM0 MN 4
+MPM0 MP 4
+% mux_2_1 4
+Xinv1 inv 2
+Xtx0 tx 4
+Xtx1 tx 4
+% and_2 3
+XI5 nand_2 3
+XI4 inv 2
+% dff 4
+XI24 inv 2
+XI23 inv 2
+XI22 inv 2
+XI21 inv 2
+XI20 inv 2
+XI16 tx 4
+XI15 tx 4
+XI14 tx 4
+XI19 tx 4
+% reg 5
+Xdff1 dff 4
+Xand1 and_2 3
+Xmux1 mux_2_1 4
+% data_reg 19
+Xreg0 reg 5
+Xreg1 reg 5
+Xreg2 reg 5
+Xreg3 reg 5
+Xreg4 reg 5
+Xreg5 reg 5
+Xreg6 reg 5
+Xreg7 reg 5
+Xinv1 inv 2

@@ -1,0 +1,145 @@
+************************************************************************
+* auCdl Netlist:
+* 
+* Library Name:  cmpe_413_cache_project
+* Top Cell Name: data_reg
+* View Name:     structural
+* Netlisted on:  Nov 11 16:44:42 2026
+************************************************************************
+
+*.BIPOLAR
+*.RESI = 2000 
+*.RESVAL
+*.CAPVAL
+*.DIOPERI
+*.DIOAREA
+*.EQUATION
+*.SCALE METER
+*.MEGA
+.PARAM
+
+*.GLOBAL gnd!
++        vdd!
+
+*.PIN gnd!
+*+    vdd!
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    inv
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT inv in1 out1
+*.PININFO in1:I out1:O
+MNM0 out1 in1 gnd! gnd! g45n1svt m=1 l=45n w=120n
+MPM0 out1 in1 vdd! vdd! g45p1svt m=1 l=45n w=240n
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    tx
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT tx input output sel selnot
+*.PININFO input:I sel:I selnot:I output:O
+MPM0 output selnot input vdd! g45p1svt m=1 l=45n w=360n
+MNM0 output sel input gnd! g45n1svt m=1 l=45n w=240n
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    dff
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT dff clk d q qbar
+*.PININFO clk:I d:I q:O qbar:O
+XI24 qbar q / inv
+XI23 net9 qbar / inv
+XI22 net10 net4 / inv
+XI21 net2 net10 / inv
+XI20 clk net1 / inv
+XI16 q net9 net1 clk / tx
+XI15 net4 net9 clk net1 / tx
+XI14 d net2 clk net1 / tx
+XI19 net4 net2 net1 clk / tx
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    nand_2
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT nand_2 in1 in2 out1
+*.PININFO in1:I in2:I out1:O
+MPM1 out1 in1 vdd! vdd! g45p1svt m=1 l=45n w=240n
+MPM0 out1 in2 vdd! vdd! g45p1svt m=1 l=45n w=240n
+MNM1 net1 in2 gnd! gnd! g45n1svt m=1 l=45n w=240n
+MNM0 out1 in1 net1 gnd! g45n1svt m=1 l=45n w=240n
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    and_2
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT and_2 in1 in2 out1
+*.PININFO in1:I in2:I out1:O
+XI5 in1 in2 net4 / nand_2
+XI4 net4 out1 / inv
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    mux_2_1
+* View Name:    structural
+************************************************************************
+
+.SUBCKT mux_2_1 in0 in1 out1 sel
+*.PININFO in0:I in1:I sel:I out1:O
+Xinv1 sel sel_n / inv
+Xtx0 in0 out1 sel_n sel / tx
+Xtx1 in1 out1 sel sel_n / tx
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    reg
+* View Name:    structural
+************************************************************************
+
+.SUBCKT reg clk d load q rst_n
+*.PININFO clk:I d:I load:I rst_n:I q:O
+Xdff1 clk and_out q OpenNet#0 / dff
+Xand1 mux_out rst_n and_out / and_2
+Xmux1 q d mux_out load / mux_2_1
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    data_reg
+* View Name:    structural
+************************************************************************
+
+.SUBCKT data_reg clk data_d<7> data_d<6> data_d<5> data_d<4> data_d<3> 
++ data_d<2> data_d<1> data_d<0> data_q<7> data_q<6> data_q<5> data_q<4> 
++ data_q<3> data_q<2> data_q<1> data_q<0> load reset
+*.PININFO clk:I data_d<7>:I data_d<6>:I data_d<5>:I data_d<4>:I data_d<3>:I 
+*.PININFO data_d<2>:I data_d<1>:I data_d<0>:I load:I reset:I data_q<7>:O 
+*.PININFO data_q<6>:O data_q<5>:O data_q<4>:O data_q<3>:O data_q<2>:O 
+*.PININFO data_q<1>:O data_q<0>:O
+Xreg0 clk data_d<0> load data_q<0> rst_n / reg
+Xreg1 clk data_d<1> load data_q<1> rst_n / reg
+Xreg2 clk data_d<2> load data_q<2> rst_n / reg
+Xreg3 clk data_d<3> load data_q<3> rst_n / reg
+Xreg4 clk data_d<4> load data_q<4> rst_n / reg
+Xreg5 clk data_d<5> load data_q<5> rst_n / reg
+Xreg6 clk data_d<6> load data_q<6> rst_n / reg
+Xreg7 clk data_d<7> load data_q<7> rst_n / reg
+Xinv1 reset rst_n / inv
+.ENDS
+
