@@ -1,0 +1,22 @@
+# SVDB: Port Table (ports)
+# SVDB: Layout Primary cache_byte
+data_out<2> 13 data_out<2> 71000 65190 metal1_conn
+vdd! 1 vdd! 37830 128360 metal1_conn
+data_out<7> 14 data_out<7> 71000 62880 metal1_conn
+data_out<1> 15 data_out<1> 71000 70270 metal1_conn
+gnd! 2 gnd! 37370 200 metal1_conn
+data_in<2> 3 data_in<2> 200 65190 metal1_conn
+data_out<3> 16 data_out<3> 71000 80460 metal1_conn
+data_in<1> 17 data_in<1> 200 74890 metal1_conn
+data_in<4> 4 data_in<4> 200 69670 metal1_conn
+data_in<7> 5 data_in<7> 200 66440 metal1_conn
+data_in<0> 18 data_in<0> 200 80110 metal1_conn
+data_in<5> 6 data_in<5> 200 72510 metal1_conn
+data_in<3> 19 data_in<3> 200 82090 metal1_conn
+en 7 en 200 76750 metal1_conn
+data_out<0> 20 data_out<0> 71000 77510 metal1_conn
+data_in<6> 8 data_in<6> 200 68190 metal1_conn
+data_out<4> 9 data_out<4> 71000 79110 metal1_conn
+data_out<5> 10 data_out<5> 71000 73880 metal1_conn
+data_out<6> 11 data_out<6> 71000 67460 metal1_conn
+rd_wrn 12 rd_wrn 200 78070 metal1_conn

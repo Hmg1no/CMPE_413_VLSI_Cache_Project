@@ -1,0 +1,28 @@
+			*****************************************************
+			**                                                 **
+			**                L V S  R E P O R T               **
+			**                                                 **
+			*****************************************************
+
+
+Report File Name         : cache_byte.rep
+ERC Summary File         : /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/cache_byte/cache_byte.sum
+LVS Comparison Report    : cache_byte.rep.cls
+LVS Softchk Report       : cache_byte.softchk
+Layout Name              : /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/cache_byte/cache_byte.gds.gz ("cache_byte")
+User Name                : hazaelm1
+Creation Time            : Wed Nov 11 21:03:07 2026
+Current directory        : /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/cache_byte
+Pegasus Version          : 23.26-s005 Thu Oct 17 16:37:42 PDT 2024
+
+
+			*****************************************************
+			**                                                 **
+			**            D E V E X T  R E P O R T             **
+			**                                                 **
+			*****************************************************
+
+
+    LVS_SOFTCHK psubstrate -TYPE CONTACT   Total Result        0 (       0)
+    LVS_SOFTCHK nwell_conn -TYPE CONTACT   Total Result        0 (       0)
+    LVS_SOFTCHK Nburied -TYPE CONTACT   Total Result        0 (       0)
