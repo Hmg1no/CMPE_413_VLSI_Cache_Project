@@ -1,0 +1,110 @@
+# XXXX: Instance Cross Reference (ixf) (File format 1)
+# XXXX: Layout Primary cache_tag
+# XXXX: End of header.
+% MN 4 MN 4
+% MP 4 MP 4
+% cache_tag 8 cache_tag 8
+0 X15/M1 0 Xcell0/Xinv2/MNM0  
+0 X15/X23/M0 0 Xcell0/Xinv2/MPM0  
+0 X15/X23/M1 0 Xcell0/Xinv2/MPM0 X
+0 X15/M0 0 Xcell0/Xinv1/MNM0  
+0 X15/X22/M0 0 Xcell0/Xinv1/MPM0  
+0 X15/X22/M1 0 Xcell0/Xinv1/MPM0 X
+0 X15/X24/M0 0 Xcell0/Xand_wr/XI4/MNM0  
+0 X15/X24/X0/M1 0 Xcell0/Xand_wr/XI4/MPM0 X
+0 X15/X24/X0/M0 0 Xcell0/Xand_wr/XI4/MPM0  
+0 X15/X24/X1/M2 0 Xcell0/Xand_wr/XI5/MNM1 X
+0 X15/X24/X1/M0 0 Xcell0/Xand_wr/XI5/MNM1  
+0 X15/X24/X1/M1 0 Xcell0/Xand_wr/XI5/MNM0  
+0 X15/X24/X1/M3 0 Xcell0/Xand_wr/XI5/MNM0 X
+0 X15/X24/X1/M7 0 Xcell0/Xand_wr/XI5/MPM1 X
+0 X15/X24/X1/M6 0 Xcell0/Xand_wr/XI5/MPM1  
+0 X15/X24/X1/M5 0 Xcell0/Xand_wr/XI5/MPM0 X
+0 X15/X24/X1/M4 0 Xcell0/Xand_wr/XI5/MPM0  
+0 X15/X25/M0 0 Xcell0/Xand_rd/XI4/MNM0  
+0 X15/X25/X0/M0 0 Xcell0/Xand_rd/XI4/MPM0  
+0 X15/X25/X0/M1 0 Xcell0/Xand_rd/XI4/MPM0 X
+0 X15/X25/X1/M0 0 Xcell0/Xand_rd/XI5/MNM1  
+0 X15/X25/X1/M2 0 Xcell0/Xand_rd/XI5/MNM1 X
+0 X15/X25/X1/M3 0 Xcell0/Xand_rd/XI5/MNM0 X
+0 X15/X25/X1/M1 0 Xcell0/Xand_rd/XI5/MNM0  
+0 X15/X25/X1/M7 0 Xcell0/Xand_rd/XI5/MPM1 X
+0 X15/X25/X1/M6 0 Xcell0/Xand_rd/XI5/MPM1  
+0 X15/X25/X1/M4 0 Xcell0/Xand_rd/XI5/MPM0  
+0 X15/X25/X1/M5 0 Xcell0/Xand_rd/XI5/MPM0 X
+0 X15/X26/M0 0 Xcell0/Xtx1/MNM0 X
+0 X15/M2 0 Xcell0/Xtx1/MNM0  
+0 X15/X26/X5/M0 0 Xcell0/Xtx1/MPM0  
+0 X15/X26/X5/M2 0 Xcell0/Xtx1/MPM0  
+0 X15/X26/X5/M1 0 Xcell0/Xtx1/MPM0 X
+0 X15/X27/M4 0 Xcell0/Xdlatch1/XI11/MNM0  
+0 X15/X27/X22/M0 0 Xcell0/Xdlatch1/XI11/MPM0  
+0 X15/X27/X22/M1 0 Xcell0/Xdlatch1/XI11/MPM0 X
+0 X15/X27/M3 0 Xcell0/Xdlatch1/XI10/MNM0  
+0 X15/X27/X21/M1 0 Xcell0/Xdlatch1/XI10/MPM0 X
+0 X15/X27/X21/M0 0 Xcell0/Xdlatch1/XI10/MPM0  
+0 X15/X27/M0 0 Xcell0/Xdlatch1/XI9/MNM0  
+0 X15/X27/X20/M0 0 Xcell0/Xdlatch1/XI9/MPM0  
+0 X15/X27/X20/M1 0 Xcell0/Xdlatch1/XI9/MPM0 X
+0 X15/X27/X24/M0 0 Xcell0/Xdlatch1/XI13/MNM0 X
+0 X15/X27/M2 0 Xcell0/Xdlatch1/XI13/MNM0  
+0 X15/X27/X24/X5/M2 0 Xcell0/Xdlatch1/XI13/MPM0  
+0 X15/X27/X24/X5/M0 0 Xcell0/Xdlatch1/XI13/MPM0  
+0 X15/X27/X24/X5/M1 0 Xcell0/Xdlatch1/XI13/MPM0 X
+0 X15/X27/M1 0 Xcell0/Xdlatch1/XI12/MNM0  
+0 X15/X27/X23/M0 0 Xcell0/Xdlatch1/XI12/MNM0 X
+0 X15/X27/X23/X5/M0 0 Xcell0/Xdlatch1/XI12/MPM0  
+0 X15/X27/X23/X5/M2 0 Xcell0/Xdlatch1/XI12/MPM0  
+0 X15/X27/X23/X5/M1 0 Xcell0/Xdlatch1/XI12/MPM0 X
+0 X14/M1 0 Xcell1/Xinv2/MNM0  
+0 X14/X23/M1 0 Xcell1/Xinv2/MPM0 X
+0 X14/X23/M0 0 Xcell1/Xinv2/MPM0  
+0 X14/M0 0 Xcell1/Xinv1/MNM0  
+0 X14/X22/M0 0 Xcell1/Xinv1/MPM0  
+0 X14/X22/M1 0 Xcell1/Xinv1/MPM0 X
+0 X14/X24/M0 0 Xcell1/Xand_wr/XI4/MNM0  
+0 X14/X24/X0/M1 0 Xcell1/Xand_wr/XI4/MPM0 X
+0 X14/X24/X0/M0 0 Xcell1/Xand_wr/XI4/MPM0  
+0 X14/X24/X1/M0 0 Xcell1/Xand_wr/XI5/MNM1  
+0 X14/X24/X1/M2 0 Xcell1/Xand_wr/XI5/MNM1 X
+0 X14/X24/X1/M3 0 Xcell1/Xand_wr/XI5/MNM0 X
+0 X14/X24/X1/M1 0 Xcell1/Xand_wr/XI5/MNM0  
+0 X14/X24/X1/M7 0 Xcell1/Xand_wr/XI5/MPM1 X
+0 X14/X24/X1/M6 0 Xcell1/Xand_wr/XI5/MPM1  
+0 X14/X24/X1/M4 0 Xcell1/Xand_wr/XI5/MPM0  
+0 X14/X24/X1/M5 0 Xcell1/Xand_wr/XI5/MPM0 X
+0 X14/X25/M0 0 Xcell1/Xand_rd/XI4/MNM0  
+0 X14/X25/X0/M0 0 Xcell1/Xand_rd/XI4/MPM0  
+0 X14/X25/X0/M1 0 Xcell1/Xand_rd/XI4/MPM0 X
+0 X14/X25/X1/M0 0 Xcell1/Xand_rd/XI5/MNM1  
+0 X14/X25/X1/M2 0 Xcell1/Xand_rd/XI5/MNM1 X
+0 X14/X25/X1/M3 0 Xcell1/Xand_rd/XI5/MNM0 X
+0 X14/X25/X1/M1 0 Xcell1/Xand_rd/XI5/MNM0  
+0 X14/X25/X1/M7 0 Xcell1/Xand_rd/XI5/MPM1 X
+0 X14/X25/X1/M6 0 Xcell1/Xand_rd/XI5/MPM1  
+0 X14/X25/X1/M4 0 Xcell1/Xand_rd/XI5/MPM0  
+0 X14/X25/X1/M5 0 Xcell1/Xand_rd/XI5/MPM0 X
+0 X14/M2 0 Xcell1/Xtx1/MNM0  
+0 X14/X26/M0 0 Xcell1/Xtx1/MNM0 X
+0 X14/X26/X5/M2 0 Xcell1/Xtx1/MPM0  
+0 X14/X26/X5/M1 0 Xcell1/Xtx1/MPM0 X
+0 X14/X26/X5/M0 0 Xcell1/Xtx1/MPM0  
+0 X14/X27/M4 0 Xcell1/Xdlatch1/XI11/MNM0  
+0 X14/X27/X22/M0 0 Xcell1/Xdlatch1/XI11/MPM0  
+0 X14/X27/X22/M1 0 Xcell1/Xdlatch1/XI11/MPM0 X
+0 X14/X27/M3 0 Xcell1/Xdlatch1/XI10/MNM0  
+0 X14/X27/X21/M1 0 Xcell1/Xdlatch1/XI10/MPM0 X
+0 X14/X27/X21/M0 0 Xcell1/Xdlatch1/XI10/MPM0  
+0 X14/X27/M0 0 Xcell1/Xdlatch1/XI9/MNM0  
+0 X14/X27/X20/M1 0 Xcell1/Xdlatch1/XI9/MPM0 X
+0 X14/X27/X20/M0 0 Xcell1/Xdlatch1/XI9/MPM0  
+0 X14/X27/X24/M0 0 Xcell1/Xdlatch1/XI13/MNM0 X
+0 X14/X27/M2 0 Xcell1/Xdlatch1/XI13/MNM0  
+0 X14/X27/X24/X5/M2 0 Xcell1/Xdlatch1/XI13/MPM0  
+0 X14/X27/X24/X5/M0 0 Xcell1/Xdlatch1/XI13/MPM0  
+0 X14/X27/X24/X5/M1 0 Xcell1/Xdlatch1/XI13/MPM0 X
+0 X14/X27/M1 0 Xcell1/Xdlatch1/XI12/MNM0  
+0 X14/X27/X23/M0 0 Xcell1/Xdlatch1/XI12/MNM0 X
+0 X14/X27/X23/X5/M2 0 Xcell1/Xdlatch1/XI12/MPM0  
+0 X14/X27/X23/X5/M0 0 Xcell1/Xdlatch1/XI12/MPM0  
+0 X14/X27/X23/X5/M1 0 Xcell1/Xdlatch1/XI12/MPM0 X

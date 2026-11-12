@@ -1,0 +1,10 @@
+# SVDB: Port Table (ports)
+# SVDB: Layout Primary cache_tag
+vdd! 6 vdd! 17880 64240 metal1_conn
+tag_in<0> 3 tag_in<0> 60 38640 metal1_conn
+tag_in<1> 1 tag_in<1> 60 39000 metal1_conn
+gnd! 7 gnd! 19960 4280 metal1_conn
+rd_wrn 4 rd_wrn 60 33570 metal1_conn
+en 2 en 60 36200 metal1_conn
+tag_out<0> 5 tag_out<0> 36990 33990 metal1_conn
+tag_out<1> 8 tag_out<1> 36990 34350 metal1_conn

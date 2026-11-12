@@ -1,0 +1,27 @@
+( ( nil
+  version "2.1"
+  mapType "incremental"
+  blockName "cache_tag"
+  repList "auCdl schematic structural"
+  stopList "auCdl"
+  globalList "gnd! vdd!"
+  hierDelim "."
+  netlistDir "/afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/cache_tag/"
+ )
+( model
+( "cmpe_413_cache_project/cache_cell/structural" "cache_cell" )
+( "cmpe_413_cache_project/tx/schematic" "tx" )
+( "cmpe_413_cache_project/nand_2/schematic" "nand_2" )
+( "cmpe_413_cache_project/cache_tag/structural" "cache_tag" )
+( "cmpe_413_cache_project/and_2/schematic" "and_2" )
+( "cmpe_413_cache_project/dlatch/schematic" "dlatch" )
+( "cmpe_413_cache_project/inv/schematic" "inv" )
+ )
+( "cache_cell" "ihnl/cds5/map" )
+( "tx" "ihnl/cds3/map" )
+( "dlatch" "ihnl/cds4/map" )
+( "nand_2" "ihnl/cds1/map" )
+( "inv" "ihnl/cds0/map" )
+( "and_2" "ihnl/cds2/map" )
+( "cache_tag" "ihnl/cds6/map" )
+ )

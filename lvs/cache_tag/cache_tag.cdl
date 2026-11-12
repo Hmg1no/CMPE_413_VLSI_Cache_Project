@@ -1,0 +1,119 @@
+************************************************************************
+* auCdl Netlist:
+* 
+* Library Name:  cmpe_413_cache_project
+* Top Cell Name: cache_tag
+* View Name:     structural
+* Netlisted on:  Nov 12 00:06:48 2026
+************************************************************************
+
+*.BIPOLAR
+*.RESI = 2000 
+*.RESVAL
+*.CAPVAL
+*.DIOPERI
+*.DIOAREA
+*.EQUATION
+*.SCALE METER
+*.MEGA
+.PARAM
+
+*.GLOBAL gnd!
++        vdd!
+
+*.PIN gnd!
+*+    vdd!
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    inv
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT inv in1 out1
+*.PININFO in1:I out1:O
+MNM0 out1 in1 gnd! gnd! g45n1svt m=1 l=45n w=120n
+MPM0 out1 in1 vdd! vdd! g45p1svt m=1 l=45n w=240n
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    nand_2
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT nand_2 in1 in2 out1
+*.PININFO in1:I in2:I out1:O
+MPM1 out1 in1 vdd! vdd! g45p1svt m=1 l=45n w=240n
+MPM0 out1 in2 vdd! vdd! g45p1svt m=1 l=45n w=240n
+MNM1 net1 in2 gnd! gnd! g45n1svt m=1 l=45n w=240n
+MNM0 out1 in1 net1 gnd! g45n1svt m=1 l=45n w=240n
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    and_2
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT and_2 in1 in2 out1
+*.PININFO in1:I in2:I out1:O
+XI5 in1 in2 net4 / nand_2
+XI4 net4 out1 / inv
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    tx
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT tx input output sel selnot
+*.PININFO input:I sel:I selnot:I output:O
+MPM0 output selnot input vdd! g45p1svt m=1 l=45n w=360n
+MNM0 output sel input gnd! g45n1svt m=1 l=45n w=240n
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    dlatch
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT dlatch clk d q qbar
+*.PININFO clk:I d:I q:O qbar:O
+XI11 qbar q / inv
+XI10 net4 qbar / inv
+XI9 clk net2 / inv
+XI13 q net4 net2 clk / tx
+XI12 d net4 clk net2 / tx
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    cache_cell
+* View Name:    structural
+************************************************************************
+
+.SUBCKT cache_cell en rd_data rd_wrn wr_data
+*.PININFO en:I rd_wrn:I wr_data:I rd_data:O
+Xinv2 rd_data_en rd_data_en_bar / inv
+Xinv1 rd_wrn wr_bar / inv
+Xand_wr wr_bar en wr_data_en / and_2
+Xand_rd rd_wrn en rd_data_en / and_2
+Xtx1 latch_out rd_data rd_data_en rd_data_en_bar / tx
+Xdlatch1 wr_data_en wr_data latch_out OpenNet#0 / dlatch
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    cache_tag
+* View Name:    structural
+************************************************************************
+
+.SUBCKT cache_tag en rd_wrn tag_in<1> tag_in<0> tag_out<1> tag_out<0>
+*.PININFO en:I rd_wrn:I tag_in<1>:I tag_in<0>:I tag_out<1>:O tag_out<0>:O
+Xcell0 en tag_out<0> rd_wrn tag_in<0> / cache_cell
+Xcell1 en tag_out<1> rd_wrn tag_in<1> / cache_cell
+.ENDS
+
