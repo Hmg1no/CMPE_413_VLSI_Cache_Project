@@ -60,8 +60,8 @@ Cells are grouped bottom-up, so finish a level before starting the cells that de
 | `reg` | and_2, dff, inv, mux_2_1 | ✅ | ✅ | ✅ | | |
 | `add_reg` | inv, reg | ✅ | ✅ | ✅ | | |
 | `data_reg` | inv, reg | ✅ | ✅ | ✅ | | |
-| `cache_byte` | cache_cell | ⬜ | ⬜ | ⬜ | | |
-| `cache_tag` | cache_cell | ⬜ | ⬜ | ⬜ | | |
+| `cache_byte` | cache_cell | ✅ | ✅ | ✅ | | |
+| `cache_tag` | cache_cell | ✅ | ✅ | ✅ | | |
 
 ## Level 3 · Cache structure and control
 
