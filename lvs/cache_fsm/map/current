@@ -1,0 +1,33 @@
+( ( nil
+  version "2.1"
+  mapType "incremental"
+  blockName "cache_fsm"
+  repList "auCdl schematic structural"
+  stopList "auCdl"
+  globalList "gnd! vdd!"
+  hierDelim "."
+  netlistDir "/afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/cache_fsm/"
+ )
+( model
+( "cmpe_413_cache_project/dff/schematic" "dff" )
+( "cmpe_413_cache_project/tx/schematic" "tx" )
+( "cmpe_413_cache_project/nand_2/schematic" "nand_2" )
+( "cmpe_413_cache_project/or_3/schematic" "or_3" )
+( "cmpe_413_cache_project/and_2/schematic" "and_2" )
+( "cmpe_413_cache_project/inv/schematic" "inv" )
+( "cmpe_413_cache_project/and_3/schematic" "and_3" )
+( "cmpe_413_cache_project/cache_fsm/structural" "cache_fsm" )
+( "cmpe_413_cache_project/nor_2/schematic" "nor_2" )
+( "cmpe_413_cache_project/or_2/schematic" "or_2" )
+ )
+( "dff" "ihnl/cds6/map" )
+( "tx" "ihnl/cds5/map" )
+( "or_3" "ihnl/cds8/map" )
+( "nand_2" "ihnl/cds3/map" )
+( "inv" "ihnl/cds1/map" )
+( "nor_2" "ihnl/cds0/map" )
+( "and_3" "ihnl/cds7/map" )
+( "cache_fsm" "ihnl/cds9/map" )
+( "and_2" "ihnl/cds4/map" )
+( "or_2" "ihnl/cds2/map" )
+ )

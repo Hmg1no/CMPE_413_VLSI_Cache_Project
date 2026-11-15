@@ -1,0 +1,210 @@
+************************************************************************
+* auCdl Netlist:
+* 
+* Library Name:  cmpe_413_cache_project
+* Top Cell Name: cache_fsm
+* View Name:     structural
+* Netlisted on:  Nov 15 15:47:28 2026
+************************************************************************
+
+*.BIPOLAR
+*.RESI = 2000 
+*.RESVAL
+*.CAPVAL
+*.DIOPERI
+*.DIOAREA
+*.EQUATION
+*.SCALE METER
+*.MEGA
+.PARAM
+
+*.GLOBAL gnd!
++        vdd!
+
+*.PIN gnd!
+*+    vdd!
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    nor_2
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT nor_2 in1 in2 out1
+*.PININFO in1:I in2:I out1:O
+MPM1 out1 in2 net4 vdd! g45p1svt m=1 l=45n w=480n
+MPM0 net4 in1 vdd! vdd! g45p1svt m=1 l=45n w=480n
+MNM2 out1 in1 gnd! gnd! g45n1svt m=1 l=45n w=120n
+MNM1 out1 in2 gnd! gnd! g45n1svt m=1 l=45n w=120n
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    inv
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT inv in1 out1
+*.PININFO in1:I out1:O
+MNM0 out1 in1 gnd! gnd! g45n1svt m=1 l=45n w=120n
+MPM0 out1 in1 vdd! vdd! g45p1svt m=1 l=45n w=240n
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    or_2
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT or_2 in1 in2 out1
+*.PININFO in1:I in2:I out1:O
+XI2 in1 in2 net2 / nor_2
+XI3 net2 out1 / inv
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    nand_2
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT nand_2 in1 in2 out1
+*.PININFO in1:I in2:I out1:O
+MPM1 out1 in1 vdd! vdd! g45p1svt m=1 l=45n w=240n
+MPM0 out1 in2 vdd! vdd! g45p1svt m=1 l=45n w=240n
+MNM1 net1 in2 gnd! gnd! g45n1svt m=1 l=45n w=240n
+MNM0 out1 in1 net1 gnd! g45n1svt m=1 l=45n w=240n
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    and_2
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT and_2 in1 in2 out1
+*.PININFO in1:I in2:I out1:O
+XI5 in1 in2 net4 / nand_2
+XI4 net4 out1 / inv
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    tx
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT tx input output sel selnot
+*.PININFO input:I sel:I selnot:I output:O
+MPM0 output selnot input vdd! g45p1svt m=1 l=45n w=360n
+MNM0 output sel input gnd! g45n1svt m=1 l=45n w=240n
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    dff
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT dff clk d q qbar
+*.PININFO clk:I d:I q:O qbar:O
+XI24 qbar q / inv
+XI23 net9 qbar / inv
+XI22 net10 net4 / inv
+XI21 net2 net10 / inv
+XI20 clk net1 / inv
+XI16 q net9 net1 clk / tx
+XI15 net4 net9 clk net1 / tx
+XI14 d net2 clk net1 / tx
+XI19 net4 net2 net1 clk / tx
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    and_3
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT and_3 in1 in2 in3 out1
+*.PININFO in1:I in2:I in3:I out1:O
+XI4 net7 out1 / inv
+XI2 in1 in2 net5 / nand_2
+XI3 net5 in3 net7 / nand_2
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    or_3
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT or_3 in1 in2 in3 out1
+*.PININFO in1:I in2:I in3:I out1:O
+XI3 net3 in3 net5 / nor_2
+XI2 in1 in2 net3 / nor_2
+XI4 net5 out1 / inv
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    cache_fsm
+* View Name:    structural
+************************************************************************
+
+.SUBCKT cache_fsm busy clk cnt_en hit in_latch mem_en mux_sel out_en out_latch 
++ rd_wr reset start wait_6 wr_next
+*.PININFO clk:I hit:I rd_wr:I reset:I start:I wait_6:I busy:O cnt_en:O 
+*.PININFO in_latch:O mem_en:O mux_sel:O out_en:O out_latch:O wr_next:O
+Xg_ready q_idle out_en ready / or_2
+Xg_idle_return q_wr_hit q_wr_miss idle_return / or_2
+Xg_nx_rd_fill wait_exit gap_loop nx_rd_fill_r / or_2
+Xg_rd_hit rd_hit q_rd_done nx_rd_hit_r / or_2
+Xg_nx_rd_wait mem_en wait_hold nx_rd_wait_r / or_2
+Xg_wr_next fill_wr q_wr_hit wr_next / or_2
+Xg_miss_or_wait mem_en q_rd_wait miss_or_wait / or_2
+Xg_cnt_en miss_or_wait mux_sel cnt_en / or_2
+Xg_out_latch out_en q_rd_done out_latch / or_2
+Xg_mux_sel nx_rd_gap_r q_rd_gap mux_sel / or_2
+Xi_start start start_n / inv
+Xi_reset reset reset_n / inv
+Xi_rd_wr rd_wr rd_wr_n / inv
+Xg_busy ready busy / inv
+Xi_hit hit hit_n / inv
+Xi_wait6 wait_6 wait_6_n / inv
+Xg_idle_hold ready start_n idle_hold / and_2
+Xg_rst_wr_miss nx_wr_miss_r reset_n nx_wr_miss / and_2
+Xg_nx_wr_miss q_wr hit_n nx_wr_miss_r / and_2
+Xg_wait_exit q_rd_wait wait_6 wait_exit / and_2
+Xg_gap_loop q_rd_gap wait_6_n gap_loop / and_2
+Xg_rst_rd_fill nx_rd_fill_r reset_n nx_rd_fill / and_2
+Xg_rst_wr nx_wr_r reset_n nx_wr / and_2
+Xg_rst_rd nx_rd_r reset_n nx_rd / and_2
+Xg_d_wr_hit q_wr hit nx_wr_hit_r / and_2
+Xg_rst_wr_hit nx_wr_hit_r reset_n nx_wr_hit / and_2
+Xg_nx_rd_miss q_rd hit_n nx_rd_miss_r / and_2
+Xg_rst_rd_miss nx_rd_miss_r reset_n nx_rd_miss / and_2
+Xg_nx_hit q_rd hit rd_hit / and_2
+Xg_rst_rd_hit nx_rd_hit_r reset_n nx_rd_hit / and_2
+Xg_rst_rd_done nx_rd_done_r reset_n nx_rd_done / and_2
+Xg_nx_rd_done q_rd_gap wait_6 nx_rd_done_r / and_2
+Xg_wait_hold q_rd_wait wait_6_n wait_hold / and_2
+Xg_rst_rd_wait nx_rd_wait_r reset_n nx_rd_wait / and_2
+Xg_rst_rd_gap nx_rd_gap_r reset_n nx_rd_gap / and_2
+Xg_fill_wr nx_rd_gap_r clk fill_wr / and_2
+Xg_in_latch ready start in_latch / and_2
+Xff_idle clk nx_idle q_idle OpenNet#0 / dff
+Xff_wr_miss clk nx_wr_miss q_wr_miss OpenNet#10 / dff
+Xff_fill clk nx_rd_fill nx_rd_gap_r OpenNet#5 / dff
+Xff_wr clk nx_wr q_wr OpenNet#8 / dff
+Xff_rd clk nx_rd q_rd OpenNet#1 / dff
+Xff_wr_hit clk nx_wr_hit q_wr_hit OpenNet#9 / dff
+Xff_rd_miss clk nx_rd_miss mem_en OpenNet#3 / dff
+Xff_rd_hit clk nx_rd_hit out_en OpenNet#2 / dff
+Xff_done clk nx_rd_done q_rd_done OpenNet#7 / dff
+Xff_wait clk nx_rd_wait q_rd_wait OpenNet#4 / dff
+Xff_gap clk nx_rd_gap q_rd_gap OpenNet#6 / dff
+Xg_nx_wr ready start rd_wr_n nx_wr_r / and_3
+Xg_nx_rd ready start rd_wr nx_rd_r / and_3
+Xg_nx_idle reset idle_hold idle_return nx_idle / or_3
+.ENDS
+

@@ -1,0 +1,48 @@
+1794775196
+1 SHORT     1. wait_6 - vdd! in cache_fsm 4
+2 shorted texts:
+"vdd!" at (36.297 42.795) on layer "metal1_conn" SN 5988
+"wait_$$PVS$$
+$$PVS$$6" at (28.670 32.542) on layer "poly_conn" SN 322
+2 SHORT     2. wait_6 - vdd! in cache_fsm 4
+2 shorted texts:
+"vdd!" at (36.297 42.795) on layer "metal1_conn" SN 5988
+"wait_$$PVS$$
+$$PVS$$6" at (29.030 32.748) on layer "poly_conn" SN 323
+3 Hot traps     2 1
+ Most probable location after 2 paths found
+4 SHORT     3. wait_6 - vdd! in cache_fsm 4
+2 shorted texts:
+"vdd!" at (36.297 42.795) on layer "metal1_conn" SN 5988
+"wait_$$PVS$$
+$$PVS$$6" at (0.500 16.620) on layer "metal1_conn" SN 6101
+5 Hot traps     3 1
+ Most probable location after 3 paths found
+6 SHORT     4. wait_6 - vdd! in cache_fsm 4
+2 shorted texts:
+"vdd!" at (36.297 42.795) on layer "metal1_conn" SN 5988
+"wait_$$PVS$$
+$$PVS$$6" at (34.562 31.095) on layer "poly_conn" SN 2240
+7 Hot traps     4 1
+ Most probable location after 4 paths found
+8 SHORT     5. wait_6 - vdd! in cache_fsm 4
+2 shorted texts:
+"vdd!" at (36.297 42.795) on layer "metal1_conn" SN 5988
+"wait_$$PVS$$
+$$PVS$$6" at (27.082 25.875) on layer "poly_conn" SN 1991
+9 Hot traps     5 1
+ Most probable location after 5 paths found
+10 SHORT     6. wait_6 - vdd! in cache_fsm 4
+2 shorted texts:
+"vdd!" at (36.297 42.795) on layer "metal1_conn" SN 5988
+"wait_$$PVS$$
+$$PVS$$6" at (34.133 30.085) on layer "poly_conn" SN 2249
+11 Hot traps     6 1
+ Most probable location after 6 paths found
+12 SHORT     7. wait_6 - vdd! in cache_fsm 4
+2 shorted texts:
+"vdd!" at (36.297 42.795) on layer "metal1_conn" SN 5988
+"wait_$$PVS$$
+$$PVS$$6" at (26.652 24.865) on layer "poly_conn" SN 2000
+13 Hot traps     7 1
+ Most probable location after 7 paths found
