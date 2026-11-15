@@ -69,7 +69,7 @@ Cells are grouped bottom-up, so finish a level before starting the cells that de
 |---|---|:---:|:---:|:---:|---|---|
 | `cache_block` | and_2, cache_byte, cache_cell, cache_tag, or_2 | ⬜ | ⬜ | ⬜ | | |
 | `cache_array` | cache_block, decoder_2_4 | ⬜ | ⬜ | ⬜ | | |
-| `cache_fsm` | and_2, and_3, dff, inv, or_2, or_3 | ⬜ | ⬜ | ⬜ | | |
+| `cache_fsm` | and_2, and_3, dff, inv, or_2, or_3 | ✅ | ✅ | ✅ | | |
 
 ## Level 4 · Top level
 
