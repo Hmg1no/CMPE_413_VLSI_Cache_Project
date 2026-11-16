@@ -1,6 +1,12 @@
 
-*** Checking layout cellview 'cmpe_413_cache_project/cache_fsm/layout' against source cellview 'cmpe_413_cache_project/cache_fsm/structural'. - Sun Nov 15 15:24:12 2026 ***
+*** Checking layout cellview 'cmpe_413_cache_project/cache_block/layout' against source cellview 'cmpe_413_cache_project/cache_block/structural'. - Sun Nov 15 23:21:19 2026 ***
 
+INFO (LX-1001): Schematic instance 'byte0' has no corresponding layout instance.
+INFO (LX-1001): Schematic instance 'byte1' has no corresponding layout instance.
+INFO (LX-1001): Schematic instance 'byte2' has no corresponding layout instance.
+INFO (LX-1001): Layout instance 'I0' has no corresponding schematic instance.
+INFO (LX-1001): Layout instance 'I1' has no corresponding schematic instance.
+INFO (LX-1001): Layout instance 'I2' has no corresponding schematic instance.
 
 *** Check Against Source complete. ***
 

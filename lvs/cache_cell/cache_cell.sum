@@ -1,19 +1,19 @@
 ********************************************************************************
 *** Pegasus ERC SUMMARY
 ***
-Execute on Date/Time    : Mon Nov  9 22:15:28 2026
+Execute on Date/Time    : Sun Nov 15 22:31:05 2026
 Pegasus VERSION         : 23.26-s005 Thu Oct 17 16:37:42 PDT 2024
-Rule Deck Path          : /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cache/lvs/cache_cell/.technology.rul
+Rule Deck Path          : /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/cache_cell/.technology.rul
 Rule Deck Title         :
 Layout System           : GDSII
-Layout Path             : /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cache/lvs/cache_cell/cache_cell.gds.gz
-Current Directory       : /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cache/lvs/cache_cell
-User Name               : caryg1
+Layout Path             : /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/cache_cell/cache_cell.gds.gz
+Current Directory       : /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/cache_cell
+User Name               : hazaelm1
 Maximum Results         : 1000
 Maximum Result Vertices : 4096
 Layout Depth            : ALL
 Text Depth              : 0
-Summary File            : /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cache/lvs/cache_cell/cache_cell.sum
+Summary File            : /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/cache_cell/cache_cell.sum
 Geometry Flagging       : ACUTE = NO  ANGLED = NO  SKEW = NO  OFFGRID = NO
                           NONSIMPLE POLYGON = NO  NONSIMPLE PATH = NO
 Keep Empty Checks       : YES
@@ -33,7 +33,7 @@ LAYER Bondpad .............................. Total Original Geometry:          0
 LAYER Cap3dum .............................. Total Original Geometry:          0 (         0)
 LAYER CapMetal ............................. Total Original Geometry:          0 (         0)
 LAYER Capdum ............................... Total Original Geometry:          0 (         0)
-LAYER Cont ................................. Total Original Geometry:         26 (       156)
+LAYER Cont ................................. Total Original Geometry:         28 (       158)
 LAYER DIOdummy ............................. Total Original Geometry:          0 (         0)
 LAYER IND2dummy ............................ Total Original Geometry:          0 (         0)
 LAYER INDdummy ............................. Total Original Geometry:          0 (         0)
@@ -48,8 +48,8 @@ LAYER M8Resdum ............................. Total Original Geometry:          0
 LAYER M9Resdum ............................. Total Original Geometry:          0 (         0)
 LAYER M10Resdum ............................ Total Original Geometry:          0 (         0)
 LAYER M11Resdum ............................ Total Original Geometry:          0 (         0)
-LAYER Metal1 ............................... Total Original Geometry:        230 (       566)
-LAYER Metal2 ............................... Total Original Geometry:         48 (        95)
+LAYER Metal1 ............................... Total Original Geometry:        232 (       569)
+LAYER Metal2 ............................... Total Original Geometry:         53 (       100)
 LAYER Metal3 ............................... Total Original Geometry:          3 (         3)
 LAYER Metal4 ............................... Total Original Geometry:          0 (         0)
 LAYER Metal5 ............................... Total Original Geometry:          0 (         0)
@@ -65,11 +65,11 @@ LAYER NPN10dum ............................. Total Original Geometry:          0
 LAYER NPNdummy ............................. Total Original Geometry:          0 (         0)
 LAYER Nburied .............................. Total Original Geometry:          0 (         0)
 LAYER Nhvt ................................. Total Original Geometry:          0 (         0)
-LAYER Nimp ................................. Total Original Geometry:          6 (        40)
+LAYER Nimp ................................. Total Original Geometry:          7 (        41)
 LAYER Nlvt ................................. Total Original Geometry:          0 (         0)
-LAYER Nwell ................................ Total Original Geometry:          7 (        38)
+LAYER Nwell ................................ Total Original Geometry:          9 (        40)
 LAYER Nzvt ................................. Total Original Geometry:          0 (         0)
-LAYER Oxide ................................ Total Original Geometry:         25 (       156)
+LAYER Oxide ................................ Total Original Geometry:         26 (       157)
 LAYER Oxide_thk ............................ Total Original Geometry:          0 (         0)
 LAYER PNPdummy ............................. Total Original Geometry:          0 (         0)
 LAYER Phvt ................................. Total Original Geometry:          0 (         0)
@@ -140,6 +140,6 @@ LAYER nwell_pin ............................ Total Original Geometry:          0
 ---
 Total CPU Time                    : 1(s)
 Total Real Time                   : 2(s)
-Total Original Geometry           : 437 (1532)
+Total Original Geometry           : 450 (1546)
 Total ERC RuleChecks              : 0
 Total ERC Results                 : 0 (0)

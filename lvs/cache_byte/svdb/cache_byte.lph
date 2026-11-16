@@ -2,12 +2,12 @@
 # 
 # 
 # 
-% pmos1v_CDNS_794448980703 7
+% pmos1v_CDNS_794801112453 7
 M0 MP 4
 M1 MP 4
 M2 MP 4
 % tx 6
-X5 pmos1v_CDNS_794448980703 7
+X5 pmos1v_CDNS_794801112453 7
 M0 MN 4
 % nand_2 6
 M0 MN 4
@@ -47,11 +47,11 @@ M0 MN 4
 M1 MN 4
 M2 MN 4
 % cache_byte 20
+X81 cache_cell 11
+X82 cache_cell 11
 X83 cache_cell 11
 X84 cache_cell 11
 X85 cache_cell 11
 X86 cache_cell 11
 X87 cache_cell 11
 X88 cache_cell 11
-X89 cache_cell 11
-X90 cache_cell 11

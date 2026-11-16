@@ -1,0 +1,8 @@
+# SVDB: Port Table (ports)
+# SVDB: Layout Primary cache_cell
+en 3 en 60 7370 metal1_conn
+rd_wrn 6 rd_wrn 60 18280 metal1_conn
+vdd! 1 vdd! 12830 25600 metal1_conn
+wr_data 4 wr_data 60 17830 metal1_conn
+gnd! 2 gnd! 12830 60 metal1_conn
+rd_data 11 rd_data 25600 12830 metal1_conn

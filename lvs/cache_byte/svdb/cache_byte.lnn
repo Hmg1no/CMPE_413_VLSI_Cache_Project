@@ -1,18 +1,18 @@
 # SVDB: Layout Netlist Names (lnn)
 # SVDB: Layout Primary cache_byte
-% M1_NWELL_CDNS_794448980701 2
-% M2_M1_CDNS_794448980702 1
-% M2_M1_CDNS_794448980703 1
-% M3_M2_CDNS_794448980704 1
-% M3_M2_CDNS_794448980705 1
-% M3_M2_CDNS_794448980706 1
-% M2_M1_CDNS_7944489807010 1
-% M2_M1_CDNS_7944489807011 1
-% M1_NWELL_CDNS_7944489807014 1
-% nmos1v_CDNS_794448980700 3
+% M1_NWELL_CDNS_794801112451 2
+% M2_M1_CDNS_794801112452 1
+% M2_M1_CDNS_794801112453 1
+% M3_M2_CDNS_794801112454 1
+% M3_M2_CDNS_794801112455 1
+% M3_M2_CDNS_794801112456 1
+% M2_M1_CDNS_7948011124512 1
+% M2_M1_CDNS_7948011124513 1
+% M1_NWELL_CDNS_7948011124517 1
+% nmos1v_CDNS_794801112450 3
 1 S_source_0
 3 D_drain_1
-% pmos1v_CDNS_794448980701 6
+% pmos1v_CDNS_794801112451 6
 1 S_source_0
 2 D_drain_1
 4 S_source_2
@@ -22,8 +22,8 @@
 2 gnd!
 3 vdd!
 4 out1
-% M1_PO_CDNS_7944489807016 1
-% nmos1v_CDNS_794448980702 5
+% M1_PO_CDNS_7948011124519 1
+% nmos1v_CDNS_794801112452 5
 1 S_source_0
 3 D_drain_1
 4 S_source_2
@@ -39,7 +39,7 @@
 3 in1
 4 in2
 5 out1
-% pmos1v_CDNS_794448980703 7
+% pmos1v_CDNS_794801112453 7
 1 S_source_0
 2 D_drain_1
 4 S_source_2
@@ -61,8 +61,8 @@
 6 qbar
 % cache_cell 11
 1 wr_data
-2 vdd!
-3 gnd!
+2 gnd!
+3 vdd!
 4 en
 5 rd_wrn
 6 rd_data
@@ -77,11 +77,11 @@
 8 data_in<6>
 9 data_out<4>
 10 data_out<5>
-11 data_out<6>
-12 rd_wrn
-13 data_out<2>
-14 data_out<7>
-15 data_out<1>
+11 rd_wrn
+12 data_out<2>
+13 data_out<7>
+14 data_out<1>
+15 data_out<6>
 16 data_out<3>
 17 data_in<1>
 18 data_in<0>

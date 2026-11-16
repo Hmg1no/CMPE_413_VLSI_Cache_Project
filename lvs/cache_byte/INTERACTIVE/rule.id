@@ -1,0 +1,55 @@
+1794796244
+1 SHORT     1. vdd! - data_out<6> in cache_byte 4
+2 shorted texts:
+"data_out<6>" at (35.500 33.730) on layer "metal1_conn" SN 3162$$PVS$$
+$$PVS$$
+"vdd!" at (24.935 4.500) on layer "pdiff_conn" SN 2896
+2 SHORT     2. vdd! - data_out<6> in cache_byte 4
+2 shorted texts:
+"data_out<6>" at (35.500 33.730) on layer "metal1_conn" SN 3162$$PVS$$
+$$PVS$$
+"vdd!" at (18.915 64.180) on layer "metal1_conn" SN 3179
+3 Hot traps     2 1
+ Most probable location after 2 paths found
+4 SHORT     3. vdd! - data_out<6> in cache_byte 4
+2 shorted texts:
+"data_out<6>" at (35.500 33.730) on layer "metal1_conn" SN 3162$$PVS$$
+$$PVS$$
+"vdd!" at (29.825 43.500) on layer "pdiff_conn" SN 2552
+5 Hot traps     3 1
+ Most probable location after 3 paths found
+6 SHORT     4. vdd! - data_out<6> in cache_byte 4
+2 shorted texts:
+"data_out<6>" at (35.500 33.730) on layer "metal1_conn" SN 3162$$PVS$$
+$$PVS$$
+"vdd!" at (20.840 53.530) on layer "pdiff_conn" SN 2075
+7 Hot traps     4 1
+ Most probable location after 4 paths found
+8 SHORT     5. vdd! - data_out<6> in cache_byte 4
+2 shorted texts:
+"data_out<6>" at (35.500 33.730) on layer "metal1_conn" SN 3162$$PVS$$
+$$PVS$$
+"vdd!" at (28.575 54.110) on layer "pdiff_conn" SN 2099
+9 Hot traps     5 1
+ Most probable location after 5 paths found
+10 SHORT     6. vdd! - data_out<6> in cache_byte 4
+2 shorted texts:
+"data_out<6>" at (35.500 33.730) on layer "metal1_conn" SN 3162$$PVS$$
+$$PVS$$
+"vdd!" at (25.925 49.365) on layer "pdiff_conn" SN 2115
+11 Hot traps     6 1
+ Most probable location after 6 paths found
+12 SHORT     7. vdd! - data_out<6> in cache_byte 4
+2 shorted texts:
+"data_out<6>" at (35.500 33.730) on layer "metal1_conn" SN 3162$$PVS$$
+$$PVS$$
+"vdd!" at (10.930 32.770) on layer "pdiff_conn" SN 364
+13 Hot traps     7 1
+ Most probable location after 7 paths found
+14 SHORT     8. vdd! - data_out<6> in cache_byte 4
+2 shorted texts:
+"data_out<6>" at (35.500 33.730) on layer "metal1_conn" SN 3162$$PVS$$
+$$PVS$$
+"vdd!" at (30.980 51.225) on layer "pdiff_conn" SN 2285
+15 Hot traps     8 1
+ Most probable location after 8 paths found

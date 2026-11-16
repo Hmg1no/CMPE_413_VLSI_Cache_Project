@@ -2,11 +2,11 @@
   version "2.1"
   mapType "incremental"
   blockName "cache_cell"
-  repList "auCdl schematic"
+  repList "auCdl schematic structural"
   stopList "auCdl"
   globalList "gnd! vdd!"
   hierDelim "."
-  netlistDir "/afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cache/lvs/cache_cell/"
+  netlistDir "/afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/cache_cell/"
  )
 ( model
 ( "cmpe_413_cache_project/cache_cell/structural" "cache_cell" )

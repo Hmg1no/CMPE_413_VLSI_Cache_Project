@@ -1,0 +1,7 @@
+cell: "cache_block"
+selected net: "data_rd_wrn"
+rejected nets: "gnd!" 
+contact layer:  "ptap"
+lower layer: "psubstrate"
+upper layer:  "pdiff_conn"
+command:  "sconnect pdiff_conn psubstrate -by ptap"

@@ -6,13 +6,13 @@
 
 
 Report File Name         : cache_cell.rep
-ERC Summary File         : /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cache/lvs/cache_cell/cache_cell.sum
+ERC Summary File         : /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/cache_cell/cache_cell.sum
 LVS Comparison Report    : cache_cell.rep.cls
 LVS Softchk Report       : cache_cell.softchk
-Layout Name              : /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cache/lvs/cache_cell/cache_cell.gds.gz ("cache_cell")
-User Name                : caryg1
-Creation Time            : Mon Nov  9 22:15:29 2026
-Current directory        : /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cache/lvs/cache_cell
+Layout Name              : /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/cache_cell/cache_cell.gds.gz ("cache_cell")
+User Name                : hazaelm1
+Creation Time            : Sun Nov 15 22:31:06 2026
+Current directory        : /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/cache_cell
 Pegasus Version          : 23.26-s005 Thu Oct 17 16:37:42 PDT 2024
 
 

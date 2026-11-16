@@ -1,5 +1,5 @@
 -- Created by @(#)$CDS: vhdlin version IC23.1-64b 06/21/2023 09:20 (cpgbld16) $
--- on Fri Nov  6 15:35:30 2026
+-- on Sun Nov 15 19:25:28 2026
 
 
 architecture structural of cache_block is
