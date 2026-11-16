@@ -66,19 +66,19 @@ begin
     byte_dec: decoder_2_4 port map(dec_sel => byte_sel, enable => dec_en, y_out => byte_dec_out);
 
     blk0: cache_block port map(wr_data => wr_data, byte_sel => byte_dec_out, blk_sel => blk_dec_out(0), data_rd_wrn => data_rd_wrn, tag_in => tag_in, 
-                                tag_rd_wrn => tag_rd_wrn, valid_in => valid_in, valid_rd_wrn => valid_rd_wrn, rst => rst, rd_wrn => data_rd_wrn, 
+                                tag_rd_wrn => tag_rd_wrn, valid_in => valid_in, valid_rd_wrn => valid_rd_wrn, rst => rst,  
                                 r_data => r_data, tag_out => tag_out, valid_out => valid_out);
 
-    blk1: cache_block port map(wr_data => wr_data, byte_sel => byte_dec_out, blk_sel => blk_dec_out(1), data_rd_wrn => data_rd_wrn, tag_in => tag_in, 
-                                tag_rd_wrn => tag_rd_wrn, valid_in => valid_in, valid_rd_wrn => valid_rd_wrn, rst => rst, rd_wrn => data_rd_wrn, 
+    blk1: cache_block port map(wr_data => wr_data, byte_sel => byte_dec_out, blk_sel => blk_dec_out(1), data_ tag_in => tag_in, 
+                                tag_rd_wrn => tag_rd_wrn, valid_in => valid_in, valid_rd_wrn => valid_rd_wrn, rst => rst,  
                                 r_data => r_data, tag_out => tag_out, valid_out => valid_out);    
 
     blk2: cache_block port map(wr_data => wr_data, byte_sel => byte_dec_out, blk_sel => blk_dec_out(2), data_rd_wrn => data_rd_wrn, tag_in => tag_in, 
-                                tag_rd_wrn => tag_rd_wrn, valid_in => valid_in, valid_rd_wrn => valid_rd_wrn, rst => rst, rd_wrn => data_rd_wrn, 
+                                tag_rd_wrn => tag_rd_wrn, valid_in => valid_in, valid_rd_wrn => valid_rd_wrn, rst => rst,  
                                 r_data => r_data, tag_out => tag_out, valid_out => valid_out);
 
     blk3: cache_block port map(wr_data => wr_data, byte_sel => byte_dec_out, blk_sel => blk_dec_out(3), data_rd_wrn => data_rd_wrn, tag_in => tag_in, 
-                                tag_rd_wrn => tag_rd_wrn, valid_in => valid_in, valid_rd_wrn => valid_rd_wrn, rst => rst, rd_wrn => data_rd_wrn, 
+                                tag_rd_wrn => tag_rd_wrn, valid_in => valid_in, valid_rd_wrn => valid_rd_wrn, rst => rst,  
                                 r_data => r_data, tag_out => tag_out, valid_out => valid_out);
 
 
