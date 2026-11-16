@@ -1,0 +1,35 @@
+# SVDB: Port Table (ports)
+# SVDB: Layout Primary cache_array
+byte_sel<1> 13 byte_sel<1> 60 401560 metal1_conn
+vdd! 40 vdd! 393600 732880 metal1_conn
+r_data<5> 27 r_data<5> 767970 363130 metal1_conn
+wr_data<2> 14 wr_data<2> 60 393330 metal1_conn
+r_data<2> 1 r_data<2> 767970 360470 metal1_conn
+r_data<0> 28 r_data<0> 767970 358630 metal1_conn
+gnd! 2 gnd! 393070 -470 metal1_conn
+tag_in<1> 15 tag_in<1> 60 396750 metal1_conn
+valid_rd_wrn 3 valid_rd_wrn 60 398910 metal1_conn
+blk_sel<1> 16 blk_sel<1> 60 402090 metal1_conn
+tag_out<0> 29 tag_out<0> 767970 365390 metal1_conn
+tag_out<1> 30 tag_out<1> 767970 366270 metal1_conn
+wr_data<5> 4 wr_data<5> 60 391050 metal1_conn
+blk_sel<0> 17 blk_sel<0> 60 402680 metal1_conn
+data_rd_wrn 18 data_rd_wrn 60 395270 metal1_conn
+r_data<4> 31 r_data<4> 767970 362340 metal1_conn
+byte_sel<0> 5 byte_sel<0> 60 400960 metal1_conn
+r_data<7> 32 r_data<7> 767970 364630 metal1_conn
+rst 6 rst 60 399570 metal1_conn
+wr_data<6> 7 wr_data<6> 60 390370 metal1_conn
+r_data<3> 33 r_data<3> 767970 361450 metal1_conn
+wr_data<3> 21 wr_data<3> 60 392690 metal1_conn
+r_data<1> 34 r_data<1> 767970 359460 metal1_conn
+tag_in<0> 8 tag_in<0> 60 395980 metal1_conn
+tag_rd_wrn 9 tag_rd_wrn 60 397410 metal1_conn
+wr_data<7> 22 wr_data<7> 60 389640 metal1_conn
+wr_data<0> 36 wr_data<0> 60 394710 metal1_conn
+dec_en 10 dec_en 60 400210 metal1_conn
+valid_out 23 valid_out 767970 367240 metal1_conn
+valid_in 11 valid_in 60 398140 metal1_conn
+wr_data<4> 37 wr_data<4> 60 391950 metal1_conn
+wr_data<1> 12 wr_data<1> 60 394020 metal1_conn
+r_data<6> 38 r_data<6> 767970 363890 metal1_conn

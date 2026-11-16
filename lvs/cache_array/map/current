@@ -1,0 +1,41 @@
+( ( nil
+  version "2.1"
+  mapType "incremental"
+  blockName "cache_array"
+  repList "auCdl schematic structural"
+  stopList "auCdl"
+  globalList "gnd! vdd!"
+  hierDelim "."
+  netlistDir "/afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/cache_array/"
+ )
+( model
+( "cmpe_413_cache_project/cache_block/structural" "cache_block" )
+( "cmpe_413_cache_project/cache_cell/structural" "cache_cell" )
+( "cmpe_413_cache_project/tx/schematic" "tx" )
+( "cmpe_413_cache_project/cache_array/structural" "cache_array" )
+( "cmpe_413_cache_project/nand_2/schematic" "nand_2" )
+( "cmpe_413_cache_project/cache_tag/structural" "cache_tag" )
+( "cmpe_413_cache_project/decoder_2_4/structural" "decoder_2_4" )
+( "cmpe_413_cache_project/and_2/schematic" "and_2" )
+( "cmpe_413_cache_project/dlatch/schematic" "dlatch" )
+( "cmpe_413_cache_project/inv/schematic" "inv" )
+( "cmpe_413_cache_project/and_3/schematic" "and_3" )
+( "cmpe_413_cache_project/nor_2/schematic" "nor_2" )
+( "cmpe_413_cache_project/cache_byte/structural" "cache_byte" )
+( "cmpe_413_cache_project/or_2/schematic" "or_2" )
+ )
+( "cache_cell" "ihnl/cds5/map" )
+( "tx" "ihnl/cds3/map" )
+( "decoder_2_4" "ihnl/cds12/map" )
+( "dlatch" "ihnl/cds4/map" )
+( "inv" "ihnl/cds1/map" )
+( "nand_2" "ihnl/cds0/map" )
+( "cache_block" "ihnl/cds10/map" )
+( "nor_2" "ihnl/cds8/map" )
+( "and_3" "ihnl/cds11/map" )
+( "and_2" "ihnl/cds2/map" )
+( "cache_byte" "ihnl/cds7/map" )
+( "cache_tag" "ihnl/cds6/map" )
+( "or_2" "ihnl/cds9/map" )
+( "cache_array" "ihnl/cds13/map" )
+ )
