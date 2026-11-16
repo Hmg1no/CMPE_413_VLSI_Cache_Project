@@ -39,7 +39,7 @@ architecture structural of cache_array is
             valid_in : in std_logic;
             valid_rd_wrn : in std_logic;
             rst : in std_logic;
-            rd_wrn : in std_logic;
+        -- rd_wrn : in std_logic; (input not used)
             r_data : out std_logic_vector(7 downto 0);
             tag_out : out std_logic_vector(1 downto 0);
             valid_out : out std_logic
