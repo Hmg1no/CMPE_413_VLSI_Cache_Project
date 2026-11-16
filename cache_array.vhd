@@ -69,7 +69,7 @@ begin
                                 tag_rd_wrn => tag_rd_wrn, valid_in => valid_in, valid_rd_wrn => valid_rd_wrn, rst => rst,  
                                 r_data => r_data, tag_out => tag_out, valid_out => valid_out);
 
-    blk1: cache_block port map(wr_data => wr_data, byte_sel => byte_dec_out, blk_sel => blk_dec_out(1), data_ tag_in => tag_in, 
+    blk1: cache_block port map(wr_data => wr_data, byte_sel => byte_dec_out, blk_sel => blk_dec_out(1), data_rd_wrn => data_rd_wrn, tag_in => tag_in, 
                                 tag_rd_wrn => tag_rd_wrn, valid_in => valid_in, valid_rd_wrn => valid_rd_wrn, rst => rst,  
                                 r_data => r_data, tag_out => tag_out, valid_out => valid_out);    
 
