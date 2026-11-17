@@ -75,7 +75,7 @@ Cells are grouped bottom-up, so finish a level before starting the cells that de
 
 | Cell | Built from | Layout | DRC | LVS | Owner | Notes |
 |---|---|:---:|:---:|:---:|---|---|
-| `chip` | add_reg, and_2, cache_array, cache_fsm, counter_4, cpu_data_latch, data_reg, decoder_2_4, hit_miss, inv, mem_addr_latch, mux2_8, mux_2_1, nor_2, reg, tx | ⬜ | ⬜ | ⬜ | | Pad frame / pin placement |
+| `chip` | add_reg, and_2, cache_array, cache_fsm, counter_4, cpu_data_latch, data_reg, decoder_2_4, hit_miss, inv, mem_addr_latch, mux2_8, mux_2_1, nor_2, reg, tx | ✅ | ✅ | ✅ | | Pad frame / pin placement |
 
 ---
 
