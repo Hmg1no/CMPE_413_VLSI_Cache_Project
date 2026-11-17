@@ -1,0 +1,645 @@
+************************************************************************
+* auCdl Netlist:
+* 
+* Library Name:  cmpe_413_cache_project
+* Top Cell Name: chip
+* View Name:     structural
+* Netlisted on:  Nov 17 18:29:01 2026
+************************************************************************
+
+*.BIPOLAR
+*.RESI = 2000 
+*.RESVAL
+*.CAPVAL
+*.DIOPERI
+*.DIOAREA
+*.EQUATION
+*.SCALE METER
+*.MEGA
+.PARAM
+
+*.GLOBAL vdd!
++        gnd!
+
+*.PIN vdd!
+*+    gnd!
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    tx
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT tx input output sel selnot
+*.PININFO input:I sel:I selnot:I output:O
+MPM0 output selnot input vdd! g45p1svt m=1 l=45n w=360n
+MNM0 output sel input gnd! g45n1svt m=1 l=45n w=240n
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    inv
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT inv in1 out1
+*.PININFO in1:I out1:O
+MNM0 out1 in1 gnd! gnd! g45n1svt m=1 l=45n w=120n
+MPM0 out1 in1 vdd! vdd! g45p1svt m=1 l=45n w=240n
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    mux_2_1
+* View Name:    structural
+************************************************************************
+
+.SUBCKT mux_2_1 in0 in1 out1 sel
+*.PININFO in0:I in1:I sel:I out1:O
+Xinv1 sel sel_n / inv
+Xtx0 in0 out1 sel_n sel / tx
+Xtx1 in1 out1 sel sel_n / tx
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    nand_2
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT nand_2 in1 in2 out1
+*.PININFO in1:I in2:I out1:O
+MPM1 out1 in1 vdd! vdd! g45p1svt m=1 l=45n w=240n
+MPM0 out1 in2 vdd! vdd! g45p1svt m=1 l=45n w=240n
+MNM1 net1 in2 gnd! gnd! g45n1svt m=1 l=45n w=240n
+MNM0 out1 in1 net1 gnd! g45n1svt m=1 l=45n w=240n
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    and_2
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT and_2 in1 in2 out1
+*.PININFO in1:I in2:I out1:O
+XI5 in1 in2 net4 / nand_2
+XI4 net4 out1 / inv
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    dff
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT dff clk d q qbar
+*.PININFO clk:I d:I q:O qbar:O
+XI24 qbar q / inv
+XI23 net9 qbar / inv
+XI22 net10 net4 / inv
+XI21 net2 net10 / inv
+XI20 clk net1 / inv
+XI16 q net9 net1 clk / tx
+XI15 net4 net9 clk net1 / tx
+XI14 d net2 clk net1 / tx
+XI19 net4 net2 net1 clk / tx
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    reg
+* View Name:    structural
+************************************************************************
+
+.SUBCKT reg clk d load q rst_n
+*.PININFO clk:I d:I load:I rst_n:I q:O
+Xdff1 clk and_out q OpenNet#0 / dff
+Xand1 mux_out rst_n and_out / and_2
+Xmux1 q d mux_out load / mux_2_1
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    add_reg
+* View Name:    structural
+************************************************************************
+
+.SUBCKT add_reg addr_d<5> addr_d<4> addr_d<3> addr_d<2> addr_d<1> addr_d<0> 
++ addr_q<5> addr_q<4> addr_q<3> addr_q<2> addr_q<1> addr_q<0> clk load reset
+*.PININFO addr_d<5>:I addr_d<4>:I addr_d<3>:I addr_d<2>:I addr_d<1>:I 
+*.PININFO addr_d<0>:I clk:I load:I reset:I addr_q<5>:O addr_q<4>:O addr_q<3>:O 
+*.PININFO addr_q<2>:O addr_q<1>:O addr_q<0>:O
+Xreg0 clk addr_d<0> load addr_q<0> rst_n / reg
+Xreg1 clk addr_d<1> load addr_q<1> rst_n / reg
+Xreg2 clk addr_d<2> load addr_q<2> rst_n / reg
+Xreg3 clk addr_d<3> load addr_q<3> rst_n / reg
+Xreg4 clk addr_d<4> load addr_q<4> rst_n / reg
+Xreg5 clk addr_d<5> load addr_q<5> rst_n / reg
+Xinv1 reset rst_n / inv
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    mem_addr_latch
+* View Name:    structural
+************************************************************************
+
+.SUBCKT mem_addr_latch addr_d<3> addr_d<2> addr_d<1> addr_d<0> addr_q<5> 
++ addr_q<4> addr_q<3> addr_q<2> addr_q<1> addr_q<0> gnd mem_en
+*.PININFO addr_d<3>:I addr_d<2>:I addr_d<1>:I addr_d<0>:I gnd:I mem_en:I 
+*.PININFO addr_q<5>:O addr_q<4>:O addr_q<3>:O addr_q<2>:O addr_q<1>:O 
+*.PININFO addr_q<0>:O
+Xtx0 gnd addr_q<0> mem_en mem_en_not / tx
+Xtx1 gnd addr_q<1> mem_en mem_en_not / tx
+Xtx2 addr_d<0> addr_q<2> mem_en mem_en_not / tx
+Xtx3 addr_d<1> addr_q<3> mem_en mem_en_not / tx
+Xtx4 addr_d<2> addr_q<4> mem_en mem_en_not / tx
+Xtx5 addr_d<3> addr_q<5> mem_en mem_en_not / tx
+Xinv0 mem_en mem_en_not / inv
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    and_3
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT and_3 in1 in2 in3 out1
+*.PININFO in1:I in2:I in3:I out1:O
+XI4 net7 out1 / inv
+XI2 in1 in2 net5 / nand_2
+XI3 net5 in3 net7 / nand_2
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    xnor_2
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT xnor_2 in1 in2 out1
+*.PININFO in1:I in2:I out1:O
+MNM0 out1 in1 in2 gnd! g45n1svt m=1 l=45n w=120n
+MPM0 out1 in1 net1 vdd! g45p1svt m=1 l=45n w=240n
+XI7 in2 net1 / inv
+XI6 in1 out1 in2 net1 / tx
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    xor_2
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT xor_2 in1 in2 out1
+*.PININFO in1:I in2:I out1:O
+XI7 net3 out1 / inv
+XI6 in1 in2 net3 / xnor_2
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    counter_4
+* View Name:    structural
+************************************************************************
+
+.SUBCKT counter_4 clk cnt<3> cnt<2> cnt<1> cnt<0> cnt_en reset wait_6
+*.PININFO clk:I cnt_en:I reset:I cnt<3>:O cnt<2>:O cnt<1>:O cnt<0>:O wait_6:O
+Xff0 clk d<0> cnt<0> OpenNet#0 / dff
+Xff1 clk d<1> cnt<1> OpenNet#1 / dff
+Xff2 clk d<2> cnt<2> OpenNet#2 / dff
+Xff3 clk d<3> cnt<3> OpenNet#3 / dff
+Xand_c3 carry2 cnt<2> carry3 / and_2
+Xand_run cnt_en rst_n run / and_2
+Xand_c2 cnt<0> cnt<1> carry2 / and_2
+Xand_d0 sum<0> run d<0> / and_2
+Xand_d1 sum<1> run d<1> / and_2
+Xand_d2 sum<2> run d<2> / and_2
+Xand_d3 sum<3> run d<3> / and_2
+Xand_wait cnt<2> cnt<1> cnt<0> wait_6 / and_3
+Xxor_s3 cnt<3> carry3 sum<3> / xor_2
+Xxor_s2 cnt<2> carry2 sum<2> / xor_2
+Xxor_s1 cnt<1> cnt<0> sum<1> / xor_2
+Xinv_rst reset rst_n / inv
+Xinv_s0 cnt<0> sum<0> / inv
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    nor_2
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT nor_2 in1 in2 out1
+*.PININFO in1:I in2:I out1:O
+MPM1 out1 in2 net4 vdd! g45p1svt m=1 l=45n w=480n
+MPM0 net4 in1 vdd! vdd! g45p1svt m=1 l=45n w=480n
+MNM2 out1 in1 gnd! gnd! g45n1svt m=1 l=45n w=120n
+MNM1 out1 in2 gnd! gnd! g45n1svt m=1 l=45n w=120n
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    or_2
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT or_2 in1 in2 out1
+*.PININFO in1:I in2:I out1:O
+XI2 in1 in2 net2 / nor_2
+XI3 net2 out1 / inv
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    or_3
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT or_3 in1 in2 in3 out1
+*.PININFO in1:I in2:I in3:I out1:O
+XI3 net3 in3 net5 / nor_2
+XI2 in1 in2 net3 / nor_2
+XI4 net5 out1 / inv
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    cache_fsm
+* View Name:    structural
+************************************************************************
+
+.SUBCKT cache_fsm busy clk cnt_en hit in_latch mem_en mux_sel out_en out_latch 
++ rd_wr reset start wait_6 wr_next
+*.PININFO clk:I hit:I rd_wr:I reset:I start:I wait_6:I busy:O cnt_en:O 
+*.PININFO in_latch:O mem_en:O mux_sel:O out_en:O out_latch:O wr_next:O
+Xg_ready q_idle out_en ready / or_2
+Xg_idle_return q_wr_hit q_wr_miss idle_return / or_2
+Xg_nx_rd_fill wait_exit gap_loop nx_rd_fill_r / or_2
+Xg_rd_hit rd_hit q_rd_done nx_rd_hit_r / or_2
+Xg_nx_rd_wait mem_en wait_hold nx_rd_wait_r / or_2
+Xg_wr_next fill_wr q_wr_hit wr_next / or_2
+Xg_miss_or_wait mem_en q_rd_wait miss_or_wait / or_2
+Xg_cnt_en miss_or_wait mux_sel cnt_en / or_2
+Xg_out_latch out_en q_rd_done out_latch / or_2
+Xg_mux_sel nx_rd_gap_r q_rd_gap mux_sel / or_2
+Xi_start start start_n / inv
+Xi_reset reset reset_n / inv
+Xi_rd_wr rd_wr rd_wr_n / inv
+Xg_busy ready busy / inv
+Xi_hit hit hit_n / inv
+Xi_wait6 wait_6 wait_6_n / inv
+Xg_idle_hold ready start_n idle_hold / and_2
+Xg_rst_wr_miss nx_wr_miss_r reset_n nx_wr_miss / and_2
+Xg_nx_wr_miss q_wr hit_n nx_wr_miss_r / and_2
+Xg_wait_exit q_rd_wait wait_6 wait_exit / and_2
+Xg_gap_loop q_rd_gap wait_6_n gap_loop / and_2
+Xg_rst_rd_fill nx_rd_fill_r reset_n nx_rd_fill / and_2
+Xg_rst_wr nx_wr_r reset_n nx_wr / and_2
+Xg_rst_rd nx_rd_r reset_n nx_rd / and_2
+Xg_d_wr_hit q_wr hit nx_wr_hit_r / and_2
+Xg_rst_wr_hit nx_wr_hit_r reset_n nx_wr_hit / and_2
+Xg_nx_rd_miss q_rd hit_n nx_rd_miss_r / and_2
+Xg_rst_rd_miss nx_rd_miss_r reset_n nx_rd_miss / and_2
+Xg_nx_hit q_rd hit rd_hit / and_2
+Xg_rst_rd_hit nx_rd_hit_r reset_n nx_rd_hit / and_2
+Xg_rst_rd_done nx_rd_done_r reset_n nx_rd_done / and_2
+Xg_nx_rd_done q_rd_gap wait_6 nx_rd_done_r / and_2
+Xg_wait_hold q_rd_wait wait_6_n wait_hold / and_2
+Xg_rst_rd_wait nx_rd_wait_r reset_n nx_rd_wait / and_2
+Xg_rst_rd_gap nx_rd_gap_r reset_n nx_rd_gap / and_2
+Xg_fill_wr nx_rd_gap_r clk fill_wr / and_2
+Xg_in_latch ready start in_latch / and_2
+Xff_idle clk nx_idle q_idle OpenNet#0 / dff
+Xff_wr_miss clk nx_wr_miss q_wr_miss OpenNet#10 / dff
+Xff_fill clk nx_rd_fill nx_rd_gap_r OpenNet#5 / dff
+Xff_wr clk nx_wr q_wr OpenNet#8 / dff
+Xff_rd clk nx_rd q_rd OpenNet#1 / dff
+Xff_wr_hit clk nx_wr_hit q_wr_hit OpenNet#9 / dff
+Xff_rd_miss clk nx_rd_miss mem_en OpenNet#3 / dff
+Xff_rd_hit clk nx_rd_hit out_en OpenNet#2 / dff
+Xff_done clk nx_rd_done q_rd_done OpenNet#7 / dff
+Xff_wait clk nx_rd_wait q_rd_wait OpenNet#4 / dff
+Xff_gap clk nx_rd_gap q_rd_gap OpenNet#6 / dff
+Xg_nx_wr ready start rd_wr_n nx_wr_r / and_3
+Xg_nx_rd ready start rd_wr nx_rd_r / and_3
+Xg_nx_idle reset idle_hold idle_return nx_idle / or_3
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    hit_miss
+* View Name:    structural
+************************************************************************
+
+.SUBCKT hit_miss cache_tag<1> cache_tag<0> cpu_tag<1> cpu_tag<0> hit valid
+*.PININFO cache_tag<1>:I cache_tag<0>:I cpu_tag<1>:I cpu_tag<0>:I valid:I hit:O
+Xt_match match_0 match_1 tag_match / and_2
+Xand3 valid tag_match hit / and_2
+Xxnor0 cpu_tag<0> cache_tag<0> match_0 / xnor_2
+Xxnor1 cpu_tag<1> cache_tag<1> match_1 / xnor_2
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    dlatch
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT dlatch clk d q qbar
+*.PININFO clk:I d:I q:O qbar:O
+XI11 qbar q / inv
+XI10 net4 qbar / inv
+XI9 clk net2 / inv
+XI13 q net4 net2 clk / tx
+XI12 d net4 clk net2 / tx
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    cache_cell
+* View Name:    structural
+************************************************************************
+
+.SUBCKT cache_cell en rd_data rd_wrn wr_data
+*.PININFO en:I rd_wrn:I wr_data:I rd_data:O
+Xinv2 rd_data_en rd_data_en_bar / inv
+Xinv1 rd_wrn wr_bar / inv
+Xand_wr wr_bar en wr_data_en / and_2
+Xand_rd rd_wrn en rd_data_en / and_2
+Xtx1 latch_out rd_data rd_data_en rd_data_en_bar / tx
+Xdlatch1 wr_data_en wr_data latch_out OpenNet#0 / dlatch
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    cache_tag
+* View Name:    structural
+************************************************************************
+
+.SUBCKT cache_tag en rd_wrn tag_in<1> tag_in<0> tag_out<1> tag_out<0>
+*.PININFO en:I rd_wrn:I tag_in<1>:I tag_in<0>:I tag_out<1>:O tag_out<0>:O
+Xcell0 en tag_out<0> rd_wrn tag_in<0> / cache_cell
+Xcell1 en tag_out<1> rd_wrn tag_in<1> / cache_cell
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    cache_byte
+* View Name:    structural
+************************************************************************
+
+.SUBCKT cache_byte data_in<7> data_in<6> data_in<5> data_in<4> data_in<3> 
++ data_in<2> data_in<1> data_in<0> data_out<7> data_out<6> data_out<5> 
++ data_out<4> data_out<3> data_out<2> data_out<1> data_out<0> en rd_wrn
+*.PININFO data_in<7>:I data_in<6>:I data_in<5>:I data_in<4>:I data_in<3>:I 
+*.PININFO data_in<2>:I data_in<1>:I data_in<0>:I en:I rd_wrn:I data_out<7>:O 
+*.PININFO data_out<6>:O data_out<5>:O data_out<4>:O data_out<3>:O 
+*.PININFO data_out<2>:O data_out<1>:O data_out<0>:O
+Xcell0 en data_out<0> rd_wrn data_in<0> / cache_cell
+Xcell1 en data_out<1> rd_wrn data_in<1> / cache_cell
+Xcell2 en data_out<2> rd_wrn data_in<2> / cache_cell
+Xcell3 en data_out<3> rd_wrn data_in<3> / cache_cell
+Xcell4 en data_out<4> rd_wrn data_in<4> / cache_cell
+Xcell5 en data_out<5> rd_wrn data_in<5> / cache_cell
+Xcell6 en data_out<6> rd_wrn data_in<6> / cache_cell
+Xcell7 en data_out<7> rd_wrn data_in<7> / cache_cell
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    cache_block
+* View Name:    structural
+************************************************************************
+
+.SUBCKT cache_block blk_sel byte_sel<3> byte_sel<2> byte_sel<1> byte_sel<0> 
++ data_rd_wrn r_data<7> r_data<6> r_data<5> r_data<4> r_data<3> r_data<2> 
++ r_data<1> r_data<0> rst tag_in<1> tag_in<0> tag_out<1> tag_out<0> tag_rd_wrn 
++ valid_in valid_out valid_rd_wrn wr_data<7> wr_data<6> wr_data<5> wr_data<4> 
++ wr_data<3> wr_data<2> wr_data<1> wr_data<0>
+*.PININFO blk_sel:I byte_sel<3>:I byte_sel<2>:I byte_sel<1>:I byte_sel<0>:I 
+*.PININFO data_rd_wrn:I rst:I tag_in<1>:I tag_in<0>:I tag_rd_wrn:I valid_in:I 
+*.PININFO valid_rd_wrn:I wr_data<7>:I wr_data<6>:I wr_data<5>:I wr_data<4>:I 
+*.PININFO wr_data<3>:I wr_data<2>:I wr_data<1>:I wr_data<0>:I r_data<7>:O 
+*.PININFO r_data<6>:O r_data<5>:O r_data<4>:O r_data<3>:O r_data<2>:O 
+*.PININFO r_data<1>:O r_data<0>:O tag_out<1>:O tag_out<0>:O valid_out:O
+Xen_byte_0 blk_sel byte_sel<0> byte_en<0> / and_2
+Xen_byte_1 blk_sel byte_sel<1> byte_en<1> / and_2
+Xen_byte_2 blk_sel byte_sel<2> byte_en<2> / and_2
+Xen_byte_3 blk_sel byte_sel<3> byte_en<3> / and_2
+Xtag_blk blk_sel tag_rd_wrn tag_in<1> tag_in<0> tag_out<1> tag_out<0> / 
++ cache_tag
+Xbyte0 wr_data<7> wr_data<6> wr_data<5> wr_data<4> wr_data<3> wr_data<2> 
++ wr_data<1> wr_data<0> r_data<7> r_data<6> r_data<5> r_data<4> r_data<3> 
++ r_data<2> r_data<1> r_data<0> byte_en<0> data_rd_wrn / cache_byte
+Xbyte1 wr_data<7> wr_data<6> wr_data<5> wr_data<4> wr_data<3> wr_data<2> 
++ wr_data<1> wr_data<0> r_data<7> r_data<6> r_data<5> r_data<4> r_data<3> 
++ r_data<2> r_data<1> r_data<0> byte_en<1> data_rd_wrn / cache_byte
+Xbyte2 wr_data<7> wr_data<6> wr_data<5> wr_data<4> wr_data<3> wr_data<2> 
++ wr_data<1> wr_data<0> r_data<7> r_data<6> r_data<5> r_data<4> r_data<3> 
++ r_data<2> r_data<1> r_data<0> byte_en<2> data_rd_wrn / cache_byte
+Xbyte3 wr_data<7> wr_data<6> wr_data<5> wr_data<4> wr_data<3> wr_data<2> 
++ wr_data<1> wr_data<0> r_data<7> r_data<6> r_data<5> r_data<4> r_data<3> 
++ r_data<2> r_data<1> r_data<0> byte_en<3> data_rd_wrn / cache_byte
+Xvalid_blk valid_en valid_out valid_rd_wrn valid_in / cache_cell
+Xor1 blk_sel rst valid_en / or_2
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    decoder_2_4
+* View Name:    structural
+************************************************************************
+
+.SUBCKT decoder_2_4 dec_sel<1> dec_sel<0> enable y_out<3> y_out<2> y_out<1> 
++ y_out<0>
+*.PININFO dec_sel<1>:I dec_sel<0>:I enable:I y_out<3>:O y_out<2>:O y_out<1>:O 
+*.PININFO y_out<0>:O
+Xy0 sel1_n sel0_n enable y_out<0> / and_3
+Xy2 dec_sel<1> sel0_n enable y_out<2> / and_3
+Xy1 sel1_n dec_sel<0> enable y_out<1> / and_3
+Xy3 dec_sel<1> dec_sel<0> enable y_out<3> / and_3
+Xinv0 dec_sel<0> sel0_n / inv
+Xinv1 dec_sel<1> sel1_n / inv
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    cache_array
+* View Name:    structural
+************************************************************************
+
+.SUBCKT cache_array blk_sel<1> blk_sel<0> byte_sel<1> byte_sel<0> data_rd_wrn 
++ dec_en r_data<7> r_data<6> r_data<5> r_data<4> r_data<3> r_data<2> r_data<1> 
++ r_data<0> rst tag_in<1> tag_in<0> tag_out<1> tag_out<0> tag_rd_wrn valid_in 
++ valid_out valid_rd_wrn wr_data<7> wr_data<6> wr_data<5> wr_data<4> 
++ wr_data<3> wr_data<2> wr_data<1> wr_data<0>
+*.PININFO blk_sel<1>:I blk_sel<0>:I byte_sel<1>:I byte_sel<0>:I data_rd_wrn:I 
+*.PININFO dec_en:I rst:I tag_in<1>:I tag_in<0>:I tag_rd_wrn:I valid_in:I 
+*.PININFO valid_rd_wrn:I wr_data<7>:I wr_data<6>:I wr_data<5>:I wr_data<4>:I 
+*.PININFO wr_data<3>:I wr_data<2>:I wr_data<1>:I wr_data<0>:I r_data<7>:O 
+*.PININFO r_data<6>:O r_data<5>:O r_data<4>:O r_data<3>:O r_data<2>:O 
+*.PININFO r_data<1>:O r_data<0>:O tag_out<1>:O tag_out<0>:O valid_out:O
+Xblk0 blk_dec_out<0> byte_dec_out<3> byte_dec_out<2> byte_dec_out<1> 
++ byte_dec_out<0> data_rd_wrn r_data<7> r_data<6> r_data<5> r_data<4> 
++ r_data<3> r_data<2> r_data<1> r_data<0> rst tag_in<1> tag_in<0> tag_out<1> 
++ tag_out<0> tag_rd_wrn valid_in valid_out valid_rd_wrn wr_data<7> wr_data<6> 
++ wr_data<5> wr_data<4> wr_data<3> wr_data<2> wr_data<1> wr_data<0> / 
++ cache_block
+Xblk1 blk_dec_out<1> byte_dec_out<3> byte_dec_out<2> byte_dec_out<1> 
++ byte_dec_out<0> data_rd_wrn r_data<7> r_data<6> r_data<5> r_data<4> 
++ r_data<3> r_data<2> r_data<1> r_data<0> rst tag_in<1> tag_in<0> tag_out<1> 
++ tag_out<0> tag_rd_wrn valid_in valid_out valid_rd_wrn wr_data<7> wr_data<6> 
++ wr_data<5> wr_data<4> wr_data<3> wr_data<2> wr_data<1> wr_data<0> / 
++ cache_block
+Xblk2 blk_dec_out<2> byte_dec_out<3> byte_dec_out<2> byte_dec_out<1> 
++ byte_dec_out<0> data_rd_wrn r_data<7> r_data<6> r_data<5> r_data<4> 
++ r_data<3> r_data<2> r_data<1> r_data<0> rst tag_in<1> tag_in<0> tag_out<1> 
++ tag_out<0> tag_rd_wrn valid_in valid_out valid_rd_wrn wr_data<7> wr_data<6> 
++ wr_data<5> wr_data<4> wr_data<3> wr_data<2> wr_data<1> wr_data<0> / 
++ cache_block
+Xblk3 blk_dec_out<3> byte_dec_out<3> byte_dec_out<2> byte_dec_out<1> 
++ byte_dec_out<0> data_rd_wrn r_data<7> r_data<6> r_data<5> r_data<4> 
++ r_data<3> r_data<2> r_data<1> r_data<0> rst tag_in<1> tag_in<0> tag_out<1> 
++ tag_out<0> tag_rd_wrn valid_in valid_out valid_rd_wrn wr_data<7> wr_data<6> 
++ wr_data<5> wr_data<4> wr_data<3> wr_data<2> wr_data<1> wr_data<0> / 
++ cache_block
+Xblk_dec blk_sel<1> blk_sel<0> dec_en blk_dec_out<3> blk_dec_out<2> 
++ blk_dec_out<1> blk_dec_out<0> / decoder_2_4
+Xbyte_dec byte_sel<1> byte_sel<0> dec_en byte_dec_out<3> byte_dec_out<2> 
++ byte_dec_out<1> byte_dec_out<0> / decoder_2_4
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    mux2_8
+* View Name:    structural
+************************************************************************
+
+.SUBCKT mux2_8 in0<7> in0<6> in0<5> in0<4> in0<3> in0<2> in0<1> in0<0> in1<7> 
++ in1<6> in1<5> in1<4> in1<3> in1<2> in1<1> in1<0> out1<7> out1<6> out1<5> 
++ out1<4> out1<3> out1<2> out1<1> out1<0> sel
+*.PININFO in0<7>:I in0<6>:I in0<5>:I in0<4>:I in0<3>:I in0<2>:I in0<1>:I 
+*.PININFO in0<0>:I in1<7>:I in1<6>:I in1<5>:I in1<4>:I in1<3>:I in1<2>:I 
+*.PININFO in1<1>:I in1<0>:I sel:I out1<7>:O out1<6>:O out1<5>:O out1<4>:O 
+*.PININFO out1<3>:O out1<2>:O out1<1>:O out1<0>:O
+Xmux0 in0<0> in1<0> out1<0> sel / mux_2_1
+Xmux1 in0<1> in1<1> out1<1> sel / mux_2_1
+Xmux2 in0<2> in1<2> out1<2> sel / mux_2_1
+Xmux3 in0<3> in1<3> out1<3> sel / mux_2_1
+Xmux4 in0<4> in1<4> out1<4> sel / mux_2_1
+Xmux5 in0<5> in1<5> out1<5> sel / mux_2_1
+Xmux6 in0<6> in1<6> out1<6> sel / mux_2_1
+Xmux7 in0<7> in1<7> out1<7> sel / mux_2_1
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    data_reg
+* View Name:    structural
+************************************************************************
+
+.SUBCKT data_reg clk data_d<7> data_d<6> data_d<5> data_d<4> data_d<3> 
++ data_d<2> data_d<1> data_d<0> data_q<7> data_q<6> data_q<5> data_q<4> 
++ data_q<3> data_q<2> data_q<1> data_q<0> load reset
+*.PININFO clk:I data_d<7>:I data_d<6>:I data_d<5>:I data_d<4>:I data_d<3>:I 
+*.PININFO data_d<2>:I data_d<1>:I data_d<0>:I load:I reset:I data_q<7>:O 
+*.PININFO data_q<6>:O data_q<5>:O data_q<4>:O data_q<3>:O data_q<2>:O 
+*.PININFO data_q<1>:O data_q<0>:O
+Xreg0 clk data_d<0> load data_q<0> rst_n / reg
+Xreg1 clk data_d<1> load data_q<1> rst_n / reg
+Xreg2 clk data_d<2> load data_q<2> rst_n / reg
+Xreg3 clk data_d<3> load data_q<3> rst_n / reg
+Xreg4 clk data_d<4> load data_q<4> rst_n / reg
+Xreg5 clk data_d<5> load data_q<5> rst_n / reg
+Xreg6 clk data_d<6> load data_q<6> rst_n / reg
+Xreg7 clk data_d<7> load data_q<7> rst_n / reg
+Xinv1 reset rst_n / inv
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    cpu_data_latch
+* View Name:    structural
+************************************************************************
+
+.SUBCKT cpu_data_latch cpu_en data_d<7> data_d<6> data_d<5> data_d<4> 
++ data_d<3> data_d<2> data_d<1> data_d<0> data_q<7> data_q<6> data_q<5> 
++ data_q<4> data_q<3> data_q<2> data_q<1> data_q<0>
+*.PININFO cpu_en:I data_d<7>:I data_d<6>:I data_d<5>:I data_d<4>:I data_d<3>:I 
+*.PININFO data_d<2>:I data_d<1>:I data_d<0>:I data_q<7>:O data_q<6>:O 
+*.PININFO data_q<5>:O data_q<4>:O data_q<3>:O data_q<2>:O data_q<1>:O 
+*.PININFO data_q<0>:O
+Xlatch0 cpu_en data_d<0> data_q<0> OpenNet#0 / dlatch
+Xlatch1 cpu_en data_d<1> data_q<1> OpenNet#1 / dlatch
+Xlatch2 cpu_en data_d<2> data_q<2> OpenNet#2 / dlatch
+Xlatch3 cpu_en data_d<3> data_q<3> OpenNet#3 / dlatch
+Xlatch4 cpu_en data_d<4> data_q<4> OpenNet#4 / dlatch
+Xlatch5 cpu_en data_d<5> data_q<5> OpenNet#5 / dlatch
+Xlatch6 cpu_en data_d<6> data_q<6> OpenNet#6 / dlatch
+Xlatch7 cpu_en data_d<7> data_q<7> OpenNet#7 / dlatch
+.ENDS
+
+************************************************************************
+* Library Name: cmpe_413_cache_project
+* Cell Name:    chip
+* View Name:    structural
+************************************************************************
+
+.SUBCKT chip busy clk cpu_add<5> cpu_add<4> cpu_add<3> cpu_add<2> cpu_add<1> 
++ cpu_add<0> cpu_data<7> cpu_data<6> cpu_data<5> cpu_data<4> cpu_data<3> 
++ cpu_data<2> cpu_data<1> cpu_data<0> cpu_rd_wrn gnd mem_add<5> mem_add<4> 
++ mem_add<3> mem_add<2> mem_add<1> mem_add<0> mem_data<7> mem_data<6> 
++ mem_data<5> mem_data<4> mem_data<3> mem_data<2> mem_data<1> mem_data<0> 
++ mem_en reset start vdd
+*.PININFO clk:I cpu_add<5>:I cpu_add<4>:I cpu_add<3>:I cpu_add<2>:I 
+*.PININFO cpu_add<1>:I cpu_add<0>:I cpu_rd_wrn:I gnd:I mem_data<7>:I 
+*.PININFO mem_data<6>:I mem_data<5>:I mem_data<4>:I mem_data<3>:I 
+*.PININFO mem_data<2>:I mem_data<1>:I mem_data<0>:I reset:I start:I vdd:I 
+*.PININFO busy:O mem_add<5>:O mem_add<4>:O mem_add<3>:O mem_add<2>:O 
+*.PININFO mem_add<1>:O mem_add<0>:O mem_en:O cpu_data<7>:B cpu_data<6>:B 
+*.PININFO cpu_data<5>:B cpu_data<4>:B cpu_data<3>:B cpu_data<2>:B 
+*.PININFO cpu_data<1>:B cpu_data<0>:B
+Xtx0 out_data<0> cpu_data<0> out_en out_en_n / tx
+Xtx1 out_data<1> cpu_data<1> out_en out_en_n / tx
+Xtx2 out_data<2> cpu_data<2> out_en out_en_n / tx
+Xtx3 out_data<3> cpu_data<3> out_en out_en_n / tx
+Xtx4 out_data<4> cpu_data<4> out_en out_en_n / tx
+Xtx5 out_data<5> cpu_data<5> out_en out_en_n / tx
+Xtx6 out_data<6> cpu_data<6> out_en out_en_n / tx
+Xtx7 out_data<7> cpu_data<7> out_en out_en_n / tx
+Xinv_data_rw wr_next data_rd_wrn / inv
+Xinv_tag_rw tag_wr tag_rd_wrn / inv
+Xinv_out_en out_en out_en_n / inv
+Xbyte_mux0 addr_q<0> cnt<1> byte_sel<0> valid_in / mux_2_1
+Xbyte_mux1 addr_q<1> cnt<2> byte_sel<1> valid_in / mux_2_1
+Xand_tag_wr wr_next valid_in tag_wr / and_2
+Xadd_reg1 cpu_add<5> cpu_add<4> cpu_add<3> cpu_add<2> cpu_add<1> cpu_add<0> 
++ addr_q<5> addr_q<4> addr_q<3> addr_q<2> addr_q<1> addr_q<0> clk in_latch 
++ reset / add_reg
+Xm_addr addr_q<5> addr_q<4> addr_q<3> addr_q<2> mem_add<5> mem_add<4> 
++ mem_add<3> mem_add<2> mem_add<1> mem_add<0> gnd mem_en / mem_addr_latch
+Xcnt4 clk cnt<3> cnt<2> cnt<1> cnt<0> cnt_en reset wait_6 / counter_4
+Xfsm busy clk cnt_en hit in_latch mem_en valid_in out_en out_latch cpu_rd_wrn 
++ reset start wait_6 wr_next / cache_fsm
+Xhm tag_out<1> tag_out<0> addr_q<5> addr_q<4> hit valid_out / hit_miss
+Xcache addr_q<3> addr_q<2> byte_sel<1> byte_sel<0> data_rd_wrn vdd r_data<7> 
++ r_data<6> r_data<5> r_data<4> r_data<3> r_data<2> r_data<1> r_data<0> reset 
++ addr_q<5> addr_q<4> tag_out<1> tag_out<0> tag_rd_wrn valid_in valid_out 
++ valid_rd_wrn wr_data<7> wr_data<6> wr_data<5> wr_data<4> wr_data<3> 
++ wr_data<2> wr_data<1> wr_data<0> / cache_array
+Xnor_valid_rw tag_wr reset valid_rd_wrn / nor_2
+Xdata_mux data_q<7> data_q<6> data_q<5> data_q<4> data_q<3> data_q<2> 
++ data_q<1> data_q<0> mem_data<7> mem_data<6> mem_data<5> mem_data<4> 
++ mem_data<3> mem_data<2> mem_data<1> mem_data<0> wr_data<7> wr_data<6> 
++ wr_data<5> wr_data<4> wr_data<3> wr_data<2> wr_data<1> wr_data<0> valid_in / 
++ mux2_8
+Xdata_reg1 clk cpu_data<7> cpu_data<6> cpu_data<5> cpu_data<4> cpu_data<3> 
++ cpu_data<2> cpu_data<1> cpu_data<0> data_q<7> data_q<6> data_q<5> data_q<4> 
++ data_q<3> data_q<2> data_q<1> data_q<0> in_latch reset / data_reg
+Xout_reg out_latch r_data<7> r_data<6> r_data<5> r_data<4> r_data<3> r_data<2> 
++ r_data<1> r_data<0> out_data<7> out_data<6> out_data<5> out_data<4> 
++ out_data<3> out_data<2> out_data<1> out_data<0> / cpu_data_latch
+.ENDS
+

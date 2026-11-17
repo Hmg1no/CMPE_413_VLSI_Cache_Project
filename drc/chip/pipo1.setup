@@ -1,0 +1,17 @@
+case	"preserve"
+convertDot	"node"
+convertPin	"geometry"
+hierDepth	32
+labelCase	"preserve"
+labelDepth	32
+library	"cmpe_413_cache_project"
+logFile	"/afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/drc/chip/PIPO1.LOG"
+maxVertices	2048
+pinAttNum	0
+runDir	"/afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/drc/chip"
+strmFile	"/afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/drc/chip/chip.gds.gz"
+strmVersion	5
+techLib	"gpdk045"
+topCell	"chip"
+view	"layout"
+enableColoring

@@ -1,7 +1,7 @@
 ********************************************************************************
 *** Pegasus DRC SUMMARY
 ***
-Execute on Date/Time    : Sun Nov 15 15:46:34 2026
+Execute on Date/Time    : Tue Nov 17 17:41:51 2026
 Pegasus VERSION         : 23.26-s005 Thu Oct 17 16:37:42 PDT 2024
 Rule Deck Path          : /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/drc/cache_fsm/.technology.rul
 Rule Deck Title         :
@@ -48,8 +48,8 @@ LAYER M8Resdum ............................. Total Original Geometry:          0
 LAYER M9Resdum ............................. Total Original Geometry:          0 (         0)
 LAYER M10Resdum ............................ Total Original Geometry:          0 (         0)
 LAYER M11Resdum ............................ Total Original Geometry:          0 (         0)
-LAYER Metal1 ............................... Total Original Geometry:        941 (      8621)
-LAYER Metal2 ............................... Total Original Geometry:        327 (      1633)
+LAYER Metal1 ............................... Total Original Geometry:        941 (      8623)
+LAYER Metal2 ............................... Total Original Geometry:        327 (      1635)
 LAYER Metal3 ............................... Total Original Geometry:        154 (       443)
 LAYER Metal4 ............................... Total Original Geometry:         37 (        53)
 LAYER Metal5 ............................... Total Original Geometry:          0 (         0)
@@ -77,7 +77,7 @@ LAYER Psub ................................. Total Original Geometry:          0
 LAYER ResWdum .............................. Total Original Geometry:          0 (         0)
 LAYER Resdum ............................... Total Original Geometry:          0 (         0)
 LAYER SiProt ............................... Total Original Geometry:          0 (         0)
-LAYER Via1 ................................. Total Original Geometry:         33 (       632)
+LAYER Via1 ................................. Total Original Geometry:         24 (       619)
 LAYER Via2 ................................. Total Original Geometry:         10 (       203)
 LAYER Via3 ................................. Total Original Geometry:          7 (        23)
 LAYER Via4 ................................. Total Original Geometry:          0 (         0)
@@ -672,6 +672,6 @@ RULECHECK soft_check_9 ................................. Total Result          0
 ---
 Total CPU Time                    : 2(s)
 Total Real Time                   : 4(s)
-Total Original Geometry           : 2574 (25231)
+Total Original Geometry           : 2565 (25222)
 Total DRC RuleChecks              : 562
 Total DRC Results                 : 0 (0)

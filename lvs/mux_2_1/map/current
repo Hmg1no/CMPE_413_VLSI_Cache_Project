@@ -2,11 +2,11 @@
   version "2.1"
   mapType "incremental"
   blockName "mux_2_1"
-  repList "auCdl schematic"
+  repList "auCdl schematic structural"
   stopList "auCdl"
   globalList "gnd! vdd!"
   hierDelim "."
-  netlistDir "/afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cache/lvs/mux_2_1/"
+  netlistDir "/afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/mux_2_1/"
  )
 ( model
 ( "cmpe_413_cache_project/tx/schematic" "tx" )

@@ -1,0 +1,831 @@
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+* CDL Netlist:                                              *
+*                                                           *
+* Cell Name  : chip                                         *
+* Netlisted  : Tue Nov 17 18:29:07 2026                     *
+* Pegasus Version: 23.26-s005 Thu Oct 17 16:37:42 PDT 2024  *
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+*.LDD
+*.DEVTMPLT 0 MN(g45n1svt) _nmos1v ndiff_conn(D) poly_conn(G) ndiff_conn(S) psubstrate(B)
+*.DEVTMPLT 1 MP(g45p1svt) _pmos1v pdiff_conn(D) poly_conn(G) pdiff_conn(S) nwell_conn(B)
+
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+* Sub cell: pmos1v_CDNS_794958140370                        *
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+.subckt pmos1v_CDNS_794958140370 S_source_0 2 D_drain_1 S_source_2 D_drain_3 B
+** N=7 EP=6 FDC=3
+M0 D_drain_1 2 S_source_0 B g45p1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=5.5e-07 sca=100.991 scb=0.062611 scc=0.0124114 $X=0 $Y=0 $dt=1
+M1 S_source_2 2 D_drain_1 B g45p1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.92e-14 PD=5.6e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=3.45e-07 sca=90.3678 scb=0.0498678 scc=0.010286 $X=410 $Y=0 $dt=1
+M2 D_drain_3 2 S_source_2 B g45p1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=5.5e-07 sb=1.4e-07 sca=100.991 scb=0.062611 scc=0.0124114 $X=820 $Y=0 $dt=1
+.ends pmos1v_CDNS_794958140370
+
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+* Sub cell: tx                                              *
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+.subckt tx input sel selnot gnd! vdd! output
+*.DEVICECLIMB
+** N=6 EP=6 FDC=3
+X4 input selnot output input output vdd! pmos1v_CDNS_794958140370 $T=980 1820 0 0 $X=560 $Y=1620
+.ends tx
+
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+* Sub cell: inv                                             *
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+.subckt inv in1 gnd! vdd! out1
+*.DEVICECLIMB
+** N=4 EP=4 FDC=2
+M0 out1 in1 vdd! vdd! g45p1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=104.887 scb=0.0689939 scc=0.0125424 $X=460 $Y=1440 $dt=1
+M1 vdd! in1 out1 vdd! g45p1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=104.887 scb=0.0689939 scc=0.0125424 $X=870 $Y=1440 $dt=1
+.ends inv
+
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+* Sub cell: mux_2_1                                         *
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+.subckt mux_2_1 in0 sel in1 vdd! gnd! out1
+** N=7 EP=6 FDC=13
+X10 in1 sel 7 gnd! vdd! out1 tx $T=3200 810 0 0 $X=3200 $Y=810
+X11 in0 7 sel gnd! vdd! out1 tx $T=5170 4000 0 0 $X=5170 $Y=4000
+X12 sel gnd! vdd! 7 inv $T=1950 4450 0 0 $X=1950 $Y=4450
+M0 7 sel gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=2410 $Y=5170 $dt=0
+M1 out1 sel in1 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=9.90901 scb=0.00884432 scc=0.000225386 $X=4370 $Y=1610 $dt=0
+M2 in1 sel out1 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=9.90901 scb=0.00884432 scc=0.000225386 $X=4780 $Y=1610 $dt=0
+M3 out1 7 in0 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=9.90901 scb=0.00884432 scc=0.000225386 $X=6340 $Y=4800 $dt=0
+M4 in0 7 out1 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=9.90901 scb=0.00884432 scc=0.000225386 $X=6750 $Y=4800 $dt=0
+.ends mux_2_1
+
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+* Sub cell: nand_2                                          *
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+.subckt nand_2 in1 in2 vdd! gnd! out1 6
+*.DEVICECLIMB
+** N=6 EP=6 FDC=4
+M0 out1 in2 vdd! vdd! g45p1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=100.113 scb=0.063365 scc=0.0123219 $X=810 $Y=2730 $dt=1
+M1 vdd! in2 out1 vdd! g45p1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=87.0723 scb=0.0460932 scc=0.0102737 $X=1220 $Y=2730 $dt=1
+M2 out1 in1 vdd! vdd! g45p1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=86.8277 scb=0.0456696 scc=0.0102554 $X=2390 $Y=2730 $dt=1
+M3 vdd! in1 out1 vdd! g45p1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=100.898 scb=0.064006 scc=0.0124928 $X=2800 $Y=2730 $dt=1
+.ends nand_2
+
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+* Sub cell: and_2                                           *
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+.subckt and_2 in1 in2 vdd! gnd! out1 6 7
+*.DEVICECLIMB
+** N=7 EP=7 FDC=6
+X0 6 gnd! vdd! out1 inv $T=4470 1220 0 0 $X=4470 $Y=1220
+X1 in1 in2 vdd! gnd! 6 7 nand_2 $T=0 140 0 0 $X=0 $Y=140
+.ends and_2
+
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+* Sub cell: dff                                             *
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+.subckt dff d vdd! gnd! clk q qbar
+** N=11 EP=6 FDC=35
+X34 d clk 7 gnd! vdd! 10 tx $T=400 10720 0 0 $X=400 $Y=10720
+X35 8 7 clk gnd! vdd! 10 tx $T=700 480 0 0 $X=700 $Y=480
+X36 q 7 clk gnd! vdd! 9 tx $T=7470 2430 0 0 $X=7470 $Y=2430
+X37 8 clk 7 gnd! vdd! 9 tx $T=7470 9260 0 0 $X=7470 $Y=9260
+X38 clk gnd! vdd! 7 inv $T=1220 5590 0 0 $X=1220 $Y=5590
+X39 10 gnd! vdd! 11 inv $T=3510 10960 0 0 $X=3510 $Y=10960
+X40 11 gnd! vdd! 8 inv $T=5450 10960 0 0 $X=5450 $Y=10960
+X41 9 gnd! vdd! qbar inv $T=10580 9490 0 0 $X=10580 $Y=9490
+X42 qbar gnd! vdd! q inv $T=12580 9490 0 0 $X=12580 $Y=9490
+M0 10 clk d gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=9.90901 scb=0.00884432 scc=0.000225386 $X=1570 $Y=11520 $dt=0
+M1 7 clk gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=1680 $Y=6310 $dt=0
+M2 10 7 8 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=9.90901 scb=0.00884432 scc=0.000225386 $X=1870 $Y=1280 $dt=0
+M3 d clk 10 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=9.90901 scb=0.00884432 scc=0.000225386 $X=1980 $Y=11520 $dt=0
+M4 8 7 10 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=9.90901 scb=0.00884432 scc=0.000225386 $X=2280 $Y=1280 $dt=0
+M5 11 10 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=3970 $Y=11680 $dt=0
+M6 8 11 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=5910 $Y=11680 $dt=0
+M7 9 7 q gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=9.90901 scb=0.00884432 scc=0.000225386 $X=8640 $Y=3230 $dt=0
+M8 9 clk 8 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=9.90901 scb=0.00884432 scc=0.000225386 $X=8640 $Y=10060 $dt=0
+M9 q 7 9 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=9.90901 scb=0.00884432 scc=0.000225386 $X=9050 $Y=3230 $dt=0
+M10 8 clk 9 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=9.90901 scb=0.00884432 scc=0.000225386 $X=9050 $Y=10060 $dt=0
+M11 qbar 9 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=11040 $Y=10210 $dt=0
+M12 q qbar gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=13040 $Y=10210 $dt=0
+.ends dff
+
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+* Sub cell: reg                                             *
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+.subckt reg gnd! d clk q rst_n load vdd!
+** N=18 EP=7 FDC=59
+X9 q load d vdd! gnd! 8 mux_2_1 $T=740 22650 0 0 $X=740 $Y=23340
+X10 8 rst_n vdd! gnd! 9 12 17 and_2 $T=12110 16410 0 0 $X=12110 $Y=16540
+X12 9 vdd! gnd! clk q 10 dff $T=18200 3240 0 0 $X=18200 $Y=3240
+M0 17 rst_n gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=13780 $Y=17260 $dt=0
+M1 12 8 17 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=13780 $Y=18140 $dt=0
+M2 gnd! rst_n 17 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=14190 $Y=17260 $dt=0
+M3 17 8 12 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=14190 $Y=18140 $dt=0
+M4 9 12 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=17040 $Y=18350 $dt=0
+.ends reg
+
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+* Sub cell: add_reg                                         *
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+.subckt add_reg addr_d<3> load addr_d<4> clk addr_d<2> addr_d<0> addr_d<1> reset addr_d<5> gnd!
++ vdd! addr_q<2> addr_q<0> addr_q<1> addr_q<4> addr_q<5> addr_q<3>
+** N=72 EP=17 FDC=357
+X84 reset gnd! vdd! 18 inv $T=7360 96560 0 0 $X=7360 $Y=96560
+X88 gnd! addr_d<2> clk addr_q<2> 18 load vdd! reg $T=12920 100740 0 0 $X=12920 $Y=100740
+X89 gnd! addr_d<0> clk addr_q<0> 18 load vdd! reg $T=13140 63350 0 0 $X=13140 $Y=63350
+X90 gnd! addr_d<1> clk addr_q<1> 18 load vdd! reg $T=13230 25390 0 0 $X=13230 $Y=25390
+X91 gnd! addr_d<4> clk addr_q<4> 18 load vdd! reg $T=56970 60160 0 0 $X=56970 $Y=60160
+X92 gnd! addr_d<5> clk addr_q<5> 18 load vdd! reg $T=57300 21230 0 0 $X=57300 $Y=21230
+X93 gnd! addr_d<3> clk addr_q<3> 18 load vdd! reg $T=57960 99720 0 0 $X=57960 $Y=99720
+M0 18 reset gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=7820 $Y=97280 $dt=0
+.ends add_reg
+
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+* Sub cell: mem_addr_latch                                  *
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+.subckt mem_addr_latch vdd! addr_d<3> addr_d<0> mem_en addr_d<1> gnd! addr_d<2> gnd addr_q<3> addr_q<2>
++ addr_q<4> addr_q<5> addr_q<1> addr_q<0>
+** N=15 EP=14 FDC=33
+X50 addr_d<3> mem_en 15 gnd! vdd! addr_q<5> tx $T=8090 360 0 0 $X=8090 $Y=360
+X51 addr_d<2> mem_en 15 gnd! vdd! addr_q<4> tx $T=8090 3470 0 0 $X=8090 $Y=3470
+X52 addr_d<1> mem_en 15 gnd! vdd! addr_q<3> tx $T=8090 6580 0 0 $X=8090 $Y=6580
+X53 addr_d<0> mem_en 15 gnd! vdd! addr_q<2> tx $T=8090 9690 0 0 $X=8090 $Y=9690
+X54 gnd mem_en 15 gnd! vdd! addr_q<1> tx $T=11200 8210 0 0 $X=11200 $Y=8210
+X55 gnd mem_en 15 gnd! vdd! addr_q<0> tx $T=11200 11320 0 0 $X=11200 $Y=11320
+X56 mem_en gnd! vdd! 15 inv $T=4450 7140 0 0 $X=4450 $Y=7140
+M0 15 mem_en gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=4910 $Y=7860 $dt=0
+M1 addr_q<5> mem_en addr_d<3> gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=9.90901 scb=0.00884432 scc=0.000225386 $X=9260 $Y=1160 $dt=0
+M2 addr_q<4> mem_en addr_d<2> gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=12.021 scb=0.0106422 scc=0.000231819 $X=9260 $Y=4270 $dt=0
+M3 addr_q<3> mem_en addr_d<1> gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=12.021 scb=0.0106422 scc=0.000231819 $X=9260 $Y=7380 $dt=0
+M4 addr_q<2> mem_en addr_d<0> gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=12.021 scb=0.0106422 scc=0.000231819 $X=9260 $Y=10490 $dt=0
+M5 addr_d<3> mem_en addr_q<5> gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=9.90901 scb=0.00884432 scc=0.000225386 $X=9670 $Y=1160 $dt=0
+M6 addr_d<2> mem_en addr_q<4> gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=12.021 scb=0.0106422 scc=0.000231819 $X=9670 $Y=4270 $dt=0
+M7 addr_d<1> mem_en addr_q<3> gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=12.021 scb=0.0106422 scc=0.000231819 $X=9670 $Y=7380 $dt=0
+M8 addr_d<0> mem_en addr_q<2> gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=12.021 scb=0.0106422 scc=0.000231819 $X=9670 $Y=10490 $dt=0
+M9 addr_q<1> mem_en gnd gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=9.93773 scb=0.00884973 scc=0.000225386 $X=12370 $Y=9010 $dt=0
+M10 addr_q<0> mem_en gnd gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=12.0497 scb=0.0106476 scc=0.000231819 $X=12370 $Y=12120 $dt=0
+M11 gnd mem_en addr_q<1> gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=9.90901 scb=0.00884432 scc=0.000225386 $X=12780 $Y=9010 $dt=0
+M12 gnd mem_en addr_q<0> gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=12.021 scb=0.0106422 scc=0.000231819 $X=12780 $Y=12120 $dt=0
+.ends mem_addr_latch
+
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+* Sub cell: and_3                                           *
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+.subckt and_3 in3 in1 in2 gnd! vdd! out1
+** N=10 EP=6 FDC=19
+X1 7 gnd! vdd! out1 inv $T=9060 1360 0 0 $X=9060 $Y=1360
+X2 in1 in2 vdd! gnd! 8 9 nand_2 $T=400 280 0 0 $X=400 $Y=280
+X3 8 in3 vdd! gnd! 7 10 nand_2 $T=4550 280 0 0 $X=4550 $Y=280
+M0 9 in2 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=2070 $Y=990 $dt=0
+M1 8 in1 9 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=2070 $Y=1870 $dt=0
+M2 gnd! in2 9 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=2480 $Y=990 $dt=0
+M3 9 in1 8 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=2480 $Y=1870 $dt=0
+M4 10 in3 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=6220 $Y=990 $dt=0
+M5 7 8 10 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=6220 $Y=1870 $dt=0
+M6 gnd! in3 10 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=6630 $Y=990 $dt=0
+M7 10 8 7 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=6630 $Y=1870 $dt=0
+M8 out1 7 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=9520 $Y=2080 $dt=0
+.ends and_3
+
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+* Sub cell: xnor_2                                          *
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+.subckt xnor_2 in2 gnd! vdd! in1 out1 6
+*.DEVICECLIMB
+** N=6 EP=6 FDC=10
+X17 in1 in2 6 gnd! vdd! out1 tx $T=2530 220 0 0 $X=2530 $Y=220
+X21 in2 gnd! vdd! 6 inv $T=450 670 0 0 $X=450 $Y=670
+M0 out1 in2 in1 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=9.90901 scb=0.00884432 scc=0.000225386 $X=3700 $Y=1020 $dt=0
+M1 in1 in2 out1 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=9.90901 scb=0.00884432 scc=0.000225386 $X=4110 $Y=1020 $dt=0
+M2 out1 in1 in2 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=5.30908 scb=0.00125757 scc=2.35636e-06 $X=6800 $Y=430 $dt=0
+M3 out1 in1 6 vdd! g45p1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=104.364 scb=0.0680768 scc=0.0125091 $X=6560 $Y=1960 $dt=1
+M4 6 in1 out1 vdd! g45p1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=104.364 scb=0.0680768 scc=0.0125091 $X=6970 $Y=1960 $dt=1
+.ends xnor_2
+
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+* Sub cell: xor_2                                           *
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+.subckt xor_2 vdd! in2 in1 gnd! out1 7
+*.DEVICECLIMB
+** N=7 EP=6 FDC=13
+X0 6 gnd! vdd! out1 inv $T=10320 270 0 0 $X=10320 $Y=270
+X1 in2 gnd! vdd! in1 6 7 xnor_2 $T=1660 120 0 0 $X=1660 $Y=120
+M0 out1 6 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=10780 $Y=990 $dt=0
+.ends xor_2
+
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+* Sub cell: counter_4                                       *
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+.subckt counter_4 clk reset cnt<0> gnd! vdd! cnt<1> cnt_en cnt<2> cnt<3> wait_6
+** N=70 EP=10 FDC=284
+X86 reset gnd! vdd! 15 inv $T=15410 56080 0 0 $X=15410 $Y=56080
+X87 cnt<0> gnd! vdd! 13 inv $T=19210 12020 0 0 $X=19210 $Y=12020
+X88 cnt<0> cnt<1> vdd! gnd! 12 27 55 and_2 $T=720 26160 0 0 $X=720 $Y=26290
+X89 12 cnt<2> vdd! gnd! 16 28 56 and_2 $T=12820 43480 0 0 $X=12820 $Y=43610
+X90 cnt_en 15 vdd! gnd! 14 32 60 and_2 $T=20780 56070 0 0 $X=20780 $Y=56200
+X91 17 14 vdd! gnd! 18 36 64 and_2 $T=33230 11210 0 0 $X=33230 $Y=11340
+X92 19 14 vdd! gnd! 20 35 63 and_2 $T=33230 26160 0 0 $X=33230 $Y=26290
+X93 11 14 vdd! gnd! 21 34 62 and_2 $T=33230 41900 0 0 $X=33230 $Y=42030
+X94 13 14 vdd! gnd! 22 33 61 and_2 $T=33230 56850 0 0 $X=33230 $Y=56980
+X97 18 vdd! gnd! clk cnt<1> 23 dff $T=40780 6100 0 0 $X=40780 $Y=6100
+X98 20 vdd! gnd! clk cnt<3> 24 dff $T=40780 20420 0 0 $X=40780 $Y=20420
+X99 21 vdd! gnd! clk cnt<2> 25 dff $T=41230 36870 0 0 $X=41230 $Y=36870
+X100 22 vdd! gnd! clk cnt<0> 26 dff $T=41230 51820 0 0 $X=41230 $Y=51820
+X104 cnt<0> cnt<2> cnt<1> gnd! vdd! wait_6 and_3 $T=55100 28390 0 0 $X=55100 $Y=28540
+X105 vdd! 12 cnt<2> gnd! 11 59 xor_2 $T=13220 27230 0 0 $X=14760 $Y=27230
+X106 vdd! cnt<0> cnt<1> gnd! 17 58 xor_2 $T=13570 480 0 0 $X=15110 $Y=480
+X107 vdd! 16 cnt<3> gnd! 19 57 xor_2 $T=17370 44540 0 0 $X=18910 $Y=44540
+M0 55 cnt<1> gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=2390 $Y=27010 $dt=0
+M1 27 cnt<0> 55 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=2390 $Y=27890 $dt=0
+M2 gnd! cnt<1> 55 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=2800 $Y=27010 $dt=0
+M3 55 cnt<0> 27 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=2800 $Y=27890 $dt=0
+M4 12 27 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=5650 $Y=28100 $dt=0
+M5 56 cnt<2> gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=14490 $Y=44330 $dt=0
+M6 28 12 56 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=14490 $Y=45210 $dt=0
+M7 gnd! cnt<2> 56 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=14900 $Y=44330 $dt=0
+M8 56 12 28 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=14900 $Y=45210 $dt=0
+M9 59 12 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=15790 $Y=28740 $dt=0
+M10 15 reset gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=15870 $Y=56800 $dt=0
+M11 58 cnt<0> gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=16140 $Y=1990 $dt=0
+M12 16 28 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=17750 $Y=45420 $dt=0
+M13 13 cnt<0> gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=19670 $Y=12740 $dt=0
+M14 57 16 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=24.4497 scb=0.0242088 scc=0.00263163 $X=19940 $Y=46050 $dt=0
+M15 60 15 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=22450 $Y=56920 $dt=0
+M16 32 cnt_en 60 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=22450 $Y=57800 $dt=0
+M17 gnd! 15 60 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=22860 $Y=56920 $dt=0
+M18 60 cnt_en 32 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=22860 $Y=57800 $dt=0
+M19 14 32 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=25710 $Y=58010 $dt=0
+M20 64 14 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=34900 $Y=12060 $dt=0
+M21 36 17 64 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=34900 $Y=12940 $dt=0
+M22 63 14 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=34900 $Y=27010 $dt=0
+M23 35 19 63 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=34900 $Y=27890 $dt=0
+M24 62 14 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=34900 $Y=42750 $dt=0
+M25 34 11 62 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=34900 $Y=43630 $dt=0
+M26 61 14 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=34900 $Y=57700 $dt=0
+M27 33 13 61 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=34900 $Y=58580 $dt=0
+M28 gnd! 14 64 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=35310 $Y=12060 $dt=0
+M29 64 17 36 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=35310 $Y=12940 $dt=0
+M30 gnd! 14 63 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=35310 $Y=27010 $dt=0
+M31 63 19 35 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=35310 $Y=27890 $dt=0
+M32 gnd! 14 62 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=35310 $Y=42750 $dt=0
+M33 62 11 34 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=35310 $Y=43630 $dt=0
+M34 gnd! 14 61 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=35310 $Y=57700 $dt=0
+M35 61 13 33 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=35310 $Y=58580 $dt=0
+M36 18 36 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=38160 $Y=13150 $dt=0
+M37 20 35 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=38160 $Y=28100 $dt=0
+M38 21 34 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=38160 $Y=43840 $dt=0
+M39 22 33 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=38160 $Y=58790 $dt=0
+.ends counter_4
+
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+* Sub cell: nor_2                                           *
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+.subckt nor_2 in2 in1 gnd! vdd! out1
+*.DEVICECLIMB
+** N=6 EP=5 FDC=8
+M0 out1 in2 6 vdd! g45p1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=7.55e-07 sca=94.137 scb=0.0553035 scc=0.0118813 $X=1420 $Y=2030 $dt=1
+M1 6 in1 vdd! vdd! g45p1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=7.55e-07 sca=25.4294 scb=0.0280507 scc=0.00176642 $X=1430 $Y=3040 $dt=1
+M2 6 in2 out1 vdd! g45p1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.92e-14 PD=5.6e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=5.5e-07 sca=83.5045 scb=0.0400702 scc=0.0101484 $X=1830 $Y=2030 $dt=1
+M3 vdd! in1 6 vdd! g45p1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.92e-14 PD=5.6e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=5.5e-07 sca=15.3597 scb=0.0132733 scc=0.000166024 $X=1840 $Y=3040 $dt=1
+M4 out1 in2 6 vdd! g45p1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.92e-14 PD=5.6e-07 PS=5.6e-07 fw=1.2e-07 sa=5.5e-07 sb=3.45e-07 sca=83.3636 scb=0.0397754 scc=0.0101397 $X=2240 $Y=2030 $dt=1
+M5 6 in1 vdd! vdd! g45p1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.92e-14 PD=5.6e-07 PS=5.6e-07 fw=1.2e-07 sa=5.5e-07 sb=3.45e-07 sca=15.3597 scb=0.0132733 scc=0.000166024 $X=2250 $Y=3040 $dt=1
+M6 6 in2 out1 vdd! g45p1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=7.55e-07 sb=1.4e-07 sca=92.9044 scb=0.0540992 scc=0.0116171 $X=2650 $Y=2030 $dt=1
+M7 vdd! in1 6 vdd! g45p1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=7.55e-07 sb=1.4e-07 sca=25.4294 scb=0.0280507 scc=0.00176642 $X=2660 $Y=3040 $dt=1
+.ends nor_2
+
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+* Sub cell: or_2                                            *
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+.subckt or_2 in2 in1 vdd! gnd! out1 6
+*.DEVICECLIMB
+** N=6 EP=6 FDC=10
+X0 6 gnd! vdd! out1 inv $T=4440 390 0 0 $X=4440 $Y=390
+X1 in2 in1 gnd! vdd! 6 nor_2 $T=0 10 0 0 $X=0 $Y=30
+.ends or_2
+
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+* Sub cell: or_3                                            *
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+.subckt or_3 in3 in1 in2 gnd! vdd! out1
+** N=8 EP=6 FDC=23
+X1 7 gnd! vdd! out1 inv $T=10380 920 0 0 $X=10380 $Y=920
+X2 in2 in1 gnd! vdd! 8 nor_2 $T=1730 0 0 0 $X=1730 $Y=20
+X3 in3 8 gnd! vdd! 7 nor_2 $T=5970 -10 0 0 $X=5970 $Y=10
+M0 8 in2 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=7.12406 scb=0.00403369 scc=3.56973e-05 $X=3020 $Y=800 $dt=0
+M1 8 in1 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=7.12406 scb=0.00403369 scc=3.56973e-05 $X=4320 $Y=800 $dt=0
+M2 7 in3 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=7.12406 scb=0.00403369 scc=3.56973e-05 $X=7260 $Y=790 $dt=0
+M3 7 8 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=7.12406 scb=0.00403369 scc=3.56973e-05 $X=8560 $Y=790 $dt=0
+M4 out1 7 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=10840 $Y=1640 $dt=0
+.ends or_3
+
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+* Sub cell: cache_fsm                                       *
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+.subckt cache_fsm gnd! rd_wr start hit wait_6 reset clk vdd! in_latch mem_en
++ mux_sel out_en out_latch wr_next busy cnt_en
+** N=187 EP=16 FDC=825
+X263 rd_wr gnd! vdd! 38 inv $T=15280 31260 1 90 $X=15280 $Y=31260
+X264 reset gnd! vdd! 17 inv $T=22300 37080 0 90 $X=19900 $Y=37080
+X265 hit gnd! vdd! 20 inv $T=27550 33810 0 0 $X=27550 $Y=33810
+X266 start gnd! vdd! 39 inv $T=37910 34440 0 0 $X=37910 $Y=34440
+X267 wait_6 gnd! vdd! 40 inv $T=56500 64580 1 90 $X=56500 $Y=64580
+X268 22 gnd! vdd! busy inv $T=101730 36690 1 0 $X=101730 $Y=34290
+X271 41 17 vdd! gnd! 42 81 156 and_2 $T=6950 37250 1 90 $X=7080 $Y=37250
+X272 43 17 vdd! gnd! 18 82 157 and_2 $T=15330 42840 1 270 $X=11450 $Y=36990
+X273 19 hit vdd! gnd! 31 86 161 and_2 $T=23090 34310 1 90 $X=23220 $Y=34310
+X274 21 hit vdd! gnd! 32 85 160 and_2 $T=24060 32210 0 270 $X=24190 $Y=26360
+X275 19 20 vdd! gnd! 44 88 163 and_2 $T=28670 40930 1 0 $X=28670 $Y=37050
+X276 21 20 vdd! gnd! 33 87 162 and_2 $T=29010 36680 1 0 $X=29010 $Y=32800
+X277 33 17 vdd! gnd! 45 89 166 and_2 $T=34140 28470 0 0 $X=34140 $Y=28600
+X278 31 17 vdd! gnd! 24 94 165 and_2 $T=37280 46570 0 0 $X=37280 $Y=46700
+X279 22 39 vdd! gnd! 46 96 168 and_2 $T=39590 33950 0 0 $X=39590 $Y=34080
+X280 44 17 vdd! gnd! 47 95 167 and_2 $T=40030 38340 1 90 $X=40160 $Y=38340
+X281 25 17 vdd! gnd! 48 97 169 and_2 $T=43130 28280 0 270 $X=43260 $Y=22430
+X282 26 wait_6 vdd! gnd! 25 105 171 and_2 $T=55020 48760 1 180 $X=49170 $Y=48890
+X283 22 start vdd! gnd! in_latch 110 173 and_2 $T=53970 32500 0 0 $X=53970 $Y=32630
+X284 26 40 vdd! gnd! 49 111 175 and_2 $T=59140 68120 1 0 $X=59140 $Y=64240
+X285 27 wait_6 vdd! gnd! 36 117 176 and_2 $T=69980 59200 1 180 $X=64130 $Y=59330
+X286 27 40 vdd! gnd! 50 124 180 and_2 $T=70560 51150 0 270 $X=70690 $Y=45300
+X287 51 17 vdd! gnd! 37 123 179 and_2 $T=71240 61600 0 0 $X=71240 $Y=61730
+X288 52 17 vdd! gnd! 53 126 178 and_2 $T=73860 18090 1 0 $X=73860 $Y=14210
+X289 54 17 vdd! gnd! 55 132 183 and_2 $T=76010 36070 0 0 $X=76010 $Y=36200
+X290 29 17 vdd! gnd! 56 131 182 and_2 $T=83430 63390 1 180 $X=77580 $Y=63520
+X291 29 clk vdd! gnd! 57 147 187 and_2 $T=92540 66150 1 0 $X=92540 $Y=62270
+X311 42 vdd! gnd! clk 21 58 dff $T=2340 49660 1 90 $X=2340 $Y=49660
+X312 18 vdd! gnd! clk 19 59 dff $T=2810 28390 0 270 $X=2810 $Y=14310
+X313 47 vdd! gnd! clk 23 60 dff $T=37280 53000 1 90 $X=37280 $Y=53000
+X314 48 vdd! gnd! clk 34 61 dff $T=47730 30560 1 0 $X=47730 $Y=16480
+X315 24 vdd! gnd! clk 35 62 dff $T=55400 58350 1 0 $X=55400 $Y=44270
+X316 45 vdd! gnd! clk mem_en 63 dff $T=61810 21260 0 0 $X=61810 $Y=21260
+X317 56 vdd! gnd! clk 26 64 dff $T=67840 69490 1 90 $X=67840 $Y=69490
+X318 55 vdd! gnd! clk 27 65 dff $T=91180 35520 1 270 $X=77100 $Y=21440
+X319 53 vdd! gnd! clk out_en 66 dff $T=79710 6600 0 0 $X=79710 $Y=6600
+X320 28 vdd! gnd! clk 67 68 dff $T=80270 54360 1 0 $X=80270 $Y=40280
+X321 37 vdd! gnd! clk 29 69 dff $T=97280 69490 0 90 $X=83200 $Y=69490
+X322 rd_wr 22 start gnd! vdd! 41 and_3 $T=14510 29310 1 180 $X=3950 $Y=29460
+X323 38 22 start gnd! vdd! 43 and_3 $T=19510 33490 0 90 $X=15380 $Y=33490
+X358 23 35 vdd! gnd! 70 100 or_2 $T=44480 51730 0 270 $X=44480 $Y=45910
+X359 49 36 vdd! gnd! 51 116 or_2 $T=65200 63660 0 0 $X=65200 $Y=63660
+X360 34 32 vdd! gnd! 52 118 or_2 $T=65510 14310 0 0 $X=65510 $Y=14310
+X361 50 mem_en vdd! gnd! 54 125 or_2 $T=75760 44600 1 270 $X=71610 $Y=38780
+X362 26 29 vdd! gnd! mux_sel 145 or_2 $T=91780 64610 1 270 $X=87630 $Y=58790
+X363 out_en 67 vdd! gnd! 22 146 or_2 $T=92690 34960 0 0 $X=92690 $Y=34960
+X364 34 out_en vdd! gnd! out_latch 149 or_2 $T=94490 20170 1 0 $X=94490 $Y=16020
+X365 35 57 vdd! gnd! wr_next 148 or_2 $T=96080 48750 0 270 $X=96080 $Y=42930
+X366 27 mem_en vdd! gnd! 30 150 or_2 $T=96550 34080 1 0 $X=96550 $Y=29930
+X367 mux_sel 30 vdd! gnd! cnt_en 151 or_2 $T=103540 38360 1 0 $X=103540 $Y=34210
+X368 70 reset 46 gnd! vdd! 28 or_3 $T=44020 43320 1 0 $X=45330 $Y=39210
+M0 156 17 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=7800 $Y=38920 $dt=0
+M1 gnd! 17 156 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=7800 $Y=39330 $dt=0
+M2 81 41 156 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=8680 $Y=38920 $dt=0
+M3 156 41 81 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=8680 $Y=39330 $dt=0
+M4 42 81 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=8890 $Y=42180 $dt=0
+M5 gnd! 82 18 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=13150 $Y=37820 $dt=0
+M6 82 43 157 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=8.10468 scb=0.00568718 scc=7.9264e-05 $X=13360 $Y=40670 $dt=0
+M7 157 43 82 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=8.10468 scb=0.00568718 scc=7.9264e-05 $X=13360 $Y=41080 $dt=0
+M8 157 17 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=6.01707 scb=0.00176079 scc=4.4947e-06 $X=14240 $Y=40670 $dt=0
+M9 gnd! 17 157 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=6.01707 scb=0.00176079 scc=4.4947e-06 $X=14240 $Y=41080 $dt=0
+M10 38 rd_wr gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=16000 $Y=31720 $dt=0
+M11 17 reset gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=21340 $Y=37540 $dt=0
+M12 161 hit gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=23940 $Y=35980 $dt=0
+M13 gnd! hit 161 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=23940 $Y=36390 $dt=0
+M14 86 19 161 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=24820 $Y=35980 $dt=0
+M15 161 19 86 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=24820 $Y=36390 $dt=0
+M16 160 hit gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=24910 $Y=30040 $dt=0
+M17 gnd! hit 160 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=24910 $Y=30450 $dt=0
+M18 31 86 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=25030 $Y=39240 $dt=0
+M19 85 21 160 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=25790 $Y=30040 $dt=0
+M20 160 21 85 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=25790 $Y=30450 $dt=0
+M21 gnd! 85 32 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=26000 $Y=27190 $dt=0
+M22 20 hit gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.7727 scb=0.023912 scc=0.00263222 $X=28010 $Y=34530 $dt=0
+M23 88 19 163 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=30340 $Y=38960 $dt=0
+M24 163 20 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=30340 $Y=39840 $dt=0
+M25 87 21 162 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=30680 $Y=34710 $dt=0
+M26 162 20 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=5.70879 scb=0.00111457 scc=1.16686e-06 $X=30680 $Y=35590 $dt=0
+M27 163 19 88 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=30750 $Y=38960 $dt=0
+M28 gnd! 20 163 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=30750 $Y=39840 $dt=0
+M29 162 21 87 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=31090 $Y=34710 $dt=0
+M30 gnd! 20 162 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=5.32038 scb=0.00093426 scc=8.86937e-07 $X=31090 $Y=35590 $dt=0
+M31 44 88 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=33600 $Y=38750 $dt=0
+M32 33 87 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=33940 $Y=34500 $dt=0
+M33 166 17 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=35810 $Y=29320 $dt=0
+M34 89 33 166 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=35810 $Y=30200 $dt=0
+M35 gnd! 17 166 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=36220 $Y=29320 $dt=0
+M36 166 33 89 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=36220 $Y=30200 $dt=0
+M37 39 start gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=38370 $Y=35160 $dt=0
+M38 165 17 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=38950 $Y=47420 $dt=0
+M39 94 31 165 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=38950 $Y=48300 $dt=0
+M40 45 89 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=39070 $Y=30410 $dt=0
+M41 gnd! 17 165 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=39360 $Y=47420 $dt=0
+M42 165 31 94 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=39360 $Y=48300 $dt=0
+M43 167 17 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=40880 $Y=40010 $dt=0
+M44 gnd! 17 167 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=40880 $Y=40420 $dt=0
+M45 168 39 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=41260 $Y=34800 $dt=0
+M46 96 22 168 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=8.09143 scb=0.00568574 scc=7.9264e-05 $X=41260 $Y=35680 $dt=0
+M47 gnd! 39 168 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=41670 $Y=34800 $dt=0
+M48 168 22 96 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=41670 $Y=35680 $dt=0
+M49 95 44 167 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=41760 $Y=40010 $dt=0
+M50 167 44 95 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=41760 $Y=40420 $dt=0
+M51 47 95 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=41970 $Y=43270 $dt=0
+M52 24 94 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=42210 $Y=48510 $dt=0
+M53 169 17 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=43980 $Y=26110 $dt=0
+M54 gnd! 17 169 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=43980 $Y=26520 $dt=0
+M55 46 96 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=44520 $Y=35890 $dt=0
+M56 97 25 169 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=44860 $Y=26110 $dt=0
+M57 169 25 97 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=44860 $Y=26520 $dt=0
+M58 gnd! 97 48 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=45070 $Y=23260 $dt=0
+M59 gnd! 35 100 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=7.12406 scb=0.00403369 scc=3.56973e-05 $X=45290 $Y=49050 $dt=0
+M60 gnd! 23 100 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=7.12406 scb=0.00403369 scc=3.56973e-05 $X=45290 $Y=50350 $dt=0
+M61 gnd! 100 70 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=45590 $Y=46740 $dt=0
+M62 gnd! 105 25 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.2654 scb=0.0233964 scc=0.00263035 $X=50000 $Y=50700 $dt=0
+M63 171 wait_6 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=52850 $Y=49610 $dt=0
+M64 105 26 171 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=52850 $Y=50490 $dt=0
+M65 gnd! wait_6 171 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=53260 $Y=49610 $dt=0
+M66 171 26 105 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=53260 $Y=50490 $dt=0
+M67 173 start gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=55640 $Y=33350 $dt=0
+M68 110 22 173 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=55640 $Y=34230 $dt=0
+M69 gnd! start 173 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=56050 $Y=33350 $dt=0
+M70 173 22 110 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=56050 $Y=34230 $dt=0
+M71 40 wait_6 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=57220 $Y=65040 $dt=0
+M72 in_latch 110 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=58900 $Y=34440 $dt=0
+M73 111 26 175 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=60810 $Y=66150 $dt=0
+M74 175 40 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=60810 $Y=67030 $dt=0
+M75 175 26 111 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=61220 $Y=66150 $dt=0
+M76 gnd! 40 175 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=61220 $Y=67030 $dt=0
+M77 49 111 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=64070 $Y=65940 $dt=0
+M78 gnd! 117 36 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=64960 $Y=61140 $dt=0
+M79 116 49 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=7.74081 scb=0.004293 scc=3.5825e-05 $X=66490 $Y=64470 $dt=0
+M80 118 34 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=7.12406 scb=0.00403369 scc=3.56973e-05 $X=66800 $Y=15120 $dt=0
+M81 116 36 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=7.97336 scb=0.00440333 scc=3.5929e-05 $X=67790 $Y=64470 $dt=0
+M82 176 wait_6 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=67810 $Y=60050 $dt=0
+M83 117 27 176 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=67810 $Y=60930 $dt=0
+M84 118 32 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=7.12406 scb=0.00403369 scc=3.56973e-05 $X=68100 $Y=15120 $dt=0
+M85 gnd! wait_6 176 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=68220 $Y=60050 $dt=0
+M86 176 27 117 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=68220 $Y=60930 $dt=0
+M87 51 116 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.974 scb=0.0237513 scc=0.00263061 $X=70100 $Y=64770 $dt=0
+M88 52 118 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=70410 $Y=15420 $dt=0
+M89 180 40 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=71410 $Y=48980 $dt=0
+M90 gnd! 40 180 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=71410 $Y=49390 $dt=0
+M91 124 27 180 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=72290 $Y=48980 $dt=0
+M92 180 27 124 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=72290 $Y=49390 $dt=0
+M93 gnd! 124 50 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=72500 $Y=46130 $dt=0
+M94 179 17 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=72910 $Y=62450 $dt=0
+M95 123 51 179 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=72910 $Y=63330 $dt=0
+M96 gnd! 17 179 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=73320 $Y=62450 $dt=0
+M97 179 51 123 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=73320 $Y=63330 $dt=0
+M98 gnd! 125 54 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.3589 scb=0.023385 scc=0.00263033 $X=74410 $Y=39610 $dt=0
+M99 gnd! mem_en 125 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=7.12406 scb=0.00403369 scc=3.56973e-05 $X=74710 $Y=41920 $dt=0
+M100 gnd! 50 125 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=7.12406 scb=0.00403369 scc=3.56973e-05 $X=74710 $Y=43220 $dt=0
+M101 126 52 178 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=75530 $Y=16120 $dt=0
+M102 178 17 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=75530 $Y=17000 $dt=0
+M103 178 52 126 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=75940 $Y=16120 $dt=0
+M104 gnd! 17 178 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=75940 $Y=17000 $dt=0
+M105 37 123 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=76170 $Y=63540 $dt=0
+M106 183 17 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=77680 $Y=36920 $dt=0
+M107 132 54 183 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=77680 $Y=37800 $dt=0
+M108 gnd! 17 183 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=78090 $Y=36920 $dt=0
+M109 183 54 132 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=78090 $Y=37800 $dt=0
+M110 gnd! 131 56 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=78410 $Y=65330 $dt=0
+M111 53 126 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=78790 $Y=15910 $dt=0
+M112 55 132 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=80940 $Y=38010 $dt=0
+M113 182 17 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=81260 $Y=64240 $dt=0
+M114 131 29 182 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=81260 $Y=65120 $dt=0
+M115 gnd! 17 182 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=81670 $Y=64240 $dt=0
+M116 182 29 131 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=81670 $Y=65120 $dt=0
+M117 gnd! 145 mux_sel gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=90430 $Y=59620 $dt=0
+M118 gnd! 29 145 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=7.12406 scb=0.00403369 scc=3.56973e-05 $X=90730 $Y=61930 $dt=0
+M119 gnd! 26 145 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=7.16786 scb=0.00404072 scc=3.56978e-05 $X=90730 $Y=63230 $dt=0
+M120 146 out_en gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=7.12406 scb=0.00403369 scc=3.56973e-05 $X=93980 $Y=35770 $dt=0
+M121 147 29 187 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=94210 $Y=64180 $dt=0
+M122 187 clk gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=94210 $Y=65060 $dt=0
+M123 187 29 147 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=94620 $Y=64180 $dt=0
+M124 gnd! clk 187 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=94620 $Y=65060 $dt=0
+M125 146 67 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=7.12406 scb=0.00403369 scc=3.56973e-05 $X=95280 $Y=35770 $dt=0
+M126 149 34 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=7.12406 scb=0.00403369 scc=3.56973e-05 $X=95780 $Y=19120 $dt=0
+M127 gnd! 57 148 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=7.12406 scb=0.00403369 scc=3.56973e-05 $X=96890 $Y=46070 $dt=0
+M128 gnd! 35 148 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=7.12406 scb=0.00403369 scc=3.56973e-05 $X=96890 $Y=47370 $dt=0
+M129 149 out_en gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=7.12406 scb=0.00403369 scc=3.56973e-05 $X=97080 $Y=19120 $dt=0
+M130 gnd! 148 wr_next gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=97190 $Y=43760 $dt=0
+M131 57 147 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=97470 $Y=63970 $dt=0
+M132 22 146 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=97590 $Y=36070 $dt=0
+M133 150 27 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=7.12406 scb=0.00403369 scc=3.56973e-05 $X=97840 $Y=33030 $dt=0
+M134 150 mem_en gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=7.12406 scb=0.00403369 scc=3.56973e-05 $X=99140 $Y=33030 $dt=0
+M135 out_latch 149 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=99390 $Y=18820 $dt=0
+M136 30 150 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=101450 $Y=32730 $dt=0
+M137 busy 22 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=102190 $Y=35730 $dt=0
+M138 151 mux_sel gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=7.12406 scb=0.00403369 scc=3.56973e-05 $X=104830 $Y=37310 $dt=0
+M139 151 30 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=7.12406 scb=0.00403369 scc=3.56973e-05 $X=106130 $Y=37310 $dt=0
+M140 cnt_en 151 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=108440 $Y=37010 $dt=0
+.ends cache_fsm
+
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+* Sub cell: hit_miss                                        *
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+.subckt hit_miss cache_tag<0> vdd! cpu_tag<1> valid cpu_tag<0> cache_tag<1> gnd! hit
+** N=17 EP=8 FDC=44
+X15 9 10 vdd! gnd! 11 12 16 and_2 $T=7270 10830 0 0 $X=7270 $Y=10960
+X16 valid 11 vdd! gnd! hit 13 17 and_2 $T=12900 14820 0 0 $X=12900 $Y=14950
+X17 cache_tag<0> gnd! vdd! cpu_tag<0> 9 15 xnor_2 $T=500 15220 0 0 $X=500 $Y=15220
+X18 cache_tag<1> gnd! vdd! cpu_tag<1> 10 14 xnor_2 $T=520 7130 0 0 $X=520 $Y=7130
+M0 15 cache_tag<0> gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=1410 $Y=16610 $dt=0
+M1 14 cache_tag<1> gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=1430 $Y=8520 $dt=0
+M2 16 10 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=8940 $Y=11680 $dt=0
+M3 12 9 16 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=8940 $Y=12560 $dt=0
+M4 gnd! 10 16 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=9350 $Y=11680 $dt=0
+M5 16 9 12 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=9350 $Y=12560 $dt=0
+M6 11 12 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=12200 $Y=12770 $dt=0
+M7 17 11 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=14570 $Y=15670 $dt=0
+M8 13 valid 17 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=14570 $Y=16550 $dt=0
+M9 gnd! 11 17 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=14980 $Y=15670 $dt=0
+M10 17 valid 13 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=14980 $Y=16550 $dt=0
+M11 hit 13 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=17830 $Y=16760 $dt=0
+.ends hit_miss
+
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+* Sub cell: dlatch                                          *
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+.subckt dlatch gnd! vdd! d clk q qbar 8
+*.DEVICECLIMB
+** N=8 EP=7 FDC=18
+X19 d clk 7 gnd! vdd! 8 tx $T=420 4640 0 0 $X=420 $Y=4640
+X20 q 7 clk gnd! vdd! 8 tx $T=3890 1270 0 0 $X=3890 $Y=1270
+X21 clk gnd! vdd! 7 inv $T=1040 380 0 0 $X=1040 $Y=380
+X22 8 gnd! vdd! qbar inv $T=5380 4880 0 0 $X=5380 $Y=4880
+X23 qbar gnd! vdd! q inv $T=8490 7500 0 0 $X=8490 $Y=7500
+M0 7 clk gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=1500 $Y=1100 $dt=0
+M1 d clk 8 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=9.90901 scb=0.00884432 scc=0.000225386 $X=2000 $Y=5440 $dt=0
+M2 8 7 q gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=9.90901 scb=0.00884432 scc=0.000225386 $X=5060 $Y=2070 $dt=0
+M3 q 7 8 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=9.90901 scb=0.00884432 scc=0.000225386 $X=5470 $Y=2070 $dt=0
+M4 qbar 8 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.7692 scb=0.0235765 scc=0.00263043 $X=5840 $Y=5600 $dt=0
+M5 q qbar gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=8950 $Y=8220 $dt=0
+.ends dlatch
+
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+* Sub cell: cache_cell                                      *
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+.subckt cache_cell vdd! gnd! wr_data rd_wrn en rd_data
+** N=18 EP=6 FDC=52
+X22 8 7 9 gnd! vdd! rd_data tx $T=22390 13610 0 0 $X=22390 $Y=13610
+X23 rd_wrn gnd! vdd! 10 inv $T=390 12680 0 0 $X=390 $Y=12680
+X24 7 gnd! vdd! 9 inv $T=16640 13840 0 0 $X=16640 $Y=13840
+X25 10 en vdd! gnd! 11 13 17 and_2 $T=6090 3130 0 0 $X=6090 $Y=3260
+X26 rd_wrn en vdd! gnd! 7 16 18 and_2 $T=14400 21200 0 0 $X=14400 $Y=21330
+X29 gnd! vdd! wr_data 11 8 12 15 dlatch $T=12180 570 0 0 $X=12180 $Y=570
+M0 10 rd_wrn gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=850 $Y=13400 $dt=0
+M1 17 en gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=7760 $Y=3980 $dt=0
+M2 13 10 17 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=7760 $Y=4860 $dt=0
+M3 gnd! en 17 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=8170 $Y=3980 $dt=0
+M4 17 10 13 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=8170 $Y=4860 $dt=0
+M5 11 13 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=11020 $Y=5070 $dt=0
+M6 15 11 wr_data gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=10.0905 scb=0.00888705 scc=0.000225391 $X=13770 $Y=6010 $dt=0
+M7 18 en gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=16070 $Y=22050 $dt=0
+M8 16 rd_wrn 18 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=16070 $Y=22930 $dt=0
+M9 gnd! en 18 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=16480 $Y=22050 $dt=0
+M10 18 rd_wrn 16 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=16480 $Y=22930 $dt=0
+M11 9 7 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=17100 $Y=14560 $dt=0
+M12 7 16 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=19330 $Y=23140 $dt=0
+M13 rd_data 7 8 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=9.90901 scb=0.00884432 scc=0.000225386 $X=23560 $Y=14410 $dt=0
+M14 8 7 rd_data gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=9.90901 scb=0.00884432 scc=0.000225386 $X=23970 $Y=14410 $dt=0
+.ends cache_cell
+
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+* Sub cell: cache_tag                                       *
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+.subckt cache_tag tag_in<1> tag_in<0> rd_wrn en vdd! gnd! tag_out<0> tag_out<1>
+** N=26 EP=8 FDC=104
+X17 vdd! gnd! tag_in<1> rd_wrn en tag_out<1> cache_cell $T=13890 35960 0 0 $X=13890 $Y=35960
+X18 vdd! gnd! tag_in<0> rd_wrn en tag_out<0> cache_cell $T=13900 6640 0 0 $X=13900 $Y=6640
+.ends cache_tag
+
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+* Sub cell: cache_byte                                      *
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+.subckt cache_byte data_in<4> rd_wrn data_in<0> data_in<5> data_in<1> data_in<2> data_in<7> data_in<6> en data_in<3>
++ gnd! vdd! data_out<5> data_out<4> data_out<6> data_out<3> data_out<1> data_out<2> data_out<7> data_out<0>
+** N=92 EP=20 FDC=416
+X85 vdd! gnd! data_in<4> rd_wrn en data_out<4> cache_cell $T=8320 63030 0 0 $X=8320 $Y=63030
+X86 vdd! gnd! data_in<5> rd_wrn en data_out<5> cache_cell $T=8610 32660 0 0 $X=8610 $Y=32660
+X87 vdd! gnd! data_in<3> rd_wrn en data_out<3> cache_cell $T=8770 93400 0 0 $X=8770 $Y=93400
+X88 vdd! gnd! data_in<6> rd_wrn en data_out<6> cache_cell $T=8910 2300 0 0 $X=8910 $Y=2300
+X89 vdd! gnd! data_in<2> rd_wrn en data_out<2> cache_cell $T=39270 32350 0 0 $X=39270 $Y=32350
+X90 vdd! gnd! data_in<0> rd_wrn en data_out<0> cache_cell $T=40190 92820 0 0 $X=40190 $Y=92820
+X91 vdd! gnd! data_in<1> rd_wrn en data_out<1> cache_cell $T=40460 63020 0 0 $X=40460 $Y=63020
+X92 vdd! gnd! data_in<7> rd_wrn en data_out<7> cache_cell $T=40750 2880 0 0 $X=40750 $Y=2880
+.ends cache_byte
+
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+* Sub cell: cache_block                                     *
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+.subckt cache_block wr_data<2> wr_data<6> wr_data<5> wr_data<3> wr_data<4> wr_data<1> wr_data<0> tag_rd_wrn wr_data<7> data_rd_wrn
++ tag_in<1> tag_in<0> blk_sel gnd! valid_in vdd! byte_sel<0> valid_rd_wrn byte_sel<3> rst
++ byte_sel<1> byte_sel<2> valid_out tag_out<0> tag_out<1> r_data<5> r_data<0> r_data<4> r_data<3> r_data<6>
++ r_data<7> r_data<2> r_data<1>
+** N=56 EP=33 FDC=1877
+X372 blk_sel byte_sel<0> vdd! gnd! 37 39 53 and_2 $T=530 375100 0 0 $X=530 $Y=375230
+X373 blk_sel byte_sel<3> vdd! gnd! 34 48 55 and_2 $T=39730 217220 0 0 $X=39730 $Y=217350
+X374 blk_sel byte_sel<1> vdd! gnd! 35 47 54 and_2 $T=53650 206540 0 0 $X=53650 $Y=206670
+X375 blk_sel byte_sel<2> vdd! gnd! 38 49 56 and_2 $T=68310 217560 0 0 $X=68310 $Y=217690
+X379 rst blk_sel vdd! gnd! 36 50 or_2 $T=232240 375030 0 0 $X=232240 $Y=375030
+X395 vdd! gnd! valid_in valid_rd_wrn 36 valid_out cache_cell $T=28880 245350 0 0 $X=28880 $Y=245350
+X396 tag_in<1> tag_in<0> tag_rd_wrn blk_sel vdd! gnd! tag_out<0> tag_out<1> cache_tag $T=56390 237200 0 0 $X=65010 $Y=243130
+X397 wr_data<4> data_rd_wrn wr_data<0> wr_data<5> wr_data<1> wr_data<2> wr_data<7> wr_data<6> 34 wr_data<3>
++ gnd! vdd! r_data<5> r_data<4> r_data<6> r_data<3> r_data<1> r_data<2> r_data<7> r_data<0> cache_byte $T=115630 101480 0 0 $X=115630 $Y=101480
+X398 wr_data<4> data_rd_wrn wr_data<0> wr_data<5> wr_data<1> wr_data<2> wr_data<7> wr_data<6> 38 wr_data<3>
++ gnd! vdd! r_data<5> r_data<4> r_data<6> r_data<3> r_data<1> r_data<2> r_data<7> r_data<0> cache_byte $T=116740 235950 0 0 $X=116740 $Y=235950
+X399 wr_data<4> data_rd_wrn wr_data<0> wr_data<5> wr_data<1> wr_data<2> wr_data<7> wr_data<6> 35 wr_data<3>
++ gnd! vdd! r_data<5> r_data<4> r_data<6> r_data<3> r_data<1> r_data<2> r_data<7> r_data<0> cache_byte $T=203570 101220 0 0 $X=203570 $Y=101220
+X400 wr_data<4> data_rd_wrn wr_data<0> wr_data<5> wr_data<1> wr_data<2> wr_data<7> wr_data<6> 37 wr_data<3>
++ gnd! vdd! r_data<5> r_data<4> r_data<6> r_data<3> r_data<1> r_data<2> r_data<7> r_data<0> cache_byte $T=203750 235510 0 0 $X=203750 $Y=235510
+M0 53 byte_sel<0> gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=2200 $Y=375950 $dt=0
+M1 39 blk_sel 53 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=2200 $Y=376830 $dt=0
+M2 gnd! byte_sel<0> 53 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=2610 $Y=375950 $dt=0
+M3 53 blk_sel 39 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=2610 $Y=376830 $dt=0
+M4 37 39 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=5460 $Y=377040 $dt=0
+M5 55 byte_sel<3> gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=41400 $Y=218070 $dt=0
+M6 48 blk_sel 55 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=41400 $Y=218950 $dt=0
+M7 gnd! byte_sel<3> 55 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=41810 $Y=218070 $dt=0
+M8 55 blk_sel 48 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=41810 $Y=218950 $dt=0
+M9 34 48 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=44660 $Y=219160 $dt=0
+M10 54 byte_sel<1> gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=55320 $Y=207390 $dt=0
+M11 47 blk_sel 54 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=55320 $Y=208270 $dt=0
+M12 gnd! byte_sel<1> 54 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=55730 $Y=207390 $dt=0
+M13 54 blk_sel 47 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=55730 $Y=208270 $dt=0
+M14 35 47 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=58580 $Y=208480 $dt=0
+M15 56 byte_sel<2> gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=69980 $Y=218410 $dt=0
+M16 49 blk_sel 56 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=69980 $Y=219290 $dt=0
+M17 gnd! byte_sel<2> 56 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=70390 $Y=218410 $dt=0
+M18 56 blk_sel 49 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=70390 $Y=219290 $dt=0
+M19 38 49 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=73240 $Y=219500 $dt=0
+M20 50 rst gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=7.12406 scb=0.00403369 scc=3.56973e-05 $X=233530 $Y=375840 $dt=0
+M21 50 blk_sel gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=7.12406 scb=0.00403369 scc=3.56973e-05 $X=234830 $Y=375840 $dt=0
+M22 36 50 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=237140 $Y=376140 $dt=0
+.ends cache_block
+
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+* Sub cell: decoder_2_4                                     *
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+.subckt decoder_2_4 gnd! dec_sel<0> dec_sel<1> enable vdd! y_out<3> y_out<0> y_out<2> y_out<1>
+** N=27 EP=9 FDC=82
+X23 dec_sel<1> gnd! vdd! 11 inv $T=11770 7400 0 0 $X=11770 $Y=7400
+X24 dec_sel<0> gnd! vdd! 10 inv $T=11800 10610 0 0 $X=11800 $Y=10610
+X30 enable dec_sel<1> dec_sel<0> gnd! vdd! y_out<3> and_3 $T=14870 3440 0 0 $X=14870 $Y=3590
+X31 enable 11 dec_sel<0> gnd! vdd! y_out<1> and_3 $T=14880 8620 0 0 $X=14880 $Y=8770
+X32 enable dec_sel<1> 10 gnd! vdd! y_out<2> and_3 $T=14880 13800 0 0 $X=14880 $Y=13950
+X33 enable 11 10 gnd! vdd! y_out<0> and_3 $T=14880 18980 0 0 $X=14880 $Y=19130
+M0 11 dec_sel<1> gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=12230 $Y=8120 $dt=0
+M1 10 dec_sel<0> gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.6749 scb=0.0235213 scc=0.00263038 $X=12260 $Y=11330 $dt=0
+.ends decoder_2_4
+
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+* Sub cell: cache_array                                     *
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+.subckt cache_array tag_in<0> data_rd_wrn wr_data<6> valid_in tag_in<1> tag_rd_wrn rst wr_data<5> wr_data<3> wr_data<7>
++ wr_data<2> wr_data<4> blk_sel<0> wr_data<1> wr_data<0> dec_en valid_rd_wrn blk_sel<1> byte_sel<1> byte_sel<0>
++ gnd! vdd! valid_out r_data<5> r_data<2> r_data<7> tag_out<0> r_data<4> tag_out<1> r_data<1>
++ r_data<6> r_data<3> r_data<0>
+** N=77 EP=33 FDC=7672
+X578 wr_data<2> wr_data<6> wr_data<5> wr_data<3> wr_data<4> wr_data<1> wr_data<0> tag_rd_wrn wr_data<7> data_rd_wrn
++ tag_in<1> tag_in<0> 40 gnd! valid_in vdd! 34 valid_rd_wrn 36 rst
++ 35 37 valid_out tag_out<0> tag_out<1> r_data<5> r_data<0> r_data<4> r_data<3> r_data<6>
++ r_data<7> r_data<2> r_data<1> cache_block $T=71480 277970 0 0 $X=71470 $Y=364070
+X579 wr_data<2> wr_data<6> wr_data<5> wr_data<3> wr_data<4> wr_data<1> wr_data<0> tag_rd_wrn wr_data<7> data_rd_wrn
++ tag_in<1> tag_in<0> 41 gnd! valid_in vdd! 34 valid_rd_wrn 36 rst
++ 35 37 valid_out tag_out<0> tag_out<1> r_data<5> r_data<0> r_data<4> r_data<3> r_data<6>
++ r_data<7> r_data<2> r_data<1> cache_block $T=71780 437250 1 0 $X=71770 $Y=40210
+X580 wr_data<2> wr_data<6> wr_data<5> wr_data<3> wr_data<4> wr_data<1> wr_data<0> tag_rd_wrn wr_data<7> data_rd_wrn
++ tag_in<1> tag_in<0> 39 gnd! valid_in vdd! 34 valid_rd_wrn 36 rst
++ 35 37 valid_out tag_out<0> tag_out<1> r_data<5> r_data<0> r_data<4> r_data<3> r_data<6>
++ r_data<7> r_data<2> r_data<1> cache_block $T=327090 364940 1 90 $X=413190 $Y=364930
+X581 wr_data<2> wr_data<6> wr_data<5> wr_data<3> wr_data<4> wr_data<1> wr_data<0> tag_rd_wrn wr_data<7> data_rd_wrn
++ tag_in<1> tag_in<0> 38 gnd! valid_in vdd! 34 valid_rd_wrn 36 rst
++ 35 37 valid_out tag_out<0> tag_out<1> r_data<5> r_data<0> r_data<4> r_data<3> r_data<6>
++ r_data<7> r_data<2> r_data<1> cache_block $T=328990 350900 0 270 $X=415090 $Y=44190
+X582 gnd! byte_sel<0> byte_sel<1> dec_en vdd! 36 34 37 35 decoder_2_4 $T=6100 368050 1 0 $X=16180 $Y=344380
+X583 gnd! blk_sel<0> blk_sel<1> dec_en vdd! 38 40 41 39 decoder_2_4 $T=24240 367910 1 0 $X=34320 $Y=344240
+.ends cache_array
+
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+* Sub cell: mux2_8                                          *
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+.subckt mux2_8 in0<5> in1<1> in0<1> in1<7> in0<7> in0<3> sel in1<5> in0<2> in0<4>
++ in1<6> in1<4> in0<6> in1<3> in1<2> in0<0> in1<0> gnd! vdd! out1<3>
++ out1<2> out1<6> out1<0> out1<4> out1<7> out1<1> out1<5>
+** N=35 EP=27 FDC=104
+X69 in0<2> sel in1<2> vdd! gnd! out1<2> mux_2_1 $T=3590 29370 0 0 $X=3590 $Y=30060
+X70 in0<3> sel in1<3> vdd! gnd! out1<3> mux_2_1 $T=3860 18230 0 0 $X=3860 $Y=18920
+X71 in0<4> sel in1<4> vdd! gnd! out1<4> mux_2_1 $T=15920 14670 0 0 $X=15920 $Y=15360
+X72 in0<6> sel in1<6> vdd! gnd! out1<6> mux_2_1 $T=16010 23030 0 0 $X=16010 $Y=23720
+X73 in0<0> sel in1<0> vdd! gnd! out1<0> mux_2_1 $T=16120 31400 0 0 $X=16120 $Y=32090
+X74 in0<7> sel in1<7> vdd! gnd! out1<7> mux_2_1 $T=28890 23150 0 0 $X=28890 $Y=23840
+X75 in0<1> sel in1<1> vdd! gnd! out1<1> mux_2_1 $T=28900 31240 0 0 $X=28900 $Y=31930
+X76 in0<5> sel in1<5> vdd! gnd! out1<5> mux_2_1 $T=29060 15130 0 0 $X=29060 $Y=15820
+.ends mux2_8
+
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+* Sub cell: data_reg                                        *
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+.subckt data_reg load data_d<5> data_d<7> clk vdd! data_d<6> data_d<0> data_d<4> data_d<3> data_d<1>
++ reset data_d<2> gnd! data_q<1> data_q<6> data_q<0> data_q<2> data_q<4> data_q<7> data_q<5>
++ data_q<3>
+** N=94 EP=21 FDC=475
+X119 reset gnd! vdd! 22 inv $T=3500 76090 0 0 $X=3500 $Y=76090
+X120 gnd! data_d<0> clk data_q<0> 22 load vdd! reg $T=8890 79430 0 0 $X=8890 $Y=79430
+X121 gnd! data_d<2> clk data_q<2> 22 load vdd! reg $T=9360 42190 0 0 $X=9360 $Y=42190
+X122 gnd! data_d<6> clk data_q<6> 22 load vdd! reg $T=9640 5060 0 0 $X=9640 $Y=5060
+X123 gnd! data_d<1> clk data_q<1> 22 load vdd! reg $T=9900 115250 0 0 $X=9900 $Y=115250
+X124 gnd! data_d<4> clk data_q<4> 22 load vdd! reg $T=47370 78850 0 0 $X=47370 $Y=78850
+X125 gnd! data_d<3> clk data_q<3> 22 load vdd! reg $T=48110 115630 0 0 $X=48110 $Y=115630
+X126 gnd! data_d<7> clk data_q<7> 22 load vdd! reg $T=48150 3250 0 0 $X=48150 $Y=3250
+X127 gnd! data_d<5> clk data_q<5> 22 load vdd! reg $T=48560 41230 0 0 $X=48560 $Y=41230
+M0 22 reset gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=3960 $Y=76810 $dt=0
+.ends data_reg
+
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+* Sub cell: cpu_data_latch                                  *
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+.subckt cpu_data_latch data_d<6> data_d<2> data_d<0> data_d<4> data_d<7> cpu_en data_d<1> data_d<3> gnd! data_d<5>
++ vdd! data_q<3> data_q<5> data_q<7> data_q<6> data_q<4> data_q<0> data_q<2> data_q<1>
+** N=43 EP=19 FDC=152
+X105 gnd! vdd! data_d<7> cpu_en data_q<7> 20 37 dlatch $T=18690 2900 0 0 $X=18690 $Y=2900
+X106 gnd! vdd! data_d<6> cpu_en data_q<6> 21 35 dlatch $T=18690 13430 0 0 $X=18690 $Y=13430
+X107 gnd! vdd! data_d<5> cpu_en data_q<5> 22 33 dlatch $T=18690 23960 0 0 $X=18690 $Y=23960
+X108 gnd! vdd! data_d<4> cpu_en data_q<4> 23 31 dlatch $T=18690 34490 0 0 $X=18690 $Y=34490
+X109 gnd! vdd! data_d<3> cpu_en data_q<3> 24 29 dlatch $T=18690 45020 0 0 $X=18690 $Y=45020
+X110 gnd! vdd! data_d<2> cpu_en data_q<2> 25 43 dlatch $T=29220 13430 0 0 $X=29220 $Y=13430
+X111 gnd! vdd! data_d<1> cpu_en data_q<1> 26 41 dlatch $T=29220 23960 0 0 $X=29220 $Y=23960
+X112 gnd! vdd! data_d<0> cpu_en data_q<0> 27 39 dlatch $T=29220 34490 0 0 $X=29220 $Y=34490
+M0 37 cpu_en data_d<7> gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=9.90901 scb=0.00884432 scc=0.000225386 $X=20280 $Y=8340 $dt=0
+M1 35 cpu_en data_d<6> gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=9.90901 scb=0.00884432 scc=0.000225386 $X=20280 $Y=18870 $dt=0
+M2 33 cpu_en data_d<5> gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=9.90901 scb=0.00884432 scc=0.000225386 $X=20280 $Y=29400 $dt=0
+M3 31 cpu_en data_d<4> gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=9.90901 scb=0.00884432 scc=0.000225386 $X=20280 $Y=39930 $dt=0
+M4 29 cpu_en data_d<3> gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=9.90901 scb=0.00884432 scc=0.000225386 $X=20280 $Y=50460 $dt=0
+M5 43 cpu_en data_d<2> gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=9.90901 scb=0.00884432 scc=0.000225386 $X=30810 $Y=18870 $dt=0
+M6 41 cpu_en data_d<1> gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=9.90901 scb=0.00884432 scc=0.000225386 $X=30810 $Y=29400 $dt=0
+M7 39 cpu_en data_d<0> gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=9.90901 scb=0.00884432 scc=0.000225386 $X=30810 $Y=39930 $dt=0
+.ends cpu_data_latch
+
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+* Sub cell: chip                                            *
+* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ *
+.subckt chip busy clk cpu_add<0> cpu_add<1> cpu_add<2> cpu_add<3> cpu_add<4> cpu_add<5> cpu_data<0> cpu_data<1>
++ cpu_data<2> cpu_data<3> cpu_data<4> cpu_data<5> cpu_data<6> cpu_data<7> cpu_rd_wrn gnd gnd! mem_add<0>
++ mem_add<1> mem_add<2> mem_add<3> mem_add<4> mem_add<5> mem_data<0> mem_data<1> mem_data<2> mem_data<3> mem_data<4>
++ mem_data<5> mem_data<6> mem_data<7> mem_en reset start vdd vdd!
+** N=125 EP=38 FDC=10042
+X514 52 43 46 gnd! vdd! cpu_data<4> tx $T=446500 1069800 1 180 $X=443630 $Y=1069800
+X515 45 43 46 gnd! vdd! cpu_data<3> tx $T=443810 1065960 0 0 $X=443810 $Y=1065960
+X516 47 43 46 gnd! vdd! cpu_data<5> tx $T=443890 1060720 0 0 $X=443890 $Y=1060720
+X517 50 43 46 gnd! vdd! cpu_data<6> tx $T=449150 1069560 0 0 $X=449150 $Y=1069560
+X518 54 43 46 gnd! vdd! cpu_data<1> tx $T=449190 1060690 0 0 $X=449190 $Y=1060690
+X519 57 43 46 gnd! vdd! cpu_data<2> tx $T=454450 1060750 0 0 $X=454450 $Y=1060750
+X520 53 43 46 gnd! vdd! cpu_data<0> tx $T=454560 1065280 0 0 $X=454560 $Y=1065280
+X521 56 43 46 gnd! vdd! cpu_data<7> tx $T=454660 1069640 0 0 $X=454660 $Y=1069640
+X522 32 gnd! vdd! 30 inv $T=393430 239670 0 270 $X=393430 $Y=238290
+X523 33 gnd! vdd! 34 inv $T=394200 220920 1 0 $X=394200 $Y=218520
+X524 43 gnd! vdd! 46 inv $T=451590 1066610 1 270 $X=449190 $Y=1065230
+X525 26 27 21 vdd! gnd! 28 mux_2_1 $T=243660 175900 1 90 $X=244350 $Y=175900
+X526 23 27 79 vdd! gnd! 36 mux_2_1 $T=243920 193260 1 90 $X=244610 $Y=193260
+X527 33 27 vdd! gnd! 32 101 114 and_2 $T=392740 224030 1 90 $X=392870 $Y=224030
+X528 cpu_add<3> 18 cpu_add<4> clk cpu_add<2> cpu_add<0> cpu_add<1> reset cpu_add<5> gnd!
++ vdd! 70 23 26 25 37 24 add_reg $T=148295 37860 1 90 $X=167515 $Y=37860
+X529 vdd! 37 70 mem_en 24 gnd! 25 gnd mem_add<3> mem_add<2>
++ mem_add<4> mem_add<5> mem_add<1> mem_add<0> mem_addr_latch $T=751800 164610 1 270 $X=737250 $Y=150060
+X530 clk reset 97 gnd! vdd! 79 78 21 98 22 counter_4 $T=169650 232420 1 0 $X=169650 $Y=166040
+X531 reset 32 gnd! vdd! 31 nor_2 $T=392690 232390 1 90 $X=392710 $Y=232390
+X532 gnd! cpu_rd_wrn start 29 22 reset clk vdd! 18 mem_en
++ 27 43 86 33 busy 78 cache_fsm $T=321500 54980 0 0 $X=321490 $Y=58160
+X533 44 vdd! 37 49 25 48 gnd! 29 hit_miss $T=421780 238350 0 270 $X=428300 $Y=219090
+X534 25 34 41 27 37 30 reset 80 39 82
++ 85 35 70 40 38 vdd 31 24 28 36
++ gnd! vdd! 49 93 91 88 44 55 48 90
++ 89 92 3 cache_array $T=811560 246630 0 90 $X=78620 $Y=246630
+X535 62 mem_data<1> 84 mem_data<7> 83 81 27 mem_data<5> 63 61
++ mem_data<6> mem_data<4> 64 mem_data<3> mem_data<2> 42 mem_data<0> gnd! vdd! 39
++ 85 41 38 35 82 40 80 mux2_8 $T=386690 169750 1 90 $X=400830 $Y=169750
+X536 18 cpu_data<5> cpu_data<7> clk vdd! cpu_data<6> cpu_data<0> cpu_data<4> cpu_data<3> cpu_data<1>
++ reset cpu_data<2> gnd! 84 64 42 63 61 83 62
++ 81 data_reg $T=663630 198620 1 270 $X=509580 $Y=109420
+X537 89 91 3 55 88 86 90 92 gnd! 93
++ vdd! 45 47 56 50 52 53 57 54 cpu_data_latch $T=421100 1012410 1 90 $X=421100 $Y=1025020
+M0 31 reset gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=7.12406 scb=0.00403369 scc=3.56973e-05 $X=393490 $Y=233680 $dt=0
+M1 31 32 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=7.12406 scb=0.00403369 scc=3.56973e-05 $X=393490 $Y=234980 $dt=0
+M2 114 27 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=393590 $Y=225700 $dt=0
+M3 gnd! 27 114 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=4.10409 scb=0.000241229 scc=2.8103e-08 $X=393590 $Y=226110 $dt=0
+M4 gnd! 32 30 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=394150 $Y=239120 $dt=0
+M5 101 33 114 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=394470 $Y=225700 $dt=0
+M6 114 33 101 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=8.06989 scb=0.00568169 scc=7.92636e-05 $X=394470 $Y=226110 $dt=0
+M7 34 33 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=394660 $Y=219960 $dt=0
+M8 32 101 gnd! gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=394680 $Y=228960 $dt=0
+M9 cpu_data<4> 43 52 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=10.1405 scb=0.00889453 scc=0.000225392 $X=444830 $Y=1070600 $dt=0
+M10 cpu_data<3> 43 45 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=9.90901 scb=0.00884432 scc=0.000225386 $X=444980 $Y=1066760 $dt=0
+M11 cpu_data<5> 43 47 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=9.90901 scb=0.00884432 scc=0.000225386 $X=445060 $Y=1061520 $dt=0
+M12 52 43 cpu_data<4> gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=10.1405 scb=0.00889453 scc=0.000225392 $X=445240 $Y=1070600 $dt=0
+M13 45 43 cpu_data<3> gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=9.90901 scb=0.00884432 scc=0.000225386 $X=445390 $Y=1066760 $dt=0
+M14 47 43 cpu_data<5> gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=9.90901 scb=0.00884432 scc=0.000225386 $X=445470 $Y=1061520 $dt=0
+M15 cpu_data<6> 43 50 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=9.90901 scb=0.00884432 scc=0.000225386 $X=450320 $Y=1070360 $dt=0
+M16 cpu_data<1> 43 54 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=9.90901 scb=0.00884432 scc=0.000225386 $X=450360 $Y=1061490 $dt=0
+M17 gnd! 43 46 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.68e-14 PD=5.2e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=1.4e-07 sca=23.0907 scb=0.0233236 scc=0.00263032 $X=450630 $Y=1066060 $dt=0
+M18 50 43 cpu_data<6> gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=9.90901 scb=0.00884432 scc=0.000225386 $X=450730 $Y=1070360 $dt=0
+M19 54 43 cpu_data<1> gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=9.90901 scb=0.00884432 scc=0.000225386 $X=450770 $Y=1061490 $dt=0
+M20 cpu_data<2> 43 57 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=9.90901 scb=0.00884432 scc=0.000225386 $X=455620 $Y=1061550 $dt=0
+M21 cpu_data<0> 43 53 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=9.90901 scb=0.00884432 scc=0.000225386 $X=455730 $Y=1066080 $dt=0
+M22 cpu_data<7> 43 56 gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.92e-14 AS=1.68e-14 PD=5.6e-07 PS=5.2e-07 fw=1.2e-07 sa=1.4e-07 sb=3.45e-07 sca=9.90901 scb=0.00884432 scc=0.000225386 $X=455830 $Y=1070440 $dt=0
+M23 57 43 cpu_data<2> gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=9.90901 scb=0.00884432 scc=0.000225386 $X=456030 $Y=1061550 $dt=0
+M24 53 43 cpu_data<0> gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=9.90901 scb=0.00884432 scc=0.000225386 $X=456140 $Y=1066080 $dt=0
+M25 56 43 cpu_data<7> gnd! g45n1svt L=4.5e-08 W=1.2e-07 AD=1.68e-14 AS=1.92e-14 PD=5.2e-07 PS=5.6e-07 fw=1.2e-07 sa=3.45e-07 sb=1.4e-07 sca=9.90901 scb=0.00884432 scc=0.000225386 $X=456240 $Y=1070440 $dt=0
+.ends chip

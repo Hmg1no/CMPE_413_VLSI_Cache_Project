@@ -1,15 +1,15 @@
 # SVDB: Layout Netlist Names (lnn)
 # SVDB: Layout Primary or_2
-% M1_NWELL_CDNS_794193125200 2
-% M1_PO_CDNS_794193125202 1
-% pmos1v_CDNS_794193125200 8
+% M1_NWELL_CDNS_794954218720 2
+% M1_PO_CDNS_794954218722 1
+% pmos1v_CDNS_794954218720 8
 1 S_source_4
 2 D_drain_3
 3 S_source_2
 4 D_drain_1
 5 S_source_0
 8 B
-% nmos1v_CDNS_794193125201 3
+% nmos1v_CDNS_794954218721 3
 1 S_source_0
 2 D_drain_1
 % nor_2 5
@@ -18,7 +18,7 @@
 3 in2
 4 gnd!
 5 out1
-% pmos1v_CDNS_794193125202 6
+% pmos1v_CDNS_794954218722 6
 1 S_source_0
 2 D_drain_1
 4 S_source_2

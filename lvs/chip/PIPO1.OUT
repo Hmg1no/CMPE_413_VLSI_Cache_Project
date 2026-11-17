@@ -1,0 +1,310 @@
+Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.02s.
+*WARNING* LIB NCSU_Analog_Parts from File /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/cds.lib Line 10 redefines
+LIB NCSU_Analog_Parts from File /afs/umbc.edu/software/cadence/design_kits/ncsu-cdk-1.6.0.beta/cdssetup/cds.lib
+Insert UNDEFINE NCSU_Analog_Parts
+before DEFINE NCSU_Analog_Parts
+    in /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/cds.lib
+Or remove or comment out DEFINE NCSU_Analog_Parts
+    in /afs/umbc.edu/software/cadence/design_kits/ncsu-cdk-1.6.0.beta/cdssetup/cds.lib
+to suppress this warning message.
+*WARNING* LIB NCSU_Digital_Parts from File /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/cds.lib Line 11 redefines
+LIB NCSU_Digital_Parts from File /afs/umbc.edu/software/cadence/design_kits/ncsu-cdk-1.6.0.beta/cdssetup/cds.lib
+Insert UNDEFINE NCSU_Digital_Parts
+before DEFINE NCSU_Digital_Parts
+    in /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/cds.lib
+Or remove or comment out DEFINE NCSU_Digital_Parts
+    in /afs/umbc.edu/software/cadence/design_kits/ncsu-cdk-1.6.0.beta/cdssetup/cds.lib
+to suppress this warning message.
+*WARNING* LIB NCSU_TechLib_ami06 from File /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/cds.lib Line 12 redefines
+LIB NCSU_TechLib_ami06 from File /afs/umbc.edu/software/cadence/design_kits/ncsu-cdk-1.6.0.beta/cdssetup/cds.lib
+Insert UNDEFINE NCSU_TechLib_ami06
+before DEFINE NCSU_TechLib_ami06
+    in /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/cds.lib
+Or remove or comment out DEFINE NCSU_TechLib_ami06
+    in /afs/umbc.edu/software/cadence/design_kits/ncsu-cdk-1.6.0.beta/cdssetup/cds.lib
+to suppress this warning message.
+*WARNING* LIB NCSU_TechLib_ami16 from File /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/cds.lib Line 13 redefines
+LIB NCSU_TechLib_ami16 from File /afs/umbc.edu/software/cadence/design_kits/ncsu-cdk-1.6.0.beta/cdssetup/cds.lib
+Insert UNDEFINE NCSU_TechLib_ami16
+before DEFINE NCSU_TechLib_ami16
+    in /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/cds.lib
+Or remove or comment out DEFINE NCSU_TechLib_ami16
+    in /afs/umbc.edu/software/cadence/design_kits/ncsu-cdk-1.6.0.beta/cdssetup/cds.lib
+to suppress this warning message.
+*WARNING* LIB NCSU_TechLib_hp06 from File /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/cds.lib Line 14 redefines
+LIB NCSU_TechLib_hp06 from File /afs/umbc.edu/software/cadence/design_kits/ncsu-cdk-1.6.0.beta/cdssetup/cds.lib
+Insert UNDEFINE NCSU_TechLib_hp06
+before DEFINE NCSU_TechLib_hp06
+    in /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/cds.lib
+Or remove or comment out DEFINE NCSU_TechLib_hp06
+    in /afs/umbc.edu/software/cadence/design_kits/ncsu-cdk-1.6.0.beta/cdssetup/cds.lib
+to suppress this warning message.
+*WARNING* LIB NCSU_TechLib_tsmc02 from File /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/cds.lib Line 15 redefines
+LIB NCSU_TechLib_tsmc02 from File /afs/umbc.edu/software/cadence/design_kits/ncsu-cdk-1.6.0.beta/cdssetup/cds.lib
+Insert UNDEFINE NCSU_TechLib_tsmc02
+before DEFINE NCSU_TechLib_tsmc02
+    in /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/cds.lib
+Or remove or comment out DEFINE NCSU_TechLib_tsmc02
+    in /afs/umbc.edu/software/cadence/design_kits/ncsu-cdk-1.6.0.beta/cdssetup/cds.lib
+to suppress this warning message.
+*WARNING* LIB NCSU_TechLib_tsmc02d from File /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/cds.lib Line 16 redefines
+LIB NCSU_TechLib_tsmc02d from File /afs/umbc.edu/software/cadence/design_kits/ncsu-cdk-1.6.0.beta/cdssetup/cds.lib
+Insert UNDEFINE NCSU_TechLib_tsmc02d
+before DEFINE NCSU_TechLib_tsmc02d
+    in /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/cds.lib
+Or remove or comment out DEFINE NCSU_TechLib_tsmc02d
+    in /afs/umbc.edu/software/cadence/design_kits/ncsu-cdk-1.6.0.beta/cdssetup/cds.lib
+to suppress this warning message.
+*WARNING* LIB NCSU_TechLib_tsmc03 from File /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/cds.lib Line 17 redefines
+LIB NCSU_TechLib_tsmc03 from File /afs/umbc.edu/software/cadence/design_kits/ncsu-cdk-1.6.0.beta/cdssetup/cds.lib
+Insert UNDEFINE NCSU_TechLib_tsmc03
+before DEFINE NCSU_TechLib_tsmc03
+    in /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/cds.lib
+Or remove or comment out DEFINE NCSU_TechLib_tsmc03
+    in /afs/umbc.edu/software/cadence/design_kits/ncsu-cdk-1.6.0.beta/cdssetup/cds.lib
+to suppress this warning message.
+*WARNING* LIB NCSU_TechLib_tsmc03d from File /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/cds.lib Line 18 redefines
+LIB NCSU_TechLib_tsmc03d from File /afs/umbc.edu/software/cadence/design_kits/ncsu-cdk-1.6.0.beta/cdssetup/cds.lib
+Insert UNDEFINE NCSU_TechLib_tsmc03d
+before DEFINE NCSU_TechLib_tsmc03d
+    in /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/cds.lib
+Or remove or comment out DEFINE NCSU_TechLib_tsmc03d
+    in /afs/umbc.edu/software/cadence/design_kits/ncsu-cdk-1.6.0.beta/cdssetup/cds.lib
+to suppress this warning message.
+********************************************************************************
+Product   : Virtuoso(R) XStream Out
+Program   : @(#)$CDS: strmout version IC23.1-64b 06/21/2023 09:20 (cpgbld16) $
+          : sub-version  IC23.1-64b.43 
+Started at: 17-Nov-2026  18:29:00
+User Name : hazaelm1
+Host Name : ite375pc19.cs.umbc.edu
+Directory : /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache
+CADENCE Design Systems, Inc.
+********************************************************************************
+Info: Cellview Rev Num:99,  Tech Rev Num:59
+
+WARNING (XSTRM-20): Output Stream file '/afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/chip/chip.gds.gz' already exists. It will be overwritten.
+*WARNING* LIB NCSU_TechLib_tsmc04_4M2P from File /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/cds.lib Line 19 redefines
+LIB NCSU_TechLib_tsmc04_4M2P from File /afs/umbc.edu/software/cadence/design_kits/ncsu-cdk-1.6.0.beta/cdssetup/cds.lib
+Insert UNDEFINE NCSU_TechLib_tsmc04_4M2P
+before DEFINE NCSU_TechLib_tsmc04_4M2P
+    in /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/cds.lib
+Or remove or comment out DEFINE NCSU_TechLib_tsmc04_4M2P
+    in /afs/umbc.edu/software/cadence/design_kits/ncsu-cdk-1.6.0.beta/cdssetup/cds.lib
+to suppress this warning message.
+Loading gpdk045/libInit.il ...
+	Loading gpdk045/loadCxt.ile ... done!
+	Loading context 'gpdk045' from library 'gpdk045' ... done!
+	Loading context 'pdkUtils' from library 'gpdk045' ... done!
+	Loading gpdk045/gpdk045_customFilter.il ... done!
+	Loading gpdk045/libInitCustomExit.il ... 
+	Loading Environment Settings ...
+	Loading gpdk045/gpdk045_PDKRegistrations.il ... done!
+
+  *************************************************************           
+  *              Cadence Design Systems, Inc.                 *           
+  *                                                           *           
+  *                    Generic 45nm PDK                       *           
+  *                        (gpdk045)                          *           
+  *                                                           *           
+  *************************************************************           
+	
+
+	VERSION: 6.0 (09-September-2019)
+
+done!
+Loaded gpdk045/libInit.il successfully!
+INFO (XSTRM-217): Reading the layer map file, /umbc/software/design_kits/gpdk045_v_6_0/gpdk045/gpdk045.layermap
+WARNING (XSTRM-333): The '-enableColoring' option will be ignored during XStream Out. This is because there is no color entry in the layer map and the object map file.
+INFO (XSTRM-427): Based on current hardware configuration, running XStream Out translation in multi-threaded mode with 4 threads.
+INFO (XSTRM-280): The output file will be a compressed file because the file name has extension .gz
+INFO (XSTRM-162): You have not used the '-viaMap' option. If the OpenAccess design has native oaVia instances, use the '-viaMap' option for preserving oaVia instances in a XStream Out - XStream In round trip. Using the '-viaMap' option improves performance and VM usage of applications using the Streamed-In design.
+
+Summary of Options :
+library                                 cmpe_413_cache_project
+strmFile                                /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/chip/chip.gds.gz
+topCell                                 chip
+view                                    layout
+runDir                                  /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/chip
+logFile                                 /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/chip/PIPO1.LOG
+techLib                                 gpdk045
+hierDepth                               32
+maxVertices                             2048
+layerMap                                /umbc/software/design_kits/gpdk045_v_6_0/gpdk045/gpdk045.layermap
+userSkillFile                           /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/chip/strmout.il
+labelDepth                              32
+case                                    Preserve
+convertDot                              node
+convertPin                              geometryAndText
+
+INFO (XSTRM-180): You have not used the '-objectMap' option. The design has instance(s) of at least one of following OpenAccess objects: oaBlockage, oaBoundary, oaRow, and oaMarker. Any information about these objects will not be translated into the generated stream file. Use the '-objectMap' option to translate/preserve these objects using XStream.
+INFO (XSTRM-223): 1. Translating stdVia gpdk045/M1_NWELL/layout as STRUCTURE M1_NWELL_CDNS_794958140370.
+INFO (XSTRM-223): 2. Translating stdVia gpdk045/M1_PSUB/layout as STRUCTURE M1_PSUB_CDNS_794958140371.
+INFO (XSTRM-223): 3. Translating stdVia gpdk045/M2_M1/layout as STRUCTURE M2_M1_CDNS_794958140372.
+INFO (XSTRM-223): 4. Translating stdVia gpdk045/M2_M1/layout as STRUCTURE M2_M1_CDNS_794958140373.
+INFO (XSTRM-223): 5. Translating stdVia gpdk045/M2_M1/layout as STRUCTURE M2_M1_CDNS_794958140374.
+INFO (XSTRM-223): 6. Translating stdVia gpdk045/M2_M1/layout as STRUCTURE M2_M1_CDNS_794958140375.
+INFO (XSTRM-223): 7. Translating stdVia gpdk045/M3_M2/layout as STRUCTURE M3_M2_CDNS_794958140376.
+INFO (XSTRM-223): 8. Translating stdVia gpdk045/M3_M2/layout as STRUCTURE M3_M2_CDNS_794958140377.
+INFO (XSTRM-223): 9. Translating stdVia gpdk045/M2_M1/layout as STRUCTURE M2_M1_CDNS_794958140378.
+INFO (XSTRM-223): 10. Translating stdVia gpdk045/M3_M2/layout as STRUCTURE M3_M2_CDNS_794958140379.
+INFO (XSTRM-223): 11. Translating stdVia gpdk045/M4_M3/layout as STRUCTURE M4_M3_CDNS_7949581403710.
+INFO (XSTRM-223): 12. Translating stdVia gpdk045/M2_M1/layout as STRUCTURE M2_M1_CDNS_7949581403711.
+INFO (XSTRM-223): 13. Translating stdVia gpdk045/M4_M3/layout as STRUCTURE M4_M3_CDNS_7949581403712.
+INFO (XSTRM-223): 14. Translating stdVia gpdk045/M5_M4/layout as STRUCTURE M5_M4_CDNS_7949581403713.
+INFO (XSTRM-223): 15. Translating stdVia gpdk045/M6_M5/layout as STRUCTURE M6_M5_CDNS_7949581403714.
+INFO (XSTRM-223): 16. Translating stdVia gpdk045/M6_M5/layout as STRUCTURE M6_M5_CDNS_7949581403715.
+INFO (XSTRM-223): 17. Translating stdVia gpdk045/M5_M4/layout as STRUCTURE M5_M4_CDNS_7949581403716.
+INFO (XSTRM-223): 18. Translating stdVia gpdk045/M2_M1/layout as STRUCTURE M2_M1_CDNS_7949581403717.
+INFO (XSTRM-223): 19. Translating stdVia gpdk045/M2_M1/layout as STRUCTURE M2_M1_CDNS_7949581403718.
+INFO (XSTRM-223): 20. Translating stdVia gpdk045/M2_M1/layout as STRUCTURE M2_M1_CDNS_7949581403719.
+INFO (XSTRM-223): 21. Translating stdVia gpdk045/M3_M2/layout as STRUCTURE M3_M2_CDNS_7949581403720.
+INFO (XSTRM-223): 22. Translating stdVia gpdk045/M3_M2/layout as STRUCTURE M3_M2_CDNS_7949581403721.
+INFO (XSTRM-223): 23. Translating stdVia gpdk045/M2_M1/layout as STRUCTURE M2_M1_CDNS_7949581403722.
+INFO (XSTRM-223): 24. Translating stdVia gpdk045/M3_M2/layout as STRUCTURE M3_M2_CDNS_7949581403723.
+INFO (XSTRM-223): 25. Translating stdVia gpdk045/M3_M2/layout as STRUCTURE M3_M2_CDNS_7949581403724.
+INFO (XSTRM-223): 26. Translating stdVia gpdk045/M5_M4/layout as STRUCTURE M5_M4_CDNS_7949581403725.
+INFO (XSTRM-223): 27. Translating stdVia gpdk045/M4_M3/layout as STRUCTURE M4_M3_CDNS_7949581403726.
+INFO (XSTRM-223): 28. Translating stdVia gpdk045/M3_M2/layout as STRUCTURE M3_M2_CDNS_7949581403727.
+INFO (XSTRM-223): 29. Translating stdVia gpdk045/M5_M4/layout as STRUCTURE M5_M4_CDNS_7949581403728.
+INFO (XSTRM-223): 30. Translating stdVia gpdk045/M4_M3/layout as STRUCTURE M4_M3_CDNS_7949581403729.
+INFO (XSTRM-223): 31. Translating stdVia gpdk045/M3_M2/layout as STRUCTURE M3_M2_CDNS_7949581403730.
+INFO (XSTRM-223): 32. Translating stdVia gpdk045/M2_M1/layout as STRUCTURE M2_M1_CDNS_7949581403731.
+INFO (XSTRM-223): 33. Translating stdVia gpdk045/M3_M2/layout as STRUCTURE M3_M2_CDNS_7949581403732.
+INFO (XSTRM-223): 34. Translating stdVia gpdk045/M2_M1/layout as STRUCTURE M2_M1_CDNS_7949581403733.
+INFO (XSTRM-223): 35. Translating stdVia gpdk045/M1_PSUB/layout as STRUCTURE M1_PSUB_CDNS_7949581403734.
+INFO (XSTRM-223): 36. Translating stdVia gpdk045/M1_PO/layout as STRUCTURE M1_PO_CDNS_7949581403735.
+INFO (XSTRM-223): 37. Translating stdVia gpdk045/M1_NWELL/layout as STRUCTURE M1_NWELL_CDNS_7949581403736.
+INFO (XSTRM-223): 38. Translating cellview gpdk045/pmos1v/layout as STRUCTURE pmos1v_CDNS_794958140370.
+INFO (XSTRM-223): 39. Translating cellview gpdk045/nmos1v/layout as STRUCTURE nmos1v_CDNS_794958140371.
+INFO (XSTRM-223): 40. Translating cellview cmpe_413_cache_project/tx/layout as STRUCTURE tx.
+INFO (XSTRM-317): The 'cmpe_413_cache_project/tx/layout' has a pathSeg with diagonal orientation, or end style as custom or chamfer at (245, 1315). This pathSeg will be translated as a boundary record in the GDS file during XStream Out.
+INFO (XSTRM-317): The 'cmpe_413_cache_project/tx/layout' has a pathSeg with diagonal orientation, or end style as custom or chamfer at (245, 1315). This pathSeg will be translated as a boundary record in the GDS file during XStream Out.
+INFO (XSTRM-317): The 'cmpe_413_cache_project/tx/layout' has a pathSeg with diagonal orientation, or end style as custom or chamfer at (435, 1685). This pathSeg will be translated as a boundary record in the GDS file during XStream Out.
+INFO (XSTRM-317): The 'cmpe_413_cache_project/tx/layout' has a pathSeg with diagonal orientation, or end style as custom or chamfer at (435, 1625). This pathSeg will be translated as a boundary record in the GDS file during XStream Out.
+INFO (XSTRM-223): 41. Translating stdVia gpdk045/M1_PO/layout as STRUCTURE M1_PO_CDNS_7949581403737.
+INFO (XSTRM-223): 42. Translating stdVia gpdk045/M1_PSUB/layout as STRUCTURE M1_PSUB_CDNS_7949581403738.
+INFO (XSTRM-223): 43. Translating stdVia gpdk045/M1_NWELL/layout as STRUCTURE M1_NWELL_CDNS_7949581403739.
+INFO (XSTRM-223): 44. Translating cellview gpdk045/nmos1v/layout as STRUCTURE nmos1v_CDNS_794958140372.
+INFO (XSTRM-223): 45. Translating cellview gpdk045/pmos1v/layout as STRUCTURE pmos1v_CDNS_794958140373.
+INFO (XSTRM-223): 46. Translating cellview cmpe_413_cache_project/inv/layout as STRUCTURE inv.
+INFO (XSTRM-317): The 'cmpe_413_cache_project/inv/layout' has a pathSeg with diagonal orientation, or end style as custom or chamfer at (505, 1310). This pathSeg will be translated as a boundary record in the GDS file during XStream Out.
+INFO (XSTRM-223): 47. Translating stdVia gpdk045/M2_M1/layout as STRUCTURE M2_M1_CDNS_7949581403740.
+INFO (XSTRM-223): 48. Translating cellview cmpe_413_cache_project/mux_2_1/layout as STRUCTURE mux_2_1.
+INFO (XSTRM-223): 49. Translating stdVia gpdk045/M1_PSUB/layout as STRUCTURE M1_PSUB_CDNS_7949581403741.
+INFO (XSTRM-223): 50. Translating cellview cmpe_413_cache_project/nand_2/layout as STRUCTURE nand_2.
+INFO (XSTRM-317): The 'cmpe_413_cache_project/nand_2/layout' has a pathSeg with diagonal orientation, or end style as custom or chamfer at (3050, 3430). This pathSeg will be translated as a boundary record in the GDS file during XStream Out.
+INFO (XSTRM-317): The 'cmpe_413_cache_project/nand_2/layout' has a pathSeg with diagonal orientation, or end style as custom or chamfer at (1470, 2970). This pathSeg will be translated as a boundary record in the GDS file during XStream Out.
+INFO (XSTRM-317): The 'cmpe_413_cache_project/nand_2/layout' has a pathSeg with diagonal orientation, or end style as custom or chamfer at (1870, 3430). This pathSeg will be translated as a boundary record in the GDS file during XStream Out.
+INFO (XSTRM-223): 51. Translating cellview cmpe_413_cache_project/and_2/layout as STRUCTURE and_2.
+INFO (XSTRM-223): 52. Translating stdVia gpdk045/M1_NWELL/layout as STRUCTURE M1_NWELL_CDNS_7949581403742.
+INFO (XSTRM-223): 53. Translating stdVia gpdk045/M1_PSUB/layout as STRUCTURE M1_PSUB_CDNS_7949581403743.
+INFO (XSTRM-223): 54. Translating stdVia gpdk045/M3_M2/layout as STRUCTURE M3_M2_CDNS_7949581403744.
+INFO (XSTRM-223): 55. Translating stdVia gpdk045/M3_M2/layout as STRUCTURE M3_M2_CDNS_7949581403745.
+INFO (XSTRM-223): 56. Translating stdVia gpdk045/M2_M1/layout as STRUCTURE M2_M1_CDNS_7949581403746.
+INFO (XSTRM-223): 57. Translating stdVia gpdk045/M2_M1/layout as STRUCTURE M2_M1_CDNS_7949581403747.
+INFO (XSTRM-223): 58. Translating cellview cmpe_413_cache_project/dff/layout as STRUCTURE dff.
+INFO (XSTRM-223): 59. Translating cellview cmpe_413_cache_project/reg/layout as STRUCTURE reg.
+INFO (XSTRM-223): 60. Translating cellview cmpe_413_cache_project/add_reg/layout as STRUCTURE add_reg.
+INFO (XSTRM-223): 61. Translating stdVia gpdk045/M2_M1/layout as STRUCTURE M2_M1_CDNS_7949581403748.
+INFO (XSTRM-223): 62. Translating cellview cmpe_413_cache_project/mem_addr_latch/layout as STRUCTURE mem_addr_latch.
+INFO (XSTRM-223): 63. Translating stdVia gpdk045/M2_M1/layout as STRUCTURE M2_M1_CDNS_7949581403749.
+INFO (XSTRM-223): 64. Translating cellview cmpe_413_cache_project/and_3/layout as STRUCTURE and_3.
+INFO (XSTRM-317): The 'cmpe_413_cache_project/and_3/layout' has a pathSeg with diagonal orientation, or end style as custom or chamfer at (5190, 3710). This pathSeg will be translated as a boundary record in the GDS file during XStream Out.
+INFO (XSTRM-223): 65. Translating stdVia gpdk045/M1_PO/layout as STRUCTURE M1_PO_CDNS_7949581403750.
+INFO (XSTRM-223): 66. Translating cellview cmpe_413_cache_project/xnor_2/layout as STRUCTURE xnor_2.
+INFO (XSTRM-223): 67. Translating cellview cmpe_413_cache_project/xor_2/layout as STRUCTURE xor_2.
+INFO (XSTRM-223): 68. Translating cellview cmpe_413_cache_project/counter_4/layout as STRUCTURE counter_4.
+INFO (XSTRM-223): 69. Translating stdVia gpdk045/M1_PSUB/layout as STRUCTURE M1_PSUB_CDNS_7949581403751.
+INFO (XSTRM-223): 70. Translating stdVia gpdk045/M2_M1/layout as STRUCTURE M2_M1_CDNS_7949581403752.
+INFO (XSTRM-223): 71. Translating stdVia gpdk045/M2_M1/layout as STRUCTURE M2_M1_CDNS_7949581403753.
+INFO (XSTRM-223): 72. Translating stdVia gpdk045/M3_M2/layout as STRUCTURE M3_M2_CDNS_7949581403754.
+INFO (XSTRM-223): 73. Translating stdVia gpdk045/M2_M1/layout as STRUCTURE M2_M1_CDNS_7949581403755.
+INFO (XSTRM-223): 74. Translating stdVia gpdk045/M4_M3/layout as STRUCTURE M4_M3_CDNS_7949581403756.
+INFO (XSTRM-223): 75. Translating stdVia gpdk045/M1_NWELL/layout as STRUCTURE M1_NWELL_CDNS_7949581403757.
+INFO (XSTRM-223): 76. Translating stdVia gpdk045/M4_M3/layout as STRUCTURE M4_M3_CDNS_7949581403758.
+INFO (XSTRM-223): 77. Translating stdVia gpdk045/M2_M1/layout as STRUCTURE M2_M1_CDNS_7949581403759.
+INFO (XSTRM-223): 78. Translating stdVia gpdk045/M4_M3/layout as STRUCTURE M4_M3_CDNS_7949581403760.
+INFO (XSTRM-223): 79. Translating stdVia gpdk045/M2_M1/layout as STRUCTURE M2_M1_CDNS_7949581403761.
+INFO (XSTRM-223): 80. Translating stdVia gpdk045/M4_M3/layout as STRUCTURE M4_M3_CDNS_7949581403762.
+INFO (XSTRM-223): 81. Translating stdVia gpdk045/M3_M2/layout as STRUCTURE M3_M2_CDNS_7949581403763.
+INFO (XSTRM-223): 82. Translating stdVia gpdk045/M2_M1/layout as STRUCTURE M2_M1_CDNS_7949581403764.
+INFO (XSTRM-223): 83. Translating stdVia gpdk045/M1_NWELL/layout as STRUCTURE M1_NWELL_CDNS_7949581403765.
+INFO (XSTRM-223): 84. Translating cellview gpdk045/pmos1v/layout as STRUCTURE pmos1v_CDNS_794958140374.
+INFO (XSTRM-223): 85. Translating cellview cmpe_413_cache_project/nor_2/layout as STRUCTURE nor_2.
+INFO (XSTRM-317): The 'cmpe_413_cache_project/nor_2/layout' has a pathSeg with diagonal orientation, or end style as custom or chamfer at (2705, 2695). This pathSeg will be translated as a boundary record in the GDS file during XStream Out.
+INFO (XSTRM-317): The 'cmpe_413_cache_project/nor_2/layout' has a pathSeg with diagonal orientation, or end style as custom or chamfer at (2295, 2695). This pathSeg will be translated as a boundary record in the GDS file during XStream Out.
+INFO (XSTRM-223): 86. Translating cellview cmpe_413_cache_project/or_2/layout as STRUCTURE or_2.
+INFO (XSTRM-223): 87. Translating cellview cmpe_413_cache_project/or_3/layout as STRUCTURE or_3.
+INFO (XSTRM-223): 88. Translating cellview cmpe_413_cache_project/cache_fsm/layout as STRUCTURE cache_fsm.
+INFO (XSTRM-317): The 'cmpe_413_cache_project/cache_fsm/layout' has a pathSeg with diagonal orientation, or end style as custom or chamfer at (67580, 4210). This pathSeg will be translated as a boundary record in the GDS file during XStream Out.
+INFO (XSTRM-317): The 'cmpe_413_cache_project/cache_fsm/layout' has a pathSeg with diagonal orientation, or end style as custom or chamfer at (110830, 4180). This pathSeg will be translated as a boundary record in the GDS file during XStream Out.
+INFO (XSTRM-317): The 'cmpe_413_cache_project/cache_fsm/layout' has a pathSeg with diagonal orientation, or end style as custom or chamfer at (60540, 4210). This pathSeg will be translated as a boundary record in the GDS file during XStream Out.
+INFO (XSTRM-223): 89. Translating stdVia gpdk045/M2_M1/layout as STRUCTURE M2_M1_CDNS_7949581403766.
+INFO (XSTRM-223): 90. Translating cellview cmpe_413_cache_project/hit_miss/layout as STRUCTURE hit_miss.
+INFO (XSTRM-223): 91. Translating stdVia gpdk045/M3_M2/layout as STRUCTURE M3_M2_CDNS_7949581403767.
+INFO (XSTRM-223): 92. Translating stdVia gpdk045/M2_M1/layout as STRUCTURE M2_M1_CDNS_7949581403768.
+INFO (XSTRM-223): 93. Translating stdVia gpdk045/M1_PSUB/layout as STRUCTURE M1_PSUB_CDNS_7949581403769.
+INFO (XSTRM-223): 94. Translating stdVia gpdk045/M6_M5/layout as STRUCTURE M6_M5_CDNS_7949581403770.
+INFO (XSTRM-223): 95. Translating stdVia gpdk045/M5_M4/layout as STRUCTURE M5_M4_CDNS_7949581403771.
+INFO (XSTRM-223): 96. Translating stdVia gpdk045/M2_M1/layout as STRUCTURE M2_M1_CDNS_7949581403772.
+INFO (XSTRM-223): 97. Translating stdVia gpdk045/M4_M3/layout as STRUCTURE M4_M3_CDNS_7949581403773.
+INFO (XSTRM-223): 98. Translating stdVia gpdk045/M3_M2/layout as STRUCTURE M3_M2_CDNS_7949581403774.
+INFO (XSTRM-223): 99. Translating stdVia gpdk045/M3_M2/layout as STRUCTURE M3_M2_CDNS_7949581403775.
+INFO (XSTRM-223): 100. Translating stdVia gpdk045/M6_M5/layout as STRUCTURE M6_M5_CDNS_7949581403776.
+INFO (XSTRM-223): 101. Translating stdVia gpdk045/M5_M4/layout as STRUCTURE M5_M4_CDNS_7949581403777.
+INFO (XSTRM-223): 102. Translating stdVia gpdk045/M4_M3/layout as STRUCTURE M4_M3_CDNS_7949581403778.
+INFO (XSTRM-223): 103. Translating stdVia gpdk045/M2_M1/layout as STRUCTURE M2_M1_CDNS_7949581403779.
+INFO (XSTRM-223): 104. Translating stdVia gpdk045/M2_M1/layout as STRUCTURE M2_M1_CDNS_7949581403780.
+INFO (XSTRM-223): 105. Translating stdVia gpdk045/M2_M1/layout as STRUCTURE M2_M1_CDNS_7949581403781.
+INFO (XSTRM-223): 106. Translating stdVia gpdk045/M3_M2/layout as STRUCTURE M3_M2_CDNS_7949581403782.
+INFO (XSTRM-223): 107. Translating stdVia gpdk045/M2_M1/layout as STRUCTURE M2_M1_CDNS_7949581403783.
+INFO (XSTRM-223): 108. Translating stdVia gpdk045/M3_M2/layout as STRUCTURE M3_M2_CDNS_7949581403784.
+INFO (XSTRM-223): 109. Translating stdVia gpdk045/M1_PSUB/layout as STRUCTURE M1_PSUB_CDNS_7949581403785.
+INFO (XSTRM-223): 110. Translating stdVia gpdk045/M1_NWELL/layout as STRUCTURE M1_NWELL_CDNS_7949581403786.
+INFO (XSTRM-223): 111. Translating cellview cmpe_413_cache_project/dlatch/layout as STRUCTURE dlatch.
+INFO (XSTRM-223): 112. Translating cellview cmpe_413_cache_project/cache_cell/layout as STRUCTURE cache_cell.
+INFO (XSTRM-223): 113. Translating cellview cmpe_413_cache_project/cache_tag/layout as STRUCTURE cache_tag.
+INFO (XSTRM-223): 114. Translating stdVia gpdk045/M1_PSUB/layout as STRUCTURE M1_PSUB_CDNS_7949581403787.
+INFO (XSTRM-223): 115. Translating stdVia gpdk045/M1_NWELL/layout as STRUCTURE M1_NWELL_CDNS_7949581403788.
+INFO (XSTRM-223): 116. Translating cellview cmpe_413_cache_project/cache_byte/layout as STRUCTURE cache_byte.
+INFO (XSTRM-223): 117. Translating cellview cmpe_413_cache_project/cache_block/layout as STRUCTURE cache_block.
+INFO (XSTRM-223): 118. Translating cellview cmpe_413_cache_project/decoder_2_4/layout as STRUCTURE decoder_2_4.
+INFO (XSTRM-223): 119. Translating cellview cmpe_413_cache_project/cache_array/layout as STRUCTURE cache_array.
+INFO (XSTRM-223): 120. Translating cellview cmpe_413_cache_project/mux2_8/layout as STRUCTURE mux2_8.
+INFO (XSTRM-223): 121. Translating stdVia gpdk045/M1_PSUB/layout as STRUCTURE M1_PSUB_CDNS_7949581403789.
+INFO (XSTRM-223): 122. Translating stdVia gpdk045/M1_NWELL/layout as STRUCTURE M1_NWELL_CDNS_7949581403790.
+INFO (XSTRM-223): 123. Translating stdVia gpdk045/M2_M1/layout as STRUCTURE M2_M1_CDNS_7949581403791.
+INFO (XSTRM-223): 124. Translating cellview cmpe_413_cache_project/data_reg/layout as STRUCTURE data_reg.
+INFO (XSTRM-223): 125. Translating stdVia gpdk045/M3_M2/layout as STRUCTURE M3_M2_CDNS_7949581403792.
+INFO (XSTRM-223): 126. Translating cellview cmpe_413_cache_project/cpu_data_latch/layout as STRUCTURE cpu_data_latch.
+INFO (XSTRM-223): 127. Translating cellview cmpe_413_cache_project/chip/layout as STRUCTURE chip.
+
+Summary of Objects Translated:
+	Scalar Instances:                       222
+	Array Instances:                        0
+	Polygons:                               0
+	Paths:                                  0
+	Rectangles:                             2310
+	Lines:                                  0
+	Arcs:                                   0
+	Donuts:                                 0
+	Dots:                                   0
+	Ellipses:                               0
+	Boundaries:                             0
+	Area Blockages:                         0
+	Layer Blockages:                        0
+	Area Halos:                             0
+	Markers:                                0
+	Rows:                                   0
+	Stitch:                                 0
+	Standard Vias                           2661
+	Custom Vias:                            0
+	CdsGen Vias:                            0
+	Pathsegs:                               6108
+	Text:                                   0
+	TextDisplay:                            0
+	Cells:                                  127
+
+Elapsed Time: 0.4s   User Time: 0.1s   CPU Time: 0.0s   Peak VM: 41812KB
+INFO (XSTRM-234): Translation completed. '0' error(s) and '2' warning(s) found.

@@ -2,14 +2,15 @@
 Product   : Virtuoso(R) XStream Out
 Program   : @(#)$CDS: strmout version IC23.1-64b 06/21/2023 09:20 (cpgbld16) $
           : sub-version  IC23.1-64b.43 
-Started at: 09-Nov-2026  21:43:11
-User Name : caryg1
-Host Name : ite375pc25.cs.umbc.edu
-Directory : /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup
+Started at: 17-Nov-2026  17:06:14
+User Name : hazaelm1
+Host Name : ite375pc19.cs.umbc.edu
+Directory : /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache
 CADENCE Design Systems, Inc.
 ********************************************************************************
 Info: Cellview Rev Num:99,  Tech Rev Num:59
 
+WARNING (XSTRM-20): Output Stream file '/afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/drc/mux_2_1/mux_2_1.gds.gz' already exists. It will be overwritten.
 INFO (XSTRM-217): Reading the layer map file, /umbc/software/design_kits/gpdk045_v_6_0/gpdk045/gpdk045.layermap
 WARNING (XSTRM-333): The '-enableColoring' option will be ignored during XStream Out. This is because there is no color entry in the layer map and the object map file.
 INFO (XSTRM-427): Based on current hardware configuration, running XStream Out translation in multi-threaded mode with 4 threads.
@@ -18,37 +19,37 @@ INFO (XSTRM-162): You have not used the '-viaMap' option. If the OpenAccess desi
 
 Summary of Options :
 library                                 cmpe_413_cache_project
-strmFile                                /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cache/drc/mux_2_1/mux_2_1.gds.gz
+strmFile                                /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/drc/mux_2_1/mux_2_1.gds.gz
 topCell                                 mux_2_1
 view                                    layout
-runDir                                  /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cache/drc/mux_2_1
-logFile                                 /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cache/drc/mux_2_1/PIPO1.LOG
+runDir                                  /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/drc/mux_2_1
+logFile                                 /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/drc/mux_2_1/PIPO1.LOG
 techLib                                 gpdk045
 hierDepth                               32
 maxVertices                             2048
 layerMap                                /umbc/software/design_kits/gpdk045_v_6_0/gpdk045/gpdk045.layermap
-userSkillFile                           /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cache/drc/mux_2_1/strmout.il
+userSkillFile                           /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/drc/mux_2_1/strmout.il
 labelDepth                              32
 case                                    Preserve
 convertDot                              node
 
 INFO (XSTRM-180): You have not used the '-objectMap' option. The design has instance(s) of at least one of following OpenAccess objects: oaBlockage, oaBoundary, oaRow, and oaMarker. Any information about these objects will not be translated into the generated stream file. Use the '-objectMap' option to translate/preserve these objects using XStream.
-INFO (XSTRM-223): 1. Translating stdVia gpdk045/M2_M1/layout as STRUCTURE M2_M1_CDNS_794278591560.
-INFO (XSTRM-223): 2. Translating stdVia gpdk045/M2_M1/layout as STRUCTURE M2_M1_CDNS_794278591561.
-INFO (XSTRM-223): 3. Translating stdVia gpdk045/M2_M1/layout as STRUCTURE M2_M1_CDNS_794278591562.
-INFO (XSTRM-223): 4. Translating stdVia gpdk045/M2_M1/layout as STRUCTURE M2_M1_CDNS_794278591563.
-INFO (XSTRM-223): 5. Translating stdVia gpdk045/M1_PO/layout as STRUCTURE M1_PO_CDNS_794278591564.
-INFO (XSTRM-223): 6. Translating stdVia gpdk045/M1_PSUB/layout as STRUCTURE M1_PSUB_CDNS_794278591565.
-INFO (XSTRM-223): 7. Translating stdVia gpdk045/M1_NWELL/layout as STRUCTURE M1_NWELL_CDNS_794278591566.
-INFO (XSTRM-223): 8. Translating cellview gpdk045/nmos1v/layout as STRUCTURE nmos1v_CDNS_794278591560.
-INFO (XSTRM-223): 9. Translating cellview gpdk045/pmos1v/layout as STRUCTURE pmos1v_CDNS_794278591561.
+INFO (XSTRM-223): 1. Translating stdVia gpdk045/M2_M1/layout as STRUCTURE M2_M1_CDNS_794953174220.
+INFO (XSTRM-223): 2. Translating stdVia gpdk045/M2_M1/layout as STRUCTURE M2_M1_CDNS_794953174221.
+INFO (XSTRM-223): 3. Translating stdVia gpdk045/M2_M1/layout as STRUCTURE M2_M1_CDNS_794953174222.
+INFO (XSTRM-223): 4. Translating stdVia gpdk045/M2_M1/layout as STRUCTURE M2_M1_CDNS_794953174223.
+INFO (XSTRM-223): 5. Translating stdVia gpdk045/M1_PO/layout as STRUCTURE M1_PO_CDNS_794953174224.
+INFO (XSTRM-223): 6. Translating stdVia gpdk045/M1_PSUB/layout as STRUCTURE M1_PSUB_CDNS_794953174225.
+INFO (XSTRM-223): 7. Translating stdVia gpdk045/M1_NWELL/layout as STRUCTURE M1_NWELL_CDNS_794953174226.
+INFO (XSTRM-223): 8. Translating cellview gpdk045/nmos1v/layout as STRUCTURE nmos1v_CDNS_794953174220.
+INFO (XSTRM-223): 9. Translating cellview gpdk045/pmos1v/layout as STRUCTURE pmos1v_CDNS_794953174221.
 INFO (XSTRM-223): 10. Translating cellview cmpe_413_cache_project/inv/layout as STRUCTURE inv.
 INFO (XSTRM-317): The 'cmpe_413_cache_project/inv/layout' has a pathSeg with diagonal orientation, or end style as custom or chamfer at (505, 1310). This pathSeg will be translated as a boundary record in the GDS file during XStream Out.
-INFO (XSTRM-223): 11. Translating stdVia gpdk045/M1_PSUB/layout as STRUCTURE M1_PSUB_CDNS_794278591567.
-INFO (XSTRM-223): 12. Translating stdVia gpdk045/M1_PO/layout as STRUCTURE M1_PO_CDNS_794278591568.
-INFO (XSTRM-223): 13. Translating stdVia gpdk045/M1_NWELL/layout as STRUCTURE M1_NWELL_CDNS_794278591569.
-INFO (XSTRM-223): 14. Translating cellview gpdk045/pmos1v/layout as STRUCTURE pmos1v_CDNS_794278591562.
-INFO (XSTRM-223): 15. Translating cellview gpdk045/nmos1v/layout as STRUCTURE nmos1v_CDNS_794278591563.
+INFO (XSTRM-223): 11. Translating stdVia gpdk045/M1_PSUB/layout as STRUCTURE M1_PSUB_CDNS_794953174227.
+INFO (XSTRM-223): 12. Translating stdVia gpdk045/M1_PO/layout as STRUCTURE M1_PO_CDNS_794953174228.
+INFO (XSTRM-223): 13. Translating stdVia gpdk045/M1_NWELL/layout as STRUCTURE M1_NWELL_CDNS_794953174229.
+INFO (XSTRM-223): 14. Translating cellview gpdk045/pmos1v/layout as STRUCTURE pmos1v_CDNS_794953174222.
+INFO (XSTRM-223): 15. Translating cellview gpdk045/nmos1v/layout as STRUCTURE nmos1v_CDNS_794953174223.
 INFO (XSTRM-223): 16. Translating cellview cmpe_413_cache_project/tx/layout as STRUCTURE tx.
 INFO (XSTRM-317): The 'cmpe_413_cache_project/tx/layout' has a pathSeg with diagonal orientation, or end style as custom or chamfer at (245, 1315). This pathSeg will be translated as a boundary record in the GDS file during XStream Out.
 INFO (XSTRM-317): The 'cmpe_413_cache_project/tx/layout' has a pathSeg with diagonal orientation, or end style as custom or chamfer at (245, 1315). This pathSeg will be translated as a boundary record in the GDS file during XStream Out.
@@ -82,5 +83,5 @@ Summary of Objects Translated:
 	TextDisplay:                            0
 	Cells:                                  17
 
-Elapsed Time: 0.6s   User Time: 0.1s   CPU Time: 0.1s   Peak VM: 35480KB
-INFO (XSTRM-234): Translation completed. '0' error(s) and '1' warning(s) found.
+Elapsed Time: 0.3s   User Time: 0.1s   CPU Time: 0.0s   Peak VM: 35528KB
+INFO (XSTRM-234): Translation completed. '0' error(s) and '2' warning(s) found.

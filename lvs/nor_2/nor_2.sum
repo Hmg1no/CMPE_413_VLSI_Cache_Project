@@ -1,19 +1,19 @@
 ********************************************************************************
 *** Pegasus ERC SUMMARY
 ***
-Execute on Date/Time    : Sun Nov  8 21:51:25 2026
+Execute on Date/Time    : Tue Nov 17 17:26:51 2026
 Pegasus VERSION         : 23.26-s005 Thu Oct 17 16:37:42 PDT 2024
-Rule Deck Path          : /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cache/lvs/nor_2/.technology.rul
+Rule Deck Path          : /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/nor_2/.technology.rul
 Rule Deck Title         :
 Layout System           : GDSII
-Layout Path             : /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cache/lvs/nor_2/nor_2.gds.gz
-Current Directory       : /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cache/lvs/nor_2
-User Name               : caryg1
+Layout Path             : /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/nor_2/nor_2.gds.gz
+Current Directory       : /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/nor_2
+User Name               : hazaelm1
 Maximum Results         : 1000
 Maximum Result Vertices : 4096
 Layout Depth            : ALL
 Text Depth              : 0
-Summary File            : /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cache/lvs/nor_2/nor_2.sum
+Summary File            : /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/nor_2/nor_2.sum
 Geometry Flagging       : ACUTE = NO  ANGLED = NO  SKEW = NO  OFFGRID = NO
                           NONSIMPLE POLYGON = NO  NONSIMPLE PATH = NO
 Keep Empty Checks       : YES

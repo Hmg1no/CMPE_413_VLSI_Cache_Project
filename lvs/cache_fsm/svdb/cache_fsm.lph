@@ -2,12 +2,12 @@
 # 
 # 
 # 
-% pmos1v_CDNS_794775648274 7
+% pmos1v_CDNS_794955371744 7
 M0 MP 4
 M1 MP 4
 M2 MP 4
 % tx 6
-X5 pmos1v_CDNS_794775648274 7
+X5 pmos1v_CDNS_794955371744 7
 M0 MN 4
 M1 MN 4
 % nand_2 6
@@ -71,14 +71,12 @@ X1 nand_2 6
 X0 nor_2 5
 X1 inv 4
 % cache_fsm 16
-X313 inv 4
-X314 inv 4
 X315 inv 4
 X316 inv 4
 X317 inv 4
 X318 inv 4
-X319 or_2 6
-X320 or_2 6
+X319 inv 4
+X320 inv 4
 X321 or_2 6
 X322 or_2 6
 X323 or_2 6
@@ -87,8 +85,8 @@ X325 or_2 6
 X326 or_2 6
 X327 or_2 6
 X328 or_2 6
-X329 and_2 7
-X330 and_2 7
+X329 or_2 6
+X330 or_2 6
 X331 and_2 7
 X332 and_2 7
 X333 and_2 7
@@ -108,8 +106,8 @@ X346 and_2 7
 X347 and_2 7
 X348 and_2 7
 X349 and_2 7
-X350 dff 11
-X351 dff 11
+X350 and_2 7
+X351 and_2 7
 X352 dff 11
 X353 dff 11
 X354 dff 11
@@ -119,9 +117,11 @@ X357 dff 11
 X358 dff 11
 X359 dff 11
 X360 dff 11
-X361 and_3 8
-X362 and_3 8
-X363 or_3 8
+X361 dff 11
+X362 dff 11
+X363 and_3 8
+X364 and_3 8
+X365 or_3 8
 M0 MN 4
 M1 MN 4
 M2 MN 4

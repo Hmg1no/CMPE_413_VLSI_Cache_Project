@@ -1,9 +1,0 @@
-[General]
-cut-box-item=
-net=vdd!
-topCell=cache_fsm
-
-[ecdb]
-date=Sun Nov 15 15:34:40 2026
-name=.cache_fsm.ecdb
-size=107982

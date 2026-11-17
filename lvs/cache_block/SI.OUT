@@ -187,7 +187,7 @@ Loaded gpdk045/libInit.il successfully!
 Loading hnlInit.cxt 
 Running Artist Hierarchical Netlisting ...
 Loading cdf.cxt 
-End netlisting Nov 15 23:55:46 2026
+End netlisting Nov 17 17:36:13 2026
 
 Running simin
 
@@ -195,8 +195,8 @@ Running runSim()...
 
 
 Running runsim with simulator: "auCdl"
-Begin simulation:    Nov 15 23:55:46 2026
+Begin simulation:    Nov 17 17:36:13 2026
 
 auCdl netlisting completed
-End simulation:      Nov 15 23:55:46 2026
+End simulation:      Nov 17 17:36:13 2026
 INFO (AUCDL-21): (Analog) CDL netlisting completed successfully.

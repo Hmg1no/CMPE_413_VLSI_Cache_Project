@@ -1,18 +1,18 @@
 # SVDB: Port Table (ports)
 # SVDB: Layout Primary cache_fsm
-mux_sel 26 mux_sel 110380 24580 metal1_conn
-hit 1 hit 1000 38870 metal1_conn
-out_en 27 out_en 110380 32080 metal1_conn
-clk 2 clk 1000 41940 metal1_conn
-busy 28 busy 110880 36580 metal1_conn
-reset 29 reset 1000 37080 metal1_conn
+mux_sel 26 mux_sel 111070 24580 metal1_conn
+hit 1 hit 1000 38710 metal1_conn
+out_en 27 out_en 111070 30870 metal1_conn
+clk 2 clk 990 41980 metal1_conn
+busy 28 busy 111570 35970 metal1_conn
+reset 29 reset 1010 37030 metal1_conn
 wait_6 30 wait_6 1000 33240 metal1_conn
-in_latch 31 in_latch 110880 34070 metal1_conn
-out_latch 45 out_latch 110380 29580 metal1_conn
-start 7 start 1000 34590 metal1_conn
-gnd! 33 gnd! 84725 3305 metal1_conn
-rd_wr 8 rd_wr 1000 28950 metal1_conn
-vdd! 34 vdd! 72595 85590 metal1_conn
-wr_next 47 wr_next 110380 42080 metal1_conn
-cnt_en 48 cnt_en 110380 39580 metal1_conn
-mem_en 23 mem_en 110380 27080 metal1_conn
+in_latch 31 in_latch 111570 34390 metal1_conn
+out_latch 45 out_latch 111070 18990 metal1_conn
+start 7 start 1000 34790 metal1_conn
+gnd! 33 gnd! 84715 3280 metal1_conn
+rd_wr 8 rd_wr 990 28420 metal1_conn
+vdd! 34 vdd! 56180 85570 metal1_conn
+wr_next 47 wr_next 111070 43540 metal1_conn
+cnt_en 48 cnt_en 111070 39420 metal1_conn
+mem_en 23 mem_en 111080 27890 metal1_conn

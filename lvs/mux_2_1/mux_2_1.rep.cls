@@ -3,7 +3,7 @@
 #####                                       Pegasus LVS COMPARISON
 #####  
 #####  Version                       :   23.26-s005
-#####  NVN Run Start                 :   Mon Nov  9 21:44:53 2026
+#####  NVN Run Start                 :   Tue Nov 17 17:40:14 2026
 #####  ERC Summary File              :   mux_2_1.sum
 #####  Extraction Report File        :   mux_2_1.rep
 #####  Comparison Report File        :   mux_2_1.rep.cls
@@ -15,8 +15,8 @@
 #####                                :   [INFO]  Extraction Clean
 #####  
 #####  Layout Design                 :   cmpe_413_cache_project mux_2_1 layout
-#####  Schematic File                :   /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cache/lvs/mux_2_1/mux_2_1.cdl (cdl)
-#####  Rules File                    :   /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cache/lvs/mux_2_1/.technology.rul
+#####  Schematic File                :   /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/mux_2_1/mux_2_1.cdl (cdl)
+#####  Rules File                    :   /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/mux_2_1/.technology.rul
 #####  Pin Swap File                 :   mux_2_1.rep.cps
 #####  
 #####  Extraction CPU Time           :   0h 0m 1s - (1s)
@@ -24,10 +24,10 @@
 #####  Extraction Peak Memory Usage  :   31.00MB
 #####  NVN CPU Time                  :   0h 0m 0s - (0s)                 
 #####  NVN Exec Time                 :   0h 0m 1s - (1s)                 
-#####  NVN Peak Memory Usage         :   247.97MB
+#####  NVN Peak Memory Usage         :   247.41MB
 #####  LVS Total CPU Time            :   0h 0m 1s - (1s)                 
 #####  LVS Total Exec Time           :   0h 0m 3s - (3s)                 
-#####  LVS Total Peak Memory Usage   :   247.97MB
+#####  LVS Total Peak Memory Usage   :   247.41MB
 #####  
 ##############################################################################################################
 
@@ -84,9 +84,9 @@ LVS Rules Given in the Rules File
 
     lvs_abort                               -softchk                               no  
     lvs_abort                               -supply_error                          no  
-    layout_path                             /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cache/lvs/mux_2_1/mux_2_1.gds.gz
+    layout_path                             /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/mux_2_1/mux_2_1.gds.gz
     layout_format                           gdsii
-    schematic_path                          /afs/umbc.edu/users/c/a/caryg1/home/cadence/cadence_setup/cache/lvs/mux_2_1/mux_2_1.cdl
+    schematic_path                          /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/mux_2_1/mux_2_1.cdl
     schematic_format                        cdl
     lvs_netlist                             yes -allow_inconsistent_model
                                              
