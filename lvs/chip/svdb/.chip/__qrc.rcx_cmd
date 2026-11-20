@@ -1,0 +1,42 @@
+avParameters(
+	?cellName "chip"
+	?viewName "layout"
+	?inputLayout ( "DFII" "cmpe_413_cache_project" )
+	?cdslib "/afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/cds.lib"
+	?workingDirectory "/afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/chip/svdb"
+	?techRuleSet ( "rcx_typical" )
+	?techLib "/umbc/software/design_kits2/gpdk045_v_6_0/pvtech.lib"
+	?technology "gpdk045_pvs"
+
+)
+rcxParameters(
+	?capCouplingFactor 1.0
+	?capGround "gnd!"
+	?netNameSpace "layout"
+	?pvsRunDir "/afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/chip/svdb"
+	?pvsPrimary "chip"
+	?lvsSource "pvs"
+	?capacitor "pcapacitor"
+	?capPropName "c"
+	?cdloutRunDir ( "/afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/chip" )
+	?deviceFingerDelimiter "@"
+	?checkCellView t
+	?capModels "no"
+	?parasiticCapModels "no"
+	?parasiticResModels "comment"
+	?resModels "no"
+	?transferNetExpression t
+	?outputFormat "dfii"
+	?lvsExtractedCellView nil
+	?extractedView "av_extracted"
+	?runName "chip"
+	?tempdir "/afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/chip/svdb/chip/rcx_temp"
+	?rcxSetupDir ( "/umbc/software/design_kits2/gpdk045_v_6_0/./pvs/../qrc/typical" )
+	?type "full"
+	?extract "cap"
+	?capExtractMode "decoupled"
+
+)
+(avRCX)
+
+

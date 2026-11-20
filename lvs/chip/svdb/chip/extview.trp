@@ -1,0 +1,6 @@
+#trp_version_1
+#!force_model_overwrite
+model: g45n1svt g45n1svt
+pmExclude: simW=w Vds=vds Vgs=vgs Vbs=vbs m="1" nf="1" simM="1" fingers="1"
+model: g45p1svt g45p1svt
+pmExclude: simW=w Vds=vds Vgs=vgs Vbs=vbs m="1" nf="1" simM="1" fingers="1"

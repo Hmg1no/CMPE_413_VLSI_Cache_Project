@@ -1,0 +1,14 @@
+
+
+vuipreRcxFormTable = '(
+	runName  "chip"
+	runDir  "./lvs/chip/svdb"
+	assuraTech  "/umbc/software/design_kits2/gpdk045_v_6_0/pvtech.lib"
+	tech  "gpdk045_pvs"
+	mapFile  ""
+	netProp  5
+	instProp  6
+	devProp  7
+)
+
+
