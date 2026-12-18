@@ -1,6 +1,0 @@
-CADENCE IHNL11144
-
-cmpe_413_cache_project inv schematic cds0
-cmpe_413_cache_project tx schematic cds1
-cmpe_413_cache_project dlatch schematic cds2
-cmpe_413_cache_project cpu_data_latch structural cds3

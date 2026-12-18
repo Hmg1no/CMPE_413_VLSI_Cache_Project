@@ -1,6 +1,0 @@
-CADENCE IHNL11144
-
-cmpe_413_cache_project inv schematic cds0
-cmpe_413_cache_project nand_2 schematic cds1
-cmpe_413_cache_project and_3 schematic cds2
-cmpe_413_cache_project decoder_2_4 structural cds3

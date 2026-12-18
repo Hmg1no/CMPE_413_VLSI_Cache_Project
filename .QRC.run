@@ -1,6 +1,0 @@
-#!/bin/sh -f
-#--------------------------------------------------------------------------------------
-# THE RUN FILE created by Cadence Extraction Quantus UI Version 22.1.1-p041
-#--------------------------------------------------------------------------------------
-
-qrc  -log_file /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/chip/svdb/qrc.chip.log -cmd /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/chip/svdb/qrc.chip.ccl 
