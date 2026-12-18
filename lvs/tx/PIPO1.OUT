@@ -75,7 +75,7 @@ to suppress this warning message.
 Product   : Virtuoso(R) XStream Out
 Program   : @(#)$CDS: strmout version IC23.1-64b 06/21/2023 09:20 (cpgbld16) $
           : sub-version  IC23.1-64b.43 
-Started at: 17-Nov-2026  13:11:09
+Started at: 17-Nov-2026  13:10:23
 User Name : hazaelm1
 Host Name : ite375pc19.cs.umbc.edu
 Directory : /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache
@@ -138,12 +138,12 @@ convertDot                              node
 convertPin                              geometryAndText
 
 INFO (XSTRM-180): You have not used the '-objectMap' option. The design has instance(s) of at least one of following OpenAccess objects: oaBlockage, oaBoundary, oaRow, and oaMarker. Any information about these objects will not be translated into the generated stream file. Use the '-objectMap' option to translate/preserve these objects using XStream.
-INFO (XSTRM-223): 1. Translating stdVia gpdk045/M1_PSUB/layout as STRUCTURE M1_PSUB_CDNS_794939069180.
-INFO (XSTRM-223): 2. Translating stdVia gpdk045/M1_PO/layout as STRUCTURE M1_PO_CDNS_794939069181.
-INFO (XSTRM-223): 3. Translating stdVia gpdk045/M1_NWELL/layout as STRUCTURE M1_NWELL_CDNS_794939069182.
-INFO (XSTRM-223): 4. Translating stdVia gpdk045/M2_M1/layout as STRUCTURE M2_M1_CDNS_794939069183.
-INFO (XSTRM-223): 5. Translating cellview gpdk045/pmos1v/layout as STRUCTURE pmos1v_CDNS_794939069180.
-INFO (XSTRM-223): 6. Translating cellview gpdk045/nmos1v/layout as STRUCTURE nmos1v_CDNS_794939069181.
+INFO (XSTRM-223): 1. Translating stdVia gpdk045/M1_PSUB/layout as STRUCTURE M1_PSUB_CDNS_794939023450.
+INFO (XSTRM-223): 2. Translating stdVia gpdk045/M1_PO/layout as STRUCTURE M1_PO_CDNS_794939023451.
+INFO (XSTRM-223): 3. Translating stdVia gpdk045/M1_NWELL/layout as STRUCTURE M1_NWELL_CDNS_794939023452.
+INFO (XSTRM-223): 4. Translating stdVia gpdk045/M2_M1/layout as STRUCTURE M2_M1_CDNS_794939023453.
+INFO (XSTRM-223): 5. Translating cellview gpdk045/pmos1v/layout as STRUCTURE pmos1v_CDNS_794939023450.
+INFO (XSTRM-223): 6. Translating cellview gpdk045/nmos1v/layout as STRUCTURE nmos1v_CDNS_794939023451.
 INFO (XSTRM-223): 7. Translating cellview cmpe_413_cache_project/tx/layout as STRUCTURE tx.
 INFO (XSTRM-317): The 'cmpe_413_cache_project/tx/layout' has a pathSeg with diagonal orientation, or end style as custom or chamfer at (245, 1315). This pathSeg will be translated as a boundary record in the GDS file during XStream Out.
 INFO (XSTRM-317): The 'cmpe_413_cache_project/tx/layout' has a pathSeg with diagonal orientation, or end style as custom or chamfer at (245, 1315). This pathSeg will be translated as a boundary record in the GDS file during XStream Out.
@@ -176,5 +176,5 @@ Summary of Objects Translated:
 	TextDisplay:                            0
 	Cells:                                  7
 
-Elapsed Time: 0.3s   User Time: 0.1s   CPU Time: 0.0s   Peak VM: 35064KB
+Elapsed Time: 0.3s   User Time: 0.1s   CPU Time: 0.0s   Peak VM: 35060KB
 INFO (XSTRM-234): Translation completed. '0' error(s) and '2' warning(s) found.

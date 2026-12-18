@@ -3,7 +3,7 @@
 #####                                       Pegasus LVS COMPARISON
 #####  
 #####  Version                       :   23.26-s005
-#####  NVN Run Start                 :   Tue Nov 17 17:43:09 2026
+#####  NVN Run Start                 :   Sat Nov 21 13:50:35 2026
 #####  ERC Summary File              :   cache_fsm.sum
 #####  Extraction Report File        :   cache_fsm.rep
 #####  Comparison Report File        :   cache_fsm.rep.cls
@@ -24,10 +24,10 @@
 #####  Extraction Peak Memory Usage  :   31.00MB
 #####  NVN CPU Time                  :   0h 0m 0s - (0s)                 
 #####  NVN Exec Time                 :   0h 0m 0s - (0s)                 
-#####  NVN Peak Memory Usage         :   263.16MB
+#####  NVN Peak Memory Usage         :   252.29MB
 #####  LVS Total CPU Time            :   0h 0m 1s - (1s)                 
 #####  LVS Total Exec Time           :   0h 0m 2s - (2s)                 
-#####  LVS Total Peak Memory Usage   :   263.16MB
+#####  LVS Total Peak Memory Usage   :   252.29MB
 #####  
 ##############################################################################################################
 

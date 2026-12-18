@@ -5,7 +5,7 @@
 "Run Directory" internal none /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/cache_block
 "Current Directory" internal none /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache
 "Cadence Directory" internal none /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/.cadence/
-"Job Signature" internal none IPVS_1794954969_2394500
+"Job Signature" internal none IPVS_1795286594_2661012
 "Pegasus Job Mode" internal none lvs
 "GUI Flow" internal none virtuoso6
 "GUI Preset" internal none /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/cache_block/.preset.autosave
@@ -16,7 +16,7 @@
 "Pegasus Version" internal none 23.26-s005
 "Binary Name" internal none pegasusgui
 "Pegasus Build Date" internal none "Thu Oct 17 16:37:42 PDT 2024"
-"Pegasus Job Time" internal none 1794954972
+"Pegasus Job Time" internal none 1795286594
 "DFII version" internal none IC23.1.0
 "Rule File" input text /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/cache_block/.technology.rul
 "Layout Scale" internal none 0.0005
@@ -41,7 +41,6 @@
 "Schematic Top Cell" internal none cache_block
 "Schematic Netlist" output text /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/cache_block/cache_block.cdl
 "Extracted Spice File" output text /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/cache_block/cache_block.spi
-"Quantus QRC Data" internal none ENABLED
 "Do not check rules files before run" internal none ENABLED
 "Control File" input text /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/cache_block/pegasuslvsctl
 "CDL Out Stop List" internal text auCdl
@@ -64,15 +63,13 @@
 "Binary Name" internal none pegasusvirt
 "Comparison Report" output cls /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/cache_block/cache_block.rep.cls
 "Extraction Report" output erc /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/cache_block/cache_block.rep
-"Mask SVDB Directory" internal none /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/cache_block/svdb
-"QRC Top Cell" internal none cache_block
 "LVS Report Options" internal none -none
 "SCONNECT RDB" output rdb /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/cache_block/cache_block.softchk
 "ERC Summary" output text /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/cache_block/cache_block.sum
 "Extraction Result" internal none CLEAN
 "ERC Result" internal none EMPTY
 "UI Data" internal none ENABLED
-"Pegasus Mode Info" internal none AMGCCFLFNILCNOJHNCFDAOLNNENFEDCO
+"Pegasus Mode Info" internal none PNEMDIMCCBLAJACLOODDHBGHGKCNDKMB
 "Report MaxResults" internal none 1000
 "Binary Name" internal none Pegasus
 "Comparison Result" internal none MATCH
@@ -80,4 +77,4 @@
 "Pegasus Version" internal none 23.26-s005
 "Binary Name" internal none pegasusnvn
 "Pegasus Build Date" internal none "Thu Oct 17 16:37:42 PDT 2024"
-"Pegasus Job Time" internal none 1794954996
+"Pegasus Job Time" internal none 1795286611

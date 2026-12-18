@@ -18,7 +18,6 @@ lvs_report_opt -none;
 report_summary -erc "chip.sum" -replace;
 max_results -erc 1000;
 results_db -erc "/afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/chip/chip.erc_errors.ascii" -ascii;
-mask_svdb_dir "/afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/chip/svdb";
 schematic_format cdl;
 schematic_path "/afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/chip/chip.cdl";
 abort_on_layout_error yes;
