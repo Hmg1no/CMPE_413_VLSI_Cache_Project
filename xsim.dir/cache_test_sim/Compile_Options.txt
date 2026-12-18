@@ -1,1 +1,0 @@
-"cache_test" -debug "typical" -s "cache_test_sim" 

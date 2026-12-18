@@ -1,8 +1,0 @@
-# SVDB: Port Table (ports)
-# SVDB: Layout Primary dff
-vdd! 3 vdd! 7040 14020 metal1_conn
-qbar 9 qbar 14020 8610 metal1_conn
-gnd! 4 gnd! 7040 60 metal1_conn
-d 1 d 60 9060 metal1_conn
-q 7 q 14020 5460 metal1_conn
-clk 10 clk 60 5010 metal1_conn

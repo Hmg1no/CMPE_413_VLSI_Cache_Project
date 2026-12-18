@@ -9,7 +9,6 @@ cd /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/cache_fsm ;\
 	-log_dir LOGS \
 	-source_top_cell cache_fsm \
 	-spice /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/cache_fsm/cache_fsm.spi \
-	-qrc_data \
 	-control /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/lvs/cache_fsm/pegasuslvsctl \
 	-ui_data \
 	-gdb_data \

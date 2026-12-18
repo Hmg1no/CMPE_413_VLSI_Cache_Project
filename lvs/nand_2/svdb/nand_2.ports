@@ -1,7 +1,0 @@
-# SVDB: Port Table (ports)
-# SVDB: Layout Primary nand_2
-vdd! 3 vdd! 1870 3680 metal1_conn
-out1 4 out1 3680 2280 metal1_conn
-in2 1 in2 60 1510 metal1_conn
-gnd! 5 gnd! 1920 60 metal1_conn
-in1 2 in1 60 2220 metal1_conn

@@ -1,1 +1,0 @@
-"cache_cell_tb" -debug "typical" -s "cache_cell_sim" 

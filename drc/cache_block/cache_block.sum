@@ -1,7 +1,7 @@
 ********************************************************************************
 *** Pegasus DRC SUMMARY
 ***
-Execute on Date/Time    : Tue Nov 17 17:30:26 2026
+Execute on Date/Time    : Sat Nov 21 13:34:33 2026
 Pegasus VERSION         : 23.26-s005 Thu Oct 17 16:37:42 PDT 2024
 Rule Deck Path          : /afs/umbc.edu/users/h/a/hazaelm1/home/413/cadence/labs/cache/drc/cache_block/.technology.rul
 Rule Deck Title         :
@@ -46,7 +46,7 @@ LAYER M8Resdum ............................. Total Original Geometry:          0
 LAYER M9Resdum ............................. Total Original Geometry:          0 (         0)
 LAYER M10Resdum ............................ Total Original Geometry:          0 (         0)
 LAYER M11Resdum ............................ Total Original Geometry:          0 (         0)
-LAYER Metal1 ............................... Total Original Geometry:        775 (     21779)
+LAYER Metal1 ............................... Total Original Geometry:        777 (     21781)
 LAYER Metal2 ............................... Total Original Geometry:        401 (      4737)
 LAYER Metal3 ............................... Total Original Geometry:        214 (       734)
 LAYER Metal4 ............................... Total Original Geometry:         30 (        73)
@@ -670,6 +670,6 @@ RULECHECK soft_check_9 ................................. Total Result          0
 ---
 Total CPU Time                    : 2(s)
 Total Real Time                   : 4(s)
-Total Original Geometry           : 1928 (60549)
+Total Original Geometry           : 1930 (60551)
 Total DRC RuleChecks              : 562
 Total DRC Results                 : 0 (0)

@@ -33,3 +33,16 @@ vhdlin.summary
 .#*
 
 
+
+# --- added by cleanup_repo.sh ---
+*.tar.gz
+.tmp_*/
+.QRC.run
+.qrc.Last.state
+.preRcx.Last.State
+casLog
+extview.trp
+netalias.info
+CheckAndUpdateLogs/
+lvs/*/svdb/
+lvs/*/ihnl/

@@ -1,9 +1,0 @@
-# SVDB: Port Table (ports)
-# SVDB: Layout Primary reg
-rst_n 9 rst_n 60 6790 metal1_conn
-clk 3 clk 60 4360 metal1_conn
-load 10 load 60 26230 metal1_conn
-vdd! 1 vdd! 16510 32970 metal1_conn
-q 4 q 32970 16510 metal1_conn
-gnd! 2 gnd! 16510 60 metal1_conn
-d 5 d 60 28660 metal1_conn
