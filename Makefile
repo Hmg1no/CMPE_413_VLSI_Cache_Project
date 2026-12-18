@@ -1,4 +1,4 @@
-SCRIPT := ./launch_cadence_xrun.sh
+SCRIPT := ../launch_cadence_xrun.sh
 VIVADO := /umbc/software/scripts/launch_xilinx_vivado.sh
 TOP_CHIP := chip_test
 TOP_CACHE := cache_test
