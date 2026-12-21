@@ -11,7 +11,7 @@ This project is a structural VLSI implementation of a 16-byte cache controller a
 ## 1. Architecture
 
 ### Block Diagram & Datapath
-The top-level `chip` integrates four structural subsystems documented in `cache_block_diagram.pdf` and `Hierarchical_Block_Diagram.png`:
+The top-level `chip` integrates four structural subsystems documented in `cache_block_diagram.pdf`:
 - **CPU & Memory Registers:** `add_reg` (6-bit address register), `data_reg` (8-bit write-data register), `cpu_data_latch` + 8× `tx` transmission gates (tri-state `cpu_data[7:0]` driver), and `mem_addr_latch` (drives `mem_add[5:0]` when `mem_en` is asserted).
 - **Datapath & Hit Logic:** `mux2_8` (`mux2_8bit.vhd`) selects between CPU byte/data and `counter_4` refill byte/memory data; `hit_miss` compares `addr_q[5:4]` against `tag_out` and `valid_out`.
 - **Cache Array (`cache_array`):** Two `decoder_2_4` decoders (block select and byte select) drive four `cache_block` instances (`blk0`–`blk3`).
