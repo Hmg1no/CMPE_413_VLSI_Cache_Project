@@ -1,6 +1,6 @@
 # CMPE 413 VLSI Cache Chip Project
 
-A structural VLSI implementation of a 16-byte cache controller and memory array (`chip`) that interfaces a 6-bit-addressed CPU with main memory using a write-through, no-write-allocate policy on negative clock edges. The cache is organized as a direct-mapped array of 4 blocks (`cache_block`), each holding 4 bytes (8 bits per byte), a 2-bit tag, and a 1-bit valid bit, indexed by a 6-bit CPU address (`[5:4]` tag, `[3:2]` block, `[1:0]` byte offset). Functional verification is performed in VHDL using Cadence Xcelium (via `Makefile`) and Vivado `xsim` (`vivado_sim.tcl`), while physical design is implemented in Cadence Virtuoso on the `gpdk045` 45 nm PDK with Pegasus DRC/LVS, Quantus parasitic extraction, and Spectre post-layout simulation (`chip_sim`).
+This project is a structural VLSI implementation of a 16-byte cache controller and memory array (`chip`) that interfaces a 6-bit-addressed CPU with main memory using a write-through, no-write-allocate policy on negative clock edges. The cache is organized as a direct-mapped array of 4 blocks (`cache_block`), each holding 4 bytes (8 bits per byte), a 2-bit tag, and a 1-bit valid bit, indexed by a 6-bit CPU address (`[5:4]` tag, `[3:2]` block, `[1:0]` byte offset). Functional verification is performed in VHDL using Cadence Xcelium (via `Makefile`) and Vivado `xsim` (`vivado_sim.tcl`), while physical design is implemented in Cadence Virtuoso on the `gpdk045` 45 nm PDK with Pegasus DRC/LVS, Quantus parasitic extraction, and Spectre post-layout simulation (`chip_sim`).
 
 ---
 
