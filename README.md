@@ -72,7 +72,7 @@ cache/                          # Top-level directory containing VHDL sources, t
 
 ## 3. Simulate
 
-Run VHDL simulations from `cache/` (containing `Makefile`, `sim.run`, `cache_in.txt`, and `chip_in.txt`). Each `Makefile` target invokes Cadence Xcelium:
+Run VHDL simulations from root repository (containing `Makefile`, `sim.run`, `cache_in.txt`, and `chip_in.txt`). Each `Makefile` target invokes Cadence Xcelium:
 
 | Target | Command | Top Entity | What It Checks |
 | :--- | :--- | :--- | :--- |
