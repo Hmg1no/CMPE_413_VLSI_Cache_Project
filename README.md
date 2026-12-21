@@ -154,16 +154,4 @@ Completing the full RTL-to-GDSII flow surfaced three key engineering takeaways a
 
 ---
 
-## 7. File Inconsistencies Found
-
-All project documentation items are now resolved. The following minor naming and documentation inconsistencies were observed across the source files:
-- **Submissions 1 & 2 `Makefile` targets vs. actual `Makefile`:** Both write-ups list targets like `make fsm_test`, `make block`, `make cell`, `make cache_gui`, `make array_gui`, `make block_gui`, and `make cell_gui`, whereas the actual `Makefile` only defines `chip`, `cache`, `fsm`, and `clean`.
-- **`Makefile` header vs. actual recipes:** The top comments describe GHDL/GTKWave (`make`, `make cache_test`, `make wave TB=chip_test`, `.vcd` output), while the actual recipes call Cadence Xcelium.
-- **Submission 1 Entity–Architecture table:** Lists both `mux2_8` (item 6) and `mux_2_8` (item 17) as separate entries, alongside `mux2_8bit.vhd` in `Makefile` and `mux_2_8` in `drc/` and `lvs/`.
-- **Unused `rd_wrn` port on `cache_block`:** `cache_block.vhd` declares both `data_rd_wrn` and `rd_wrn`, leaving `rd_wrn` unwired internally.
-- **FSM signal naming (`Cache_FSM.drawio.PNG` vs. `cache_FSM.vhd`):** The diagram labels `RD_FILL` with `wr_byte`, whereas `cache_FSM.vhd` uses `wr_next`.
-- **`Layout_Tracker.txt` column headers & naming:** Levels 0–2 label the contributor column `Completer` (and Level 0 has a blank `Width × Height` column) while Levels 3–4 label it `Owner`; cell names also differ slightly in casing/underscores from VHDL (`dlatch` vs. `Dlatch.vhd`, `cache_fsm` vs. `cache_FSM.vhd`).
-- **Duplicate `chip_test` entity:** Both `chip_test.vhd` and `chip_test_stdout.vhd` declare `entity chip_test`.
-
-
 - 📐 **[Layout Tracker](LAYOUT_TRACKER.md)**: layout, DRC and LVS status for every cell in the library
