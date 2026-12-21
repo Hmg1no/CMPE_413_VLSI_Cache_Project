@@ -18,19 +18,19 @@ Status of the physical layout for every cell in the `cmpe_413_cache_project` Vir
 
 ## Level 0 · Leaf cells (transistor level)
 
-| Cell | Layout | DRC | LVS | Completer | Width × Height | Notes |
+| Cell | Layout | DRC | LVS | Completer  Notes |
 |---|:---:|:---:|:---:|---|---|---|
-| `inv` | ✅ | ✅ | ✅ | Cary Gerhardt | | Layout added in 6a52c32 |
-| `tx` | ✅ | ✅ | ✅ | Cary Gerhardt | | Transmission gate |
-| `and_2` | ✅ | ✅ | ✅ | Cary Gerhardt | | |
-| `and_3` | ✅ | ✅ | ✅ | Cary Gerhardt | | |
-| `or_2` | ✅ | ✅ | ✅ | Cary Gerhardt | | |
-| `or_3` | ✅ | ✅ | ✅ | Cary Gerhardt | | |
-| `nor_2` | ✅ | ✅ | ✅ | Cary Gerhardt | | |
-| `xor_2` | ✅ | ✅ | ✅ | Cary Gerhardt | | |
-| `xnor_2` | ✅ | ✅ | ✅ | Cary Gerhardt | | |
-| `dlatch` | ✅ | ✅ | ✅ | Cary Gerhardt | | |
-| `dff` | ✅ | ✅ | ✅ | Cary Gerhardt | | |
+| `inv` | ✅ | ✅ | ✅ | Cary Gerhardt| Layout added in 6a52c32 |
+| `tx` | ✅ | ✅ | ✅ | Cary Gerhardt|  Transmission gate |
+| `and_2` | ✅ | ✅ | ✅ | Cary Gerhardt| |
+| `and_3` | ✅ | ✅ | ✅ | Cary Gerhardt|  |
+| `or_2` | ✅ | ✅ | ✅ | Cary Gerhardt|  |
+| `or_3` | ✅ | ✅ | ✅ | Cary Gerhardt|  |
+| `nor_2` | ✅ | ✅ | ✅ | Cary Gerhardt| |
+| `xor_2` | ✅ | ✅ | ✅ | Cary Gerhardt|  |
+| `xnor_2` | ✅ | ✅ | ✅ | Cary Gerhardt| |
+| `dlatch` | ✅ | ✅ | ✅ | Cary Gerhardt| |
+| `dff` | ✅ | ✅ | ✅ | Cary Gerhardt| |
 
 ## Level 1 · Small blocks
 
