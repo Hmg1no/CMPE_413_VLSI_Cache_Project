@@ -3,6 +3,10 @@
 This project is a structural VLSI implementation of a 16-byte cache controller and memory array (`chip`) that interfaces a 6-bit-addressed CPU with main memory using a write-through, no-write-allocate policy on negative clock edges. The cache is organized as a direct-mapped array of 4 blocks (`cache_block`), each holding 4 bytes (8 bits per byte), a 2-bit tag, and a 1-bit valid bit, indexed by a 6-bit CPU address (`[5:4]` tag, `[3:2]` block, `[1:0]` byte offset). Functional verification is performed in VHDL using Cadence Xcelium (via `Makefile`) and Vivado `xsim` (`vivado_sim.tcl`), while physical design is implemented in Cadence Virtuoso on the `gpdk045` 45 nm PDK with Pegasus DRC/LVS, Quantus parasitic extraction, and Spectre post-layout simulation (`chip_sim`).
 
 ---
+## Project Reports
+- [Report 1: Cache Design & VHDL Simulation Write-Up](docs/CMPE-413-PROJECT-CACHE-DESIGN-WRITE-UP.pdf)
+- [Report 2: Physical Layout, DRC/LVS & Post-Layout Simulation Write-Up](docs/CMPE-413-PROJECT-LAYOUT-AND-LVS-WRITE-UP.pdf)
+---
 
 ## 1. Architecture
 
@@ -57,9 +61,11 @@ VHDL simulation sources live under the top-level `cache/` directory, while all V
 ```text
 cache/                          # Top-level directory containing VHDL sources, testbenches, Makefile, vivado_sim.tcl, sim.run, and stimuli
 ├── cmpe_413_cache_project/     # Virtuoso gpdk045 library cell views (schematic, layout, physConfig, av_extracted)
+├── docs/                       # Submission 1 & 2 project write-ups (PDF)
 ├── drc/                        # Pegasus DRC run directories and reports per cell (e.g., drc/chip/chip.sum)
 ├── lvs/                        # Pegasus LVS run directories, SVDBs, and reports per cell (e.g., lvs/chip/svdb/chip.lvsfile)
 └── Layout_Tracker.txt          # Physical layout, DRC, LVS status and ownership tracker (28/28 cells)
+                      
 ```
 
 ---
@@ -143,7 +149,6 @@ All VHDL design files, primitive gates, testbenches (`chip_test.vhd`, `chip_test
 | **Hazael Magino** | `cache_FSM` implementation and testbench (`cache_FSM.vhd`, `tb_cache_FSM.vhd`), `decoder_2_4` design, `mux2_8` multiplexer design | Layouts, DRC, and LVS for `mux2_8`, `add_reg`, `data_reg`, `cache_byte`, `cache_tag` (Level 2), `cache_block`, `cache_array`, `cache_fsm` (Level 3), and `chip` (Level 4) (9 cells); Cadence `chip_sim` Spectre simulation |
 
 ---
-
 ## 6. Lessons Learned
 
 Completing the full RTL-to-GDSII flow surfaced three key engineering takeaways across FSM timing, multi-layer physical layout, and verification discipline:
