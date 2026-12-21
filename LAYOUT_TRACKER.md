@@ -18,23 +18,23 @@ Status of the physical layout for every cell in the `cmpe_413_cache_project` Vir
 
 ## Level 0 · Leaf cells (transistor level)
 
-| Cell | Layout | DRC | LVS | Completer | Width × Height | Notes |
+| Cell | Layout | DRC | LVS | Assigned to | Notes |
 |---|:---:|:---:|:---:|---|---|---|
-| `inv` | ✅ | ✅ | ✅ | Cary Gerhardt | | Layout added in 6a52c32 |
-| `tx` | ✅ | ✅ | ✅ | Cary Gerhardt | | Transmission gate |
-| `and_2` | ✅ | ✅ | ✅ | Cary Gerhardt | | |
-| `and_3` | ✅ | ✅ | ✅ | Cary Gerhardt | | |
-| `or_2` | ✅ | ✅ | ✅ | Cary Gerhardt | | |
-| `or_3` | ✅ | ✅ | ✅ | Cary Gerhardt | | |
-| `nor_2` | ✅ | ✅ | ✅ | Cary Gerhardt | | |
-| `xor_2` | ✅ | ✅ | ✅ | Cary Gerhardt | | |
-| `xnor_2` | ✅ | ✅ | ✅ | Cary Gerhardt | | |
-| `dlatch` | ✅ | ✅ | ✅ | Cary Gerhardt | | |
-| `dff` | ✅ | ✅ | ✅ | Cary Gerhardt | | |
+| `inv` | ✅ | ✅ | ✅ | Cary Gerhardt | Layout added in 6a52c32 |
+| `tx` | ✅ | ✅ | ✅ | Cary Gerhardt |  Transmission gate |
+| `and_2` | ✅ | ✅ | ✅ | Cary Gerhardt |  |
+| `and_3` | ✅ | ✅ | ✅ | Cary Gerhardt |  |
+| `or_2` | ✅ | ✅ | ✅ | Cary Gerhardt |  |
+| `or_3` | ✅ | ✅ | ✅ | Cary Gerhardt |  |
+| `nor_2` | ✅ | ✅ | ✅ | Cary Gerhardt |  |
+| `xor_2` | ✅ | ✅ | ✅ | Cary Gerhardt |  |
+| `xnor_2` | ✅ | ✅ | ✅ | Cary Gerhardt |  |
+| `dlatch` | ✅ | ✅ | ✅ | Cary Gerhardt |  |
+| `dff` | ✅ | ✅ | ✅ | Cary Gerhardt |  |
 
 ## Level 1 · Small blocks
 
-| Cell | Built from | Layout | DRC | LVS | Completer | Notes |
+| Cell | Built from | Layout | DRC | LVS | Assigned to | Notes |
 |---|---|:---:|:---:|:---:|---|---|
 | `mux_2_1` | inv, tx | ✅ | ✅ | ✅ | Cary Gerhardt | |
 | `decoder_2_4` | and_3, inv | ✅ | ✅ | ✅ | Cary Gerhardt | |
@@ -46,7 +46,7 @@ Status of the physical layout for every cell in the `cmpe_413_cache_project` Vir
 
 ## Level 2 · Registers and storage rows
 
-| Cell | Built from | Layout | DRC | LVS | Completer | Notes |
+| Cell | Built from | Layout | DRC | LVS | Assigned to | Notes |
 |---|---|:---:|:---:|:---:|---|---|
 | `mux2_8` | mux_2_1 | ✅ | ✅ | ✅ | Hazael Magino | 8-bit 2:1 mux |
 | `reg` | and_2, dff, inv, mux_2_1 | ✅ | ✅ | ✅ | Cary Gerhardt | |
