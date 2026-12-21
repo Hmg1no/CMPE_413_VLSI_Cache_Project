@@ -63,7 +63,7 @@ cache/                          # Top-level directory containing VHDL sources, t
 ├── cmpe_413_cache_project/     # Virtuoso gpdk045 library cell views (schematic, layout, physConfig, av_extracted)
 ├── docs/                       # Submission 1 & 2 project write-ups (PDF)
 ├── drc/                        # Pegasus DRC run directories and reports per cell (e.g., drc/chip/chip.sum)
-├── lvs/                        # Pegasus LVS run directories, SVDBs, and reports per cell (e.g., lvs/chip/svdb/chip.lvsfile)
+├── lvs/                        # Pegasus LVS run directories, SVDBs, and reports per cell (e.g., lvs/chip/chip.lvsfile)
 └── LAYOUT_TRACKER.md         # Physical layout, DRC, LVS status and ownership tracker (28/28 cells)
                       
 ```
