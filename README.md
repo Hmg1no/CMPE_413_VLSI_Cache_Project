@@ -18,14 +18,14 @@ The top-level `chip` integrates four structural subsystems documented in `cache_
 - **Timing & Control:** `counter_4` (4-bit counter) times the memory read-miss wait (`wait_6`) and 4-byte refill sequence for `cache_FSM`.
 
 ### FSM Description
-`cache_FSM` (`cache_FSM.vhd`, `Cache_FSM.drawio.PNG`) is a structural, negative-edge-triggered, one-hot Mealy/Moore controller with 11 states governing all read and write transactions:
+`cache_FSM` (`cache_FSM.vhd`, `Cache_FSM_drawio.png`) is a structural, negative-edge-triggered, one-hot Mealy/Moore controller with 11 states governing all read and write transactions:
 - **Idle / Decode:** `IDLE` waits for `start`; `RD` evaluates `hit` on a CPU read; `WR` evaluates `hit` on a CPU write.
 - **Read Hit (`RD_HIT`):** Asserts `out_latch` and `out_en` to drive `cpu_data[7:0]` (2-cycle read hit).
 - **Read Miss (`RD_MISS` → `RD_WAIT` → `RD_FILL` ↔ `RD_GAP` → `RD_DONE` → `RD_HIT`):** Asserts `mem_en` and `cnt_en`, waits for `wait_6`, refills all 4 bytes of the target block from `mem_data[7:0]` (`mux_sel = 1`, `wr_next = 1` gated with `clk`), and returns via `RD_HIT` (19-cycle read miss).
 - **Write Path (Write-Through, No-Write-Allocate):** `WR_HIT` updates the matching cache byte (`mux_sel = 0`, `wr_next = 1`) and writes through to memory (3-cycle write hit); `WR_MISS` writes directly to memory without updating the cache (`wr_next = 0`, 3-cycle write miss).
 
 ### Hierarchy
-The design is constructed bottom-up from verified leaf primitives across 28 cells in 5 levels (`Layout_Tracker.txt`, Submission 2):
+The design is constructed bottom-up from verified leaf primitives across 28 cells in 5 levels (`LAYOUT_TRACKER.md`, Submission 2):
 - **Level 0 · Leaf cells (11):** `inv`, `tx`, `and_2`, `and_3`, `or_2`, `or_3`, `nor_2`, `xor_2`, `xnor_2`, `dlatch`, `dff`
 - **Level 1 · Small blocks (7):** `mux_2_1`, `decoder_2_4`, `cache_cell`, `hit_miss`, `cpu_data_latch`, `mem_addr_latch`, `counter_4`
 - **Level 2 · Registers & storage rows (6):** `mux2_8`, `reg`, `add_reg`, `data_reg`, `cache_byte`, `cache_tag`
@@ -64,7 +64,7 @@ cache/                          # Top-level directory containing VHDL sources, t
 ├── docs/                       # Submission 1 & 2 project write-ups (PDF)
 ├── drc/                        # Pegasus DRC run directories and reports per cell (e.g., drc/chip/chip.sum)
 ├── lvs/                        # Pegasus LVS run directories, SVDBs, and reports per cell (e.g., lvs/chip/svdb/chip.lvsfile)
-└── Layout_Tracker.txt          # Physical layout, DRC, LVS status and ownership tracker (28/28 cells)
+└── LAYOUT_TRACKER.md         # Physical layout, DRC, LVS status and ownership tracker (28/28 cells)
                       
 ```
 
@@ -104,7 +104,7 @@ Post-layout extraction adds `0.0920 ns` to `3.0599 ns` across the primary chip o
 | `busy` | 15.766618 | 15.858593 | 0.0920 |
 
 ### DRC / LVS Status (28 / 28 Cells Passing)
-All 28 cells in `Layout_Tracker.txt` are drawn, DRC clean, and LVS clean. Top-level `chip` DRC passes 562 rule checks with 0 errors (`drc/chip/chip.sum`), and top-level `chip` LVS reports `MATCH` with ERC Results `Empty` and `Extraction Clean` (`chip.rep` / `chip.rep.cls`).
+All 28 cells in `LAYOUT_TRACKER.md` are drawn, DRC clean, and LVS clean. Top-level `chip` DRC passes 562 rule checks with 0 errors (`drc/chip/chip.sum`), and top-level `chip` LVS reports `MATCH` with ERC Results `Empty` and `Extraction Clean` (`chip.rep` / `chip.rep.cls`).
 
 | Level | Cell | Layout | DRC | LVS | Owner / Completer | Notes |
 | :---: | :--- | :---: | :---: | :---: | :--- | :--- |
