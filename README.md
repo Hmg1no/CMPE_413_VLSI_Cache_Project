@@ -18,7 +18,7 @@ The top-level `chip` integrates four structural subsystems documented in `cache_
 - **Timing & Control:** `counter_4` (4-bit counter) times the memory read-miss wait (`wait_6`) and 4-byte refill sequence for `cache_FSM`.
 
 ### FSM Description
-`cache_FSM` (`cache_FSM.vhd`, `Cache_FSM_drawio.png`) is a structural, negative-edge-triggered, one-hot Mealy/Moore controller with 11 states governing all read and write transactions:
+`cache_FSM` (`cache_FSM.vhd`, `Cache_FSM.drawio.PNG`) is a structural, negative-edge-triggered, one-hot Mealy/Moore controller with 11 states governing all read and write transactions:
 - **Idle / Decode:** `IDLE` waits for `start`; `RD` evaluates `hit` on a CPU read; `WR` evaluates `hit` on a CPU write.
 - **Read Hit (`RD_HIT`):** Asserts `out_latch` and `out_en` to drive `cpu_data[7:0]` (2-cycle read hit).
 - **Read Miss (`RD_MISS` → `RD_WAIT` → `RD_FILL` ↔ `RD_GAP` → `RD_DONE` → `RD_HIT`):** Asserts `mem_en` and `cnt_en`, waits for `wait_6`, refills all 4 bytes of the target block from `mem_data[7:0]` (`mux_sel = 1`, `wr_next = 1` gated with `clk`), and returns via `RD_HIT` (19-cycle read miss).
@@ -56,23 +56,27 @@ chip
 
 ## 2. Repository Layout
 
-VHDL simulation sources live under the top-level `cache/` directory, while all Virtuoso physical design libraries and verification outputs are organized beneath it:
+All VHDL sources, testbenches, simulation scripts, and stimuli are in the repository root. Virtuoso libraries and verification outputs are in subfolders:
 
 ```text
-cache/                          # Top-level directory containing VHDL sources, testbenches, Makefile, vivado_sim.tcl, sim.run, and stimuli
-├── cmpe_413_cache_project/     # Virtuoso gpdk045 library cell views (schematic, layout, physConfig, av_extracted)
-├── docs/                       # Submission 1 & 2 project write-ups (PDF)
-├── drc/                        # Pegasus DRC run directories and reports per cell (e.g., drc/chip/chip.sum)
-├── lvs/                        # Pegasus LVS run directories, SVDBs, and reports per cell (e.g., lvs/chip/svdb/chip.lvsfile)
-└── LAYOUT_TRACKER.md         # Physical layout, DRC, LVS status and ownership tracker (28/28 cells)
-                      
+.                                # Repository root
+├── *.vhd                        # Primitives through chip.vhd, plus testbenches
+├── Makefile, *.tcl, sim.run     # Simulation scripts (Xcelium / Vivado xsim)
+├── chip_in.txt, cache_in.txt    # Test stimuli
+├── cache_block_diagram.pdf      # Block diagram
+├── Cache_FSM.drawio.PNG         # FSM diagram
+├── cmpe_413_cache_project/      # Virtuoso gpdk045 library (schematic, layout, extracted views)
+├── docs/                        # Submission 1 & 2 write-ups (PDF)
+├── drc/                         # Pegasus DRC reports per cell (e.g., drc/chip/chip.sum)
+├── lvs/                         # Pegasus LVS reports per cell (e.g., lvs/chip/chip.rep.cls)
+└── LAYOUT_TRACKER.md            # Layout, DRC, LVS status and ownership (28/28 cells)
 ```
 
 ---
 
 ## 3. Simulate
 
-Run VHDL simulations from `cache/` (containing `Makefile`, `sim.run`, `cache_in.txt`, and `chip_in.txt`). Each `Makefile` target invokes Cadence Xcelium:
+Run VHDL simulations from root repository (containing `Makefile`, `sim.run`, `cache_in.txt`, and `chip_in.txt`). Each `Makefile` target invokes Cadence Xcelium:
 
 | Target | Command | Top Entity | What It Checks |
 | :--- | :--- | :--- | :--- |
