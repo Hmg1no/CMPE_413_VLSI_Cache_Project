@@ -145,7 +145,7 @@ All 28 cells in `LAYOUT_TRACKER.md` are drawn, DRC clean, and LVS clean. Top-lev
 
 ## 5. Team and Credits
 
-All VHDL design files, primitive gates, testbenches(based on the course-provided testbench)(`chip_test.vhd`, `chip_test_stdout.vhd`, `cache_test.vhd`, `tb_cache_FSM.vhd`), stimulus files (`chip_in.txt`, `cache_in.txt`, `sim.run`), and physical layouts are student-created project files authored by the team:
+All VHDL design files, primitive gates, stimulus files (chip_in.txt, cache_in.txt, sim.run cache_test.vhd, tb_cache_FSM.vhd), and physical layouts are student-created project files authored by Hazael or Cary. The testbenches (chip_test.vhd, chip_test_stdout.vhd,) are adapted from the course-provided testbench templates:
 
 | Team Member | VHDL & Architecture | Physical Design & Post-Layout Verification |
 | :--- | :--- | :--- |
