@@ -56,16 +56,20 @@ chip
 
 ## 2. Repository Layout
 
-VHDL simulation sources live under the top-level `cache/` directory, while all Virtuoso physical design libraries and verification outputs are organized beneath it:
+All VHDL sources, testbenches, simulation scripts, and stimuli are in the repository root. Virtuoso libraries and verification outputs are in subfolders:
 
 ```text
-cache/                          # Top-level directory containing VHDL sources, testbenches, Makefile, vivado_sim.tcl, sim.run, and stimuli
-├── cmpe_413_cache_project/     # Virtuoso gpdk045 library cell views (schematic, layout, physConfig, av_extracted)
-├── docs/                       # Submission 1 & 2 project write-ups (PDF)
-├── drc/                        # Pegasus DRC run directories and reports per cell (e.g., drc/chip/chip.sum)
-├── lvs/                        # Pegasus LVS run directories, SVDBs, and reports per cell (e.g., lvs/chip/chip.lvsfile)
-└── LAYOUT_TRACKER.md         # Physical layout, DRC, LVS status and ownership tracker (28/28 cells)
-                      
+.                                # Repository root
+├── *.vhd                        # Primitives through chip.vhd, plus testbenches
+├── Makefile, *.tcl, sim.run     # Simulation scripts (Xcelium / Vivado xsim)
+├── chip_in.txt, cache_in.txt    # Test stimuli
+├── cache_block_diagram.pdf      # Block diagram
+├── Cache_FSM.drawio.PNG         # FSM diagram
+├── cmpe_413_cache_project/      # Virtuoso gpdk045 library (schematic, layout, extracted views)
+├── docs/                        # Submission 1 & 2 write-ups (PDF)
+├── drc/                         # Pegasus DRC reports per cell (e.g., drc/chip/chip.sum)
+├── lvs/                         # Pegasus LVS reports per cell (e.g., lvs/chip/chip.rep.cls)
+└── LAYOUT_TRACKER.md            # Layout, DRC, LVS status and ownership (28/28 cells)
 ```
 
 ---
