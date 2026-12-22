@@ -18,7 +18,7 @@ The top-level `chip` integrates four structural subsystems documented in `cache_
 - **Timing & Control:** `counter_4` (4-bit counter) times the memory read-miss wait (`wait_6`) and 4-byte refill sequence for `cache_FSM`.
 
 ### FSM Description
-`cache_FSM` (`cache_FSM.vhd`, `Cache_FSM.drawio.png`) is a structural, negative-edge-triggered, one-hot Mealy/Moore controller with 11 states governing all read and write transactions:
+`cache_FSM` (`cache_FSM.vhd`, `Cache_FSM.drawio.PNG`) is a structural, negative-edge-triggered, one-hot Mealy/Moore controller with 11 states governing all read and write transactions:
 - **Idle / Decode:** `IDLE` waits for `start`; `RD` evaluates `hit` on a CPU read; `WR` evaluates `hit` on a CPU write.
 - **Read Hit (`RD_HIT`):** Asserts `out_latch` and `out_en` to drive `cpu_data[7:0]` (2-cycle read hit).
 - **Read Miss (`RD_MISS` → `RD_WAIT` → `RD_FILL` ↔ `RD_GAP` → `RD_DONE` → `RD_HIT`):** Asserts `mem_en` and `cnt_en`, waits for `wait_6`, refills all 4 bytes of the target block from `mem_data[7:0]` (`mux_sel = 1`, `wr_next = 1` gated with `clk`), and returns via `RD_HIT` (19-cycle read miss).
